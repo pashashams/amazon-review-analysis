@@ -1,0 +1,24 @@
+{
+  "source": "data/processed/reviews_deduplicated.jsonl.gz",
+  "record_count": 10192,
+  "empty_text": 10,
+  "very_short_1_to_3_words": 130,
+  "long_at_least_500_words": 89,
+  "very_long_at_least_1000_words": 11,
+  "rows_with_non_ascii_character": 2343,
+  "rows_with_non_latin_letters": 0,
+  "rows_with_replacement_character": 0,
+  "rows_with_unusual_control_character": 0,
+  "rows_with_zero_width_or_BOM_character": 27,
+  "non_ascii_letter_script_character_counts": {
+    "LATIN": 244
+  },
+  "word_length_min": 0,
+  "word_length_max": 1852,
+  "limitations": [
+    "Script identification uses Unicode character names and is not a language classifier.",
+    "Non-ASCII does not imply corrupted data; punctuation and accented words may be legitimate.",
+    "Text is counted using whitespace splitting.",
+    "No raw user review text is stored in the generated report."
+  ]
+}
