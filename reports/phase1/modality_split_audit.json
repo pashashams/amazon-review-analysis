@@ -1,0 +1,152 @@
+{
+  "dataset_limitations": "Third-party filtered sample; percentages are not representative of all Amazon reviews.",
+  "source_review_file": "data/processed/reviews_deduplicated.jsonl.gz",
+  "source_metadata_file": "data/meta_sample.jsonl.gz",
+  "review_rows": 10192,
+  "product_groups": 2216,
+  "metadata_products": 2216,
+  "distinct_store_values": 1653,
+  "distinct_main_category_values": 2,
+  "distinct_nonempty_category_labels": 0,
+  "matched_reviews": 10192,
+  "target_definition": "high = 1 if rating in {4,5}, else 0 for {1,2,3}",
+  "majority_class_pct_on_full_cleaned_sample_reference_only": 82.13,
+  "empty_review_text": 10,
+  "reviews_shorter_than_5_words": 184,
+  "reviews_with_non_ascii_characters": 2343,
+  "non_ascii_is_not_a_language_detector": true,
+  "modality_coverage": {
+    "title": {
+      "available_products": 2215,
+      "products_pct": 99.95,
+      "available_reviews": 10191,
+      "reviews_pct": 99.99
+    },
+    "store": {
+      "available_products": 2109,
+      "products_pct": 95.17,
+      "available_reviews": 9771,
+      "reviews_pct": 95.87
+    },
+    "main_category": {
+      "available_products": 2216,
+      "products_pct": 100.0,
+      "available_reviews": 10192,
+      "reviews_pct": 100.0
+    },
+    "categories": {
+      "available_products": 2216,
+      "products_pct": 100.0,
+      "available_reviews": 10192,
+      "reviews_pct": 100.0
+    },
+    "price": {
+      "available_products": 431,
+      "products_pct": 19.45,
+      "available_reviews": 1995,
+      "reviews_pct": 19.57
+    },
+    "features": {
+      "available_products": 2216,
+      "products_pct": 100.0,
+      "available_reviews": 10192,
+      "reviews_pct": 100.0
+    },
+    "description": {
+      "available_products": 2216,
+      "products_pct": 100.0,
+      "available_reviews": 10192,
+      "reviews_pct": 100.0
+    },
+    "details": {
+      "available_products": 2216,
+      "products_pct": 100.0,
+      "available_reviews": 10192,
+      "reviews_pct": 100.0
+    },
+    "images": {
+      "available_products": 2216,
+      "products_pct": 100.0,
+      "available_reviews": 10192,
+      "reviews_pct": 100.0
+    },
+    "videos": {
+      "available_products": 2216,
+      "products_pct": 100.0,
+      "available_reviews": 10192,
+      "reviews_pct": 100.0
+    },
+    "image_url_reference": {
+      "available_products": 0,
+      "products_pct": 0.0,
+      "available_reviews": 0,
+      "reviews_pct": 0.0
+    },
+    "review_text": {
+      "available_products": null,
+      "products_pct": null,
+      "available_reviews": 10182,
+      "reviews_pct": 99.9
+    },
+    "review_title": {
+      "available_products": null,
+      "products_pct": null,
+      "available_reviews": 10192,
+      "reviews_pct": 100.0
+    },
+    "structured_product_info": {
+      "available_products": 2216,
+      "products_pct": 100.0,
+      "available_reviews": 10192,
+      "reviews_pct": 100.0
+    }
+  },
+  "split_method": "SHA256 ordering of unique item_id with seed=42, 70/15/15 by number of products",
+  "seed": 42,
+  "split": {
+    "train": {
+      "products": 1551,
+      "reviews": 7090,
+      "high": 5832,
+      "low": 1258,
+      "review_pct": 69.56,
+      "high_pct": 82.26
+    },
+    "val": {
+      "products": 332,
+      "reviews": 1487,
+      "high": 1226,
+      "low": 261,
+      "review_pct": 14.59,
+      "high_pct": 82.45
+    },
+    "test": {
+      "products": 333,
+      "reviews": 1615,
+      "high": 1313,
+      "low": 302,
+      "review_pct": 15.85,
+      "high_pct": 81.3
+    }
+  },
+  "user_overlap_between_splits": {
+    "train_val": 742,
+    "train_test": 758,
+    "val_test": 444
+  },
+  "product_overlap_between_splits": 0,
+  "leakage_exclusions": [
+    "rating",
+    "average_rating",
+    "rating_number",
+    "helpful_vote",
+    "user_id as a model feature",
+    "item_id as a model feature"
+  ],
+  "warnings": [
+    "Image URL presence does not imply that an image can be downloaded or decoded.",
+    "The product-group split does not ensure disjoint users or chronological ordering.",
+    "No text vectorizers, imputers, or models have been fitted; use train only for fitting.",
+    "Validation/test labels are used only to document class balance, never to choose hyperparameters based on test performance."
+  ]
+}

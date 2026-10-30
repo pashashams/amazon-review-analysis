@@ -1,0 +1,27 @@
+{
+  "source": "data/reviews_sample.jsonl.gz",
+  "cleaned_output": "data/processed/reviews_deduplicated.jsonl.gz",
+  "method": "SHA256 of canonical JSON object with sorted keys",
+  "raw_review_count": 12219,
+  "removed_exact_duplicate_rows": 2027,
+  "kept_review_count": 10192,
+  "original_rating_counts": {
+    "1.0": 671,
+    "2.0": 521,
+    "3.0": 1269,
+    "4.0": 2756,
+    "5.0": 7002
+  },
+  "cleaned_rating_counts": {
+    "1.0": 332,
+    "2.0": 389,
+    "3.0": 1100,
+    "4.0": 2539,
+    "5.0": 5832
+  },
+  "unique_products_after_dedup": 2216,
+  "unique_users_after_dedup": 2087,
+  "missing_text_rows_after_dedup": 10,
+  "data_policy": "No metadata or non-identical repeated user-item reviews removed; original input not changed",
+  "representativeness_warning": "Third-party prefiltered 3-core subset, not a random sample of entire Amazon Reviews 2023"
+}
