@@ -9,6 +9,7 @@ and descriptive reports. Dataset: third-party filtered Amazon All_Beauty sample.
 """
 from collections import Counter, defaultdict
 from pathlib import Path
+import ast
 import csv
 import gzip
 import hashlib
@@ -45,15 +46,44 @@ def product_id(row):
     return str(value).strip() if value is not None else ''
 
 
-def present(v):
+def unpack(v):
+    """Decode JSON / Python-repr strings used in third-party metadata.
+
+    Example: a string "[]" represents no categories, while
+    "['https://...']" represents a nonempty list. This function parses
+    *data literals only* (ast.literal_eval), never evaluates code.
+    """
+    if not isinstance(v, str):
+        return v
+    s = v.strip()
+    if s.lower() in ('', 'none', 'null', 'nan', 'n/a', 'na'):
+        return None
+    if not (s.startswith('[') and s.endswith(']') or
+            s.startswith('{') and s.endswith('}') or
+            s.startswith('(') and s.endswith(')')):
+        return s
+    for parser in (json.loads, ast.literal_eval):
+        try:
+            decoded = parser(s)
+            if isinstance(decoded, (list, dict, tuple, str)):
+                return decoded
+        except (ValueError, SyntaxError, TypeError, json.JSONDecodeError):
+            pass
+    return s
+
+
+def present(v, depth=0):
+    """Effective nonempty value, including strings of serialized structures."""
+    if depth > 12:
+        return False
+    v = unpack(v)
     if v is None:
         return False
     if isinstance(v, str):
-        return v.strip().lower() not in ('', 'none', 'null', 'nan', 'n/a')
-    if isinstance(v, (list, tuple)):
-        return any(present(x) for x in v)
-    if isinstance(v, dict):
-        return any(present(x) for x in v.values())
+        return v.strip().lower() not in ('', 'none', 'null', 'nan', 'n/a', '[]', '{}', '()')
+    if isinstance(v, (list, tuple, dict)):
+        values = v.values() if isinstance(v, dict) else v
+        return any(present(x, depth + 1) for x in values)
     if isinstance(v, float) and not math.isfinite(v):
         return False
     return True
@@ -70,14 +100,43 @@ def valid_price(v):
         return False
 
 
-def has_image_url(obj):
+# URLs may be nested in real lists/dicts OR stored as *strings containing*
+# serialized lists/dicts, which the older detector missed.
+_URL = re.compile(r'https?://[^\s\\"\'<>\[\](),;]+', re.IGNORECASE)
+
+
+def has_image_url(obj, depth=0):
+    """Detect HTTP(S) image references, not image downloads or valid pixels."""
+    if depth > 12:
+        return False
+    obj = unpack(obj)
     if isinstance(obj, str):
-        return obj.lstrip().startswith(('http://', 'https://'))
-    if isinstance(obj, list):
-        return any(has_image_url(v) for v in obj)
+        return bool(_URL.search(obj))
+    if isinstance(obj, (list, tuple)):
+        return any(has_image_url(v, depth + 1) for v in obj)
     if isinstance(obj, dict):
-        return any(has_image_url(v) for v in obj.values())
+        return any(has_image_url(v, depth + 1) for v in obj.values())
     return False
+
+
+def category_strings(obj, depth=0):
+    if depth > 12:
+        return
+    obj = unpack(obj)
+    if isinstance(obj, str):
+        if present(obj):
+            yield obj.strip()
+    elif isinstance(obj, (list, tuple)):
+        for x in obj:
+            yield from category_strings(x, depth + 1)
+    elif isinstance(obj, dict):
+        for x in obj.values():
+            yield from category_strings(x, depth + 1)
+
+
+def normalized_category(value):
+    x = unpack(value)
+    return x.strip() if isinstance(x, str) and present(x) else 'Unknown'
 
 
 def pct(n, d):
@@ -119,16 +178,22 @@ def main():
             store_names.add(str(m['store']).strip())
         if present(m.get('main_category')):
             main_categories.add(str(m['main_category']).strip())
-        if isinstance(m.get('categories'), list):
-            for val in m['categories']:
-                if isinstance(val, str) and present(val):
-                    category_labels.add(val.strip())
+        for val in category_strings(m.get('categories')):
+            category_labels.add(val)
         flags = {f: valid_price(m.get(f)) if f == 'price' else present(m.get(f)) for f in fields}
         flags['image_url_reference'] = has_image_url(m.get('images'))
         flags['structured_product_info'] = any(flags[f] for f in ('store', 'categories', 'price'))
         present_by_product[item] = flags
         for field, yes in flags.items():
             coverage[field]['products'] += int(yes)
+
+    by_category_reviews = defaultdict(lambda: Counter())
+    by_category_products = defaultdict(lambda: Counter())
+    for item, m in metadata.items():
+        cat = normalized_category(m.get('main_category'))
+        by_category_products[cat]['total'] += 1
+        for f in ('price', 'categories', 'image_url_reference'):
+            by_category_products[cat][f] += int(present_by_product[item][f])
 
     reviews = 0
     group_rows = Counter()
@@ -150,6 +215,10 @@ def main():
         if item not in metadata:
             raise SystemExit(f'Review item {item!r} is not in metadata; investigate before splitting.')
         match_count += 1
+        cat = normalized_category(metadata[item].get('main_category'))
+        by_category_reviews[cat]['total'] += 1
+        for f in ('price', 'categories', 'image_url_reference'):
+            by_category_reviews[cat][f] += int(present_by_product[item][f])
         group_rows[item] += 1
         user = r.get('user_id')
         if present(user):
@@ -215,7 +284,17 @@ def main():
         'val_test': len(split_users['val'] & split_users['test']),
     }
 
-    with (CONFIG_DIR / 'product_group_split_v1.csv').open('w', newline='', encoding='utf-8-sig') as f:
+    # Preserve an existing held-out test split. A changed assignment should
+    # trigger investigation, not silently overwrite the previous split.
+    split_file = CONFIG_DIR / 'product_group_split_v1.csv'
+    if split_file.is_file():
+        with split_file.open('r', newline='', encoding='utf-8-sig') as f:
+            previous = {row['item_id']: row['split'] for row in csv.DictReader(f)}
+        if previous != assignment:
+            raise SystemExit('STOP: Saved product split differs from the proposed split. '
+                             'Keep the original test split; investigate dataset/seed changes.')
+
+    with split_file.open('w', newline='', encoding='utf-8-sig') as f:
         w = csv.writer(f)
         w.writerow(('item_id', 'split'))
         for item in sorted(assignment):
@@ -231,7 +310,26 @@ def main():
                         '' if v['products'] is None else pct(v['products'], len(metadata)),
                         v['reviews'], reviews, pct(v['reviews'], reviews)))
 
+    # Missingness by broad product category. A tiny subgroup is descriptive
+    # only, and cannot support claims about systematic missingness.
+    with (REPORT_DIR / 'modality_by_main_category.csv').open('w', newline='', encoding='utf-8-sig') as f:
+        w = csv.writer(f)
+        w.writerow(('main_category', 'products', 'reviews', 'product_price_pct',
+                    'review_price_pct', 'product_image_url_pct', 'review_image_url_pct',
+                    'product_categories_pct', 'review_categories_pct'))
+        for cat in sorted(by_category_products):
+            p = by_category_products[cat]
+            r = by_category_reviews[cat]
+            w.writerow((cat, p['total'], r['total'], pct(p['price'], p['total']),
+                        pct(r['price'], r['total']),
+                        pct(p['image_url_reference'], p['total']),
+                        pct(r['image_url_reference'], r['total']),
+                        pct(p['categories'], p['total']),
+                        pct(r['categories'], r['total'])))
+
     summary = {
+        'audit_version': '2.0-corrected-serialized-list-image-and-category-detection',
+        'modality_by_main_category_file': 'reports/phase1/modality_by_main_category.csv',
         'dataset_limitations': 'Third-party filtered sample; percentages are not representative of all Amazon reviews.',
         'source_review_file': str(REVIEWS.relative_to(ROOT)).replace('\\', '/'),
         'source_metadata_file': str(METADATA.relative_to(ROOT)).replace('\\', '/'),
@@ -262,6 +360,8 @@ def main():
                                'user_id as a model feature', 'item_id as a model feature'],
         'warnings': [
             'Image URL presence does not imply that an image can be downloaded or decoded.',
+            'Category presence reflects parsed nonempty category labels; a serialized empty list counts as missing.',
+            'Missingness across broad main_category groups is descriptive and may be underpowered for small categories.',
             'The product-group split does not ensure disjoint users or chronological ordering.',
             'No text vectorizers, imputers, or models have been fitted; use train only for fitting.',
             'Validation/test labels are used only to document class balance, never to choose hyperparameters based on test performance.',
@@ -271,7 +371,7 @@ def main():
         json.dump(summary, f, indent=2, ensure_ascii=False)
         f.write('\n')
 
-    print('=== PHASE 1: MODALITY COVERAGE & PRODUCT-DISJOINT SPLIT ===')
+    print('=== PHASE 1: CORRECTED MODALITY COVERAGE AUDIT (v2) ===')
     print(f'Reviews: {reviews:,} | Unique products: {n:,} | Metadata matches: {match_count:,}')
     print(f'High class (4-5): {pos_total:,}/{reviews:,} = {pct(pos_total, reviews):.2f}%')
     print(f'Empty review text: {text_missing:,}')
@@ -288,7 +388,9 @@ def main():
     print('User overlaps (expected; this is product-disjoint, not user-disjoint):', overlaps)
     print('Saved:', REPORT_DIR / 'modality_coverage.csv')
     print('Saved:', REPORT_DIR / 'modality_split_audit.json')
+    print('Saved:', REPORT_DIR / 'modality_by_main_category.csv')
     print('Saved:', CONFIG_DIR / 'product_group_split_v1.csv')
+    print('NOTE: Only counts of image URL references are checked; images are not downloaded.')
     print('NOTE: Keep test data untouched for later evaluation.')
 
 

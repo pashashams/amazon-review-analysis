@@ -1,4 +1,6 @@
 {
+  "audit_version": "2.0-corrected-serialized-list-image-and-category-detection",
+  "modality_by_main_category_file": "reports/phase1/modality_by_main_category.csv",
   "dataset_limitations": "Third-party filtered sample; percentages are not representative of all Amazon reviews.",
   "source_review_file": "data/processed/reviews_deduplicated.jsonl.gz",
   "source_metadata_file": "data/meta_sample.jsonl.gz",
@@ -35,10 +37,10 @@
       "reviews_pct": 100.0
     },
     "categories": {
-      "available_products": 2216,
-      "products_pct": 100.0,
-      "available_reviews": 10192,
-      "reviews_pct": 100.0
+      "available_products": 0,
+      "products_pct": 0.0,
+      "available_reviews": 0,
+      "reviews_pct": 0.0
     },
     "price": {
       "available_products": 431,
@@ -47,22 +49,22 @@
       "reviews_pct": 19.57
     },
     "features": {
-      "available_products": 2216,
-      "products_pct": 100.0,
-      "available_reviews": 10192,
-      "reviews_pct": 100.0
+      "available_products": 536,
+      "products_pct": 24.19,
+      "available_reviews": 2546,
+      "reviews_pct": 24.98
     },
     "description": {
-      "available_products": 2216,
-      "products_pct": 100.0,
-      "available_reviews": 10192,
-      "reviews_pct": 100.0
+      "available_products": 298,
+      "products_pct": 13.45,
+      "available_reviews": 1088,
+      "reviews_pct": 10.68
     },
     "details": {
-      "available_products": 2216,
-      "products_pct": 100.0,
-      "available_reviews": 10192,
-      "reviews_pct": 100.0
+      "available_products": 2184,
+      "products_pct": 98.56,
+      "available_reviews": 10073,
+      "reviews_pct": 98.83
     },
     "images": {
       "available_products": 2216,
@@ -71,16 +73,16 @@
       "reviews_pct": 100.0
     },
     "videos": {
+      "available_products": 877,
+      "products_pct": 39.58,
+      "available_reviews": 4596,
+      "reviews_pct": 45.09
+    },
+    "image_url_reference": {
       "available_products": 2216,
       "products_pct": 100.0,
       "available_reviews": 10192,
       "reviews_pct": 100.0
-    },
-    "image_url_reference": {
-      "available_products": 0,
-      "products_pct": 0.0,
-      "available_reviews": 0,
-      "reviews_pct": 0.0
     },
     "review_text": {
       "available_products": null,
@@ -95,10 +97,10 @@
       "reviews_pct": 100.0
     },
     "structured_product_info": {
-      "available_products": 2216,
-      "products_pct": 100.0,
-      "available_reviews": 10192,
-      "reviews_pct": 100.0
+      "available_products": 2135,
+      "products_pct": 96.34,
+      "available_reviews": 9908,
+      "reviews_pct": 97.21
     }
   },
   "split_method": "SHA256 ordering of unique item_id with seed=42, 70/15/15 by number of products",
@@ -145,6 +147,8 @@
   ],
   "warnings": [
     "Image URL presence does not imply that an image can be downloaded or decoded.",
+    "Category presence reflects parsed nonempty category labels; a serialized empty list counts as missing.",
+    "Missingness across broad main_category groups is descriptive and may be underpowered for small categories.",
     "The product-group split does not ensure disjoint users or chronological ordering.",
     "No text vectorizers, imputers, or models have been fitted; use train only for fitting.",
     "Validation/test labels are used only to document class balance, never to choose hyperparameters based on test performance."
