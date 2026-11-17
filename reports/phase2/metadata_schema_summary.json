@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "raw_records": 2216,
+    "unique_products": 2216,
+    "duplicate_ids": 0,
+    "missing_ids": 0,
+    "details_parseable_products": 2216,
+    "details_nonempty_products": 2184,
+    "details_unparseable_products": 0,
+    "details_key_count": 130,
+    "main_category_distribution": {
+      "All Beauty": 2179,
+      "Premium Beauty": 37
+    }
+  },
+  "reviews": {
+    "review_count": 10192,
+    "unique_products": 2216,
+    "missing_item_ids": 0,
+    "unique_users": 2087
+  },
+  "split_integrity": {
+    "metadata_products": 2216,
+    "split_unique_products": 2216,
+    "review_unique_products": 2216,
+    "duplicate_split_ids": 0,
+    "conflicting_split_ids": 0,
+    "metadata_products_missing_from_split": 0,
+    "unknown_products_in_split": 0,
+    "review_products_missing_metadata": 0,
+    "review_products_missing_split": 0,
+    "reviews_missing_split": 0,
+    "unexpected_split_labels": [],
+    "product_overlaps": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "product_disjoint": true,
+    "split_summary": {
+      "train": {
+        "products": 1551,
+        "reviews": 7090
+      },
+      "val": {
+        "products": 332,
+        "reviews": 1487
+      },
+      "test": {
+        "products": 333,
+        "reviews": 1615
+      }
+    }
+  }
+}

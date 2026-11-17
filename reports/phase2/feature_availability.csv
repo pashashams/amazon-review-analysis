@@ -1,0 +1,13 @@
+feature,available_reviews,total_reviews,coverage_pct
+review_text,10182,10192,99.9
+review_title,10192,10192,100.0
+store,9771,10192,95.87
+main_category,10192,10192,100.0
+price,1995,10192,19.57
+features,2546,10192,24.98
+description,1088,10192,10.68
+details,10073,10192,98.83
+categories,0,10192,0.0
+image_url_reference,10192,10192,100.0
+average_rating,10192,10192,100.0
+rating_number,10192,10192,100.0

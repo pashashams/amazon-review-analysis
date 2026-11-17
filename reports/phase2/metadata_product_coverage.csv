@@ -1,0 +1,12 @@
+feature,available_products,missing_products,total_products,coverage_pct
+product_title,2215,1,2216,99.95
+store,2109,107,2216,95.17
+main_category,2216,0,2216,100.0
+price,431,1785,2216,19.45
+features,536,1680,2216,24.19
+description,298,1918,2216,13.45
+details,2184,32,2216,98.56
+categories,0,2216,2216,0.0
+image_url_reference,2216,0,2216,100.0
+average_rating,2216,0,2216,100.0
+rating_number,2216,0,2216,100.0

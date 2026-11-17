@@ -1,0 +1,63 @@
+{
+  "review_count": 10192,
+  "metadata_count": 2216,
+  "unique_review_products": 2216,
+  "unique_metadata_products": 2216,
+  "duplicate_metadata_item_ids": 0,
+  "metadata_matches": 10192,
+  "unique_users": 2087,
+  "rating_distribution": {
+    "1": 332,
+    "2": 389,
+    "3": 1100,
+    "4": 2539,
+    "5": 5832
+  },
+  "review_year_distribution": {
+    "2004": 2,
+    "2007": 6,
+    "2008": 9,
+    "2009": 7,
+    "2010": 3,
+    "2011": 4,
+    "2012": 5,
+    "2013": 20,
+    "2014": 94,
+    "2015": 268,
+    "2016": 290,
+    "2017": 161,
+    "2018": 260,
+    "2019": 611,
+    "2020": 3119,
+    "2021": 2980,
+    "2022": 2093,
+    "2023": 260
+  },
+  "main_category_distribution": {
+    "All Beauty": 2179,
+    "Premium Beauty": 37
+  },
+  "review_word_count": {
+    "median": 68.0,
+    "p95": 264.4499999999989,
+    "max": 1852
+  },
+  "price": {
+    "known_products": 431,
+    "known_reviews": 1995
+  },
+  "helpful_vote": {
+    "median": 0.0,
+    "p95": 2.0,
+    "positive_count": 2108
+  },
+  "verified_purchase": {
+    "False": 9169,
+    "True": 1023
+  },
+  "latest_review_timestamp_utc": "2023-08-21 01:42:39+00:00",
+  "split_columns": [
+    "item_id",
+    "split"
+  ]
+}

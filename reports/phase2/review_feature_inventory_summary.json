@@ -1,0 +1,101 @@
+{
+  "review_count": 10192,
+  "unique_products": 2216,
+  "unique_users": 2087,
+  "metadata_matches": 10192,
+  "unmatched_metadata_reviews": 0,
+  "rating_distribution": {
+    "1": 332,
+    "2": 389,
+    "3": 1100,
+    "4": 2539,
+    "5": 5832
+  },
+  "target_distribution": {
+    "0": 1821,
+    "1": 8371
+  },
+  "review_year_distribution": {
+    "2004": 2,
+    "2007": 6,
+    "2008": 9,
+    "2009": 7,
+    "2010": 3,
+    "2011": 4,
+    "2012": 5,
+    "2013": 20,
+    "2014": 94,
+    "2015": 268,
+    "2016": 290,
+    "2017": 161,
+    "2018": 260,
+    "2019": 611,
+    "2020": 3119,
+    "2021": 2980,
+    "2022": 2093,
+    "2023": 260
+  },
+  "main_category_distribution": {
+    "All Beauty": 9984,
+    "Premium Beauty": 208
+  },
+  "timestamp_validation": {
+    "detected_unit": "s",
+    "valid_timestamps": 10192,
+    "missing_timestamps": 0,
+    "minimum_date_utc": "2004-12-23 15:01:54+00:00",
+    "maximum_date_utc": "2023-08-21 01:42:39+00:00",
+    "reference_date_utc": "2023-08-21 01:42:39+00:00"
+  },
+  "split_summary": {
+    "train": {
+      "reviews": 7090,
+      "products": 1551,
+      "high_rating": 5832,
+      "low_rating": 1258,
+      "missing_target": 0
+    },
+    "val": {
+      "reviews": 1487,
+      "products": 332,
+      "high_rating": 1226,
+      "low_rating": 261,
+      "missing_target": 0
+    },
+    "test": {
+      "reviews": 1615,
+      "products": 333,
+      "high_rating": 1313,
+      "low_rating": 302,
+      "missing_target": 0
+    }
+  },
+  "split_integrity": {
+    "metadata_products": 2216,
+    "split_products": 2216,
+    "duplicate_metadata_ids": 0,
+    "duplicate_split_ids": 0,
+    "metadata_products_missing_from_split": 0,
+    "unknown_products_in_split": 0,
+    "reviews_missing_split": 0,
+    "product_overlaps": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    }
+  },
+  "feature_count": 38,
+  "input_candidate_count": 32,
+  "diagnostic_only": [
+    "helpful_vote",
+    "image_url_reference"
+  ],
+  "target_only": [
+    "rating",
+    "target_high_rating"
+  ],
+  "leakage_exclusions": [
+    "average_rating",
+    "rating_number"
+  ]
+}
