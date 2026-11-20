@@ -1,0 +1,31 @@
+feature,modality,derived_from,rationale,fitted_parameters_train_only
+clean_review_text_tfidf_1_2gram,review_text,HTML-cleaned review title and body,Classical sparse representation of review wording; Train-fitted unigrams/bigrams preserve local phrases without target labels,yes; vocabulary and IDF
+product_text_tfidf_1_2gram,product_text,"product title, feature bullets, and description",Separates product semantics from customer language and supports product-side and multimodal pattern comparisons,yes; vocabulary and IDF
+main_category,product_structured,product metadata/details,Broad product family for domain-level grouping,yes; infrequent-category pooling and one-hot categories
+store,product_structured,product metadata/details,Seller/store identity; missing values remain an explicit UNKNOWN category,yes; infrequent-category pooling and one-hot categories
+brand,product_structured,product metadata/details,Brand identity; missingness may be informative and is audited post-hoc,yes; infrequent-category pooling and one-hot categories
+item_form,product_structured,product metadata/details,Physical/form-factor attribute extracted from product details,yes; infrequent-category pooling and one-hot categories
+skin_type,product_structured,product metadata/details,Intended skin-type attribute extracted from product details,yes; infrequent-category pooling and one-hot categories
+hair_type,product_structured,product metadata/details,Intended hair-type attribute extracted from product details,yes; infrequent-category pooling and one-hot categories
+log_price,product_structured,product metadata,Log transform to reduce skew; price is missing for many products,yes; imputation/scaling
+price_missing,product_structured,product metadata,Preserve the fact that the seller did not publish a parseable price,yes; imputation/scaling
+product_title_log_words,product_structured,product metadata,Approximate specificity/length of product title,yes; imputation/scaling
+product_features_log_count,product_structured,product metadata,Number of advertised feature bullets,yes; imputation/scaling
+product_description_log_words,product_structured,product metadata,Amount of available product description text,yes; imputation/scaling
+product_details_log_count,product_structured,product metadata,Completeness of product detail dictionary,yes; imputation/scaling
+product_title_missing,product_structured,product metadata,Availability of product title,yes; imputation/scaling
+product_features_missing,product_structured,product metadata,Availability of product features,yes; imputation/scaling
+product_description_missing,product_structured,product metadata,Availability of product description,yes; imputation/scaling
+review_body_log_words,review_context,review at publication,Length of customer feedback after HTML cleanup,yes; imputation/scaling
+review_title_log_words,review_context,review at publication,Length of review headline after cleanup,yes; imputation/scaling
+review_body_log_chars,review_context,review at publication,Character length may contain additional detail beyond word count,yes; imputation/scaling
+review_exclamation_log_count,review_context,review at publication,Punctuation intensity; not a sentiment label,yes; imputation/scaling
+review_question_log_count,review_context,review at publication,Presence/frequency of questions in review,yes; imputation/scaling
+review_has_body,review_context,review at publication,Distinguish missing/empty review body from short text,yes; imputation/scaling
+review_has_title,review_context,review at publication,Distinguish missing/empty review headline,yes; imputation/scaling
+review_year,review_context,review at publication,Calendar year recorded at review publication time,yes; imputation/scaling
+review_age_days_from_train_max,review_context,review at publication,Days between publication and the latest Train review; the reference is derived from Train only so Validation/Test cannot influence it,yes; imputation/scaling
+review_month_sin,review_context,review at publication,Cyclical month encoding: January adjacent to December,yes; imputation/scaling
+review_month_cos,review_context,review at publication,Second dimension of cyclic calendar-month encoding,yes; imputation/scaling
+verified_purchase,review_context,review at publication,Verified-purchase status observed for the review,yes; imputation/scaling
+verified_purchase_missing,review_context,review at publication,Indicates unavailable/unrecognized verification status,yes; imputation/scaling

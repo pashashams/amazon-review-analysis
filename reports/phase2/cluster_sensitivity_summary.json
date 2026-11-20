@@ -1,0 +1,121 @@
+{
+  "protocol": "Fixed k from original models; same clustering seeds and sampled train IDs; each new transform fitted only on Train.",
+  "original_k": {
+    "text": 8,
+    "metadata": 8,
+    "combined": 3
+  },
+  "train_rows": 7090,
+  "train_markup_before_count": 2028,
+  "train_markup_after_count": 0,
+  "train_modified_text_count": 2043,
+  "train_price_missing_review_pct": 80.08,
+  "validation_usage": "none",
+  "test_usage": "no Test observations used for fitting, tuning or metrics; join source loader reads raw records before Train filtering",
+  "results": [
+    {
+      "variant": "original_text",
+      "modality": "text",
+      "fixed_k": 8,
+      "actual_clusters": 8,
+      "silhouette_sample": 0.043879,
+      "mean_seed_stability_ari": 0.361077,
+      "ari_vs_original_partition": 1.0,
+      "largest_cluster_pct": 17.616,
+      "price_missing_partition_purity": 0.800846,
+      "cluster_sizes": "1249;833;880;1218;868;345;1051;646"
+    },
+    {
+      "variant": "original_metadata",
+      "modality": "metadata",
+      "fixed_k": 8,
+      "actual_clusters": 8,
+      "silhouette_sample": 0.32006,
+      "mean_seed_stability_ari": 0.767115,
+      "ari_vs_original_partition": 1.0,
+      "largest_cluster_pct": 28.279,
+      "price_missing_partition_purity": 1.0,
+      "cluster_sizes": "1049;508;1409;2005;1022;348;556;193"
+    },
+    {
+      "variant": "original_combined",
+      "modality": "combined",
+      "fixed_k": 3,
+      "actual_clusters": 3,
+      "silhouette_sample": 0.136274,
+      "mean_seed_stability_ari": 0.405838,
+      "ari_vs_original_partition": 1.0,
+      "largest_cluster_pct": 80.085,
+      "price_missing_partition_purity": 1.0,
+      "cluster_sizes": "5678;722;690"
+    },
+    {
+      "variant": "clean_text",
+      "modality": "text",
+      "fixed_k": 8,
+      "actual_clusters": 8,
+      "silhouette_sample": 0.047811,
+      "mean_seed_stability_ari": 0.474322,
+      "ari_vs_original_partition": 0.365526,
+      "largest_cluster_pct": 21.946,
+      "price_missing_partition_purity": 0.800846,
+      "cluster_sizes": "1102;1050;571;475;927;962;447;1556"
+    },
+    {
+      "variant": "no_price_metadata",
+      "modality": "metadata",
+      "fixed_k": 8,
+      "actual_clusters": 8,
+      "silhouette_sample": 0.344489,
+      "mean_seed_stability_ari": 0.665322,
+      "ari_vs_original_partition": 0.566432,
+      "largest_cluster_pct": 27.927,
+      "price_missing_partition_purity": 0.800846,
+      "cluster_sizes": "890;228;1424;1980;374;754;1313;127"
+    },
+    {
+      "variant": "combined_clean_text_only",
+      "modality": "combined",
+      "fixed_k": 3,
+      "actual_clusters": 3,
+      "silhouette_sample": 0.072334,
+      "mean_seed_stability_ari": 0.998714,
+      "ari_vs_original_partition": 0.395586,
+      "largest_cluster_pct": 48.35,
+      "price_missing_partition_purity": 1.0,
+      "cluster_sizes": "2250;1412;3428"
+    },
+    {
+      "variant": "combined_no_price_only",
+      "modality": "combined",
+      "fixed_k": 3,
+      "actual_clusters": 3,
+      "silhouette_sample": 0.054951,
+      "mean_seed_stability_ari": 0.361028,
+      "ari_vs_original_partition": 0.024471,
+      "largest_cluster_pct": 46.671,
+      "price_missing_partition_purity": 0.800846,
+      "cluster_sizes": "1622;3309;2159"
+    },
+    {
+      "variant": "combined_clean_and_no_price",
+      "modality": "combined",
+      "fixed_k": 3,
+      "actual_clusters": 3,
+      "silhouette_sample": 0.054018,
+      "mean_seed_stability_ari": 0.480792,
+      "ari_vs_original_partition": -0.01131,
+      "largest_cluster_pct": 56.15,
+      "price_missing_partition_purity": 0.800846,
+      "cluster_sizes": "2671;3981;438"
+    }
+  ],
+  "limitations": [
+    "These are controlled feature ablations at the original k, not a new k optimization.",
+    "Cluster IDs have no correspondence between variants; use ARI, not label equality.",
+    "Distinct-product percentages from earlier diagnostics and review-weighted percentages here use different denominators.",
+    "Ablation does not prove causality; removing price can reveal other missingness effects.",
+    "TruncatedSVD captures sparse linear variation, not necessarily semantic information.",
+    "No prior baseline files are overwritten."
+  ]
+}

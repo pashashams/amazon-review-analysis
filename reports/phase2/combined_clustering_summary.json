@@ -1,0 +1,57 @@
+{
+  "representation": "combined (64 text SVD + 32 metadata SVD), block L2 normalized",
+  "clustering_algorithm": "MiniBatchKMeans",
+  "fit_only_on": "train",
+  "selection_uses": "train-only sampled silhouette; cluster-size constraint >= 1%",
+  "test_used_for": "not_loaded",
+  "validation_used_for": "predict_only_after_k_selection",
+  "seed": 42,
+  "candidate_k": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    8
+  ],
+  "silhouette_sample_size": 1000,
+  "train_shape": [
+    7090,
+    96
+  ],
+  "validation_shape": [
+    1487,
+    96
+  ],
+  "chosen_k": 3,
+  "cluster_size_rule_fallback": false,
+  "train_cluster_sizes": [
+    5678,
+    722,
+    690
+  ],
+  "validation_cluster_sizes": [
+    1240,
+    98,
+    149
+  ],
+  "seed_stability_pairwise_ari": [
+    {
+      "seed_a": 42,
+      "seed_b": 52,
+      "adjusted_rand_index": 0.47572989282246886
+    },
+    {
+      "seed_a": 42,
+      "seed_b": 62,
+      "adjusted_rand_index": 0.3958658437250135
+    },
+    {
+      "seed_a": 52,
+      "seed_b": 62,
+      "adjusted_rand_index": 0.3459172806417873
+    }
+  ],
+  "mean_seed_stability_ari": 0.4058376723964232,
+  "note": "Silhouette is calculated on a fixed random TRAIN sample in the 96-D representation. The PCA scatter is illustrative, not the clustering input. Validation labels are assignments only, not used to choose k. No rating or target labels enter clustering."
+}

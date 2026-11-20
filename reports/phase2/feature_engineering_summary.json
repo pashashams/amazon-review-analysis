@@ -1,0 +1,104 @@
+{
+  "protocol": "Train-only fit; Validation transform only; Test excluded from all fit/selection/evaluation",
+  "source_loader": "phase2_preprocessing.load_and_join; Test rows are read only for join/split integrity checks",
+  "train_rows": 7090,
+  "val_rows": 1487,
+  "train_products": 1551,
+  "val_products": 332,
+  "train_markup_before_pct": 28.6,
+  "train_markup_after_pct": 0.0,
+  "review_text_changed_train_pct": 28.82,
+  "product_missing_price_train_pct_reviews": 80.08,
+  "review_age_reference_utc": "2023-08-21T01:42:39+00:00",
+  "review_age_reference_fit_on": "train_only",
+  "review_age_train_range_days": [
+    0.0,
+    6814.445
+  ],
+  "review_age_validation_negative_rows": 0,
+  "train_feature_matrices": {
+    "review_text_train": [
+      7090,
+      8000
+    ],
+    "review_text_val": [
+      1487,
+      8000
+    ],
+    "product_text_train": [
+      7090,
+      3000
+    ],
+    "product_text_val": [
+      1487,
+      3000
+    ],
+    "product_structured_train": [
+      7090,
+      204
+    ],
+    "product_structured_val": [
+      1487,
+      204
+    ],
+    "review_context_train": [
+      7090,
+      13
+    ],
+    "review_context_val": [
+      1487,
+      13
+    ]
+  },
+  "review_text_vocabulary_size": 8000,
+  "product_text_vocabulary_size": 3000,
+  "product_numeric_columns": [
+    "log_price",
+    "price_missing",
+    "product_title_log_words",
+    "product_features_log_count",
+    "product_description_log_words",
+    "product_details_log_count",
+    "product_title_missing",
+    "product_features_missing",
+    "product_description_missing"
+  ],
+  "review_numeric_columns": [
+    "review_body_log_words",
+    "review_title_log_words",
+    "review_body_log_chars",
+    "review_exclamation_log_count",
+    "review_question_log_count",
+    "review_has_body",
+    "review_has_title",
+    "review_year",
+    "review_age_days_from_train_max",
+    "review_month_sin",
+    "review_month_cos",
+    "verified_purchase",
+    "verified_purchase_missing"
+  ],
+  "product_categorical_columns": [
+    "main_category",
+    "store",
+    "brand",
+    "item_form",
+    "skin_type",
+    "hair_type"
+  ],
+  "excluded_from_input": [
+    "rating",
+    "target_high_rating",
+    "average_rating",
+    "rating_number",
+    "helpful_vote",
+    "item_id",
+    "user_id"
+  ],
+  "next_steps": [
+    "Review engineered feature distributions and verify saved transformers",
+    "Use product text and numeric features in future modality ablations",
+    "Re-fit reduced representations in separate experiment before comparing clustering"
+  ],
+  "warning": "Missingness can dominate clustering; preserve separate price-ablation results. Review context is not product metadata and must be accounted for in phase-3 ablation comparisons."
+}

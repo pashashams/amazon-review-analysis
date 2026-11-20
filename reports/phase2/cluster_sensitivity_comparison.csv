@@ -1,0 +1,9 @@
+variant,modality,fixed_k,actual_clusters,silhouette_sample,mean_seed_stability_ari,ari_vs_original_partition,largest_cluster_pct,price_missing_partition_purity,cluster_sizes
+original_text,text,8,8,0.043879,0.361077,1.0,17.616,0.800846,1249;833;880;1218;868;345;1051;646
+original_metadata,metadata,8,8,0.32006,0.767115,1.0,28.279,1.0,1049;508;1409;2005;1022;348;556;193
+original_combined,combined,3,3,0.136274,0.405838,1.0,80.085,1.0,5678;722;690
+clean_text,text,8,8,0.047811,0.474322,0.365526,21.946,0.800846,1102;1050;571;475;927;962;447;1556
+no_price_metadata,metadata,8,8,0.344489,0.665322,0.566432,27.927,0.800846,890;228;1424;1980;374;754;1313;127
+combined_clean_text_only,combined,3,3,0.072334,0.998714,0.395586,48.35,1.0,2250;1412;3428
+combined_no_price_only,combined,3,3,0.054951,0.361028,0.024471,46.671,0.800846,1622;3309;2159
+combined_clean_and_no_price,combined,3,3,0.054018,0.480792,-0.01131,56.15,0.800846,2671;3981;438

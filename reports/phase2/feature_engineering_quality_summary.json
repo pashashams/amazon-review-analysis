@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "fit_performed": false,
+  "test_used_for_fitting_or_metrics": false,
+  "test_loaded_for_source_join_integrity_only": true,
+  "train_rows": 7090,
+  "val_rows": 1487,
+  "train_unique_products": 1551,
+  "val_unique_products": 332,
+  "train_markup_before_pct": 28.6,
+  "train_markup_after_pct": 0.0,
+  "modalities": {
+    "review_text": {
+      "n_features": 8000,
+      "constant_train_features": 0,
+      "constant_train_feature_examples": [],
+      "product_consistency": null
+    },
+    "product_text": {
+      "n_features": 3000,
+      "constant_train_features": 0,
+      "constant_train_feature_examples": [],
+      "product_consistency": {
+        "train": {
+          "groups_with_multiple_reviews": 1122,
+          "extra_reviews_checked": 5539
+        },
+        "val": {
+          "groups_with_multiple_reviews": 239,
+          "extra_reviews_checked": 1155
+        }
+      }
+    },
+    "product_structured": {
+      "n_features": 204,
+      "constant_train_features": 0,
+      "constant_train_feature_examples": [],
+      "product_consistency": {
+        "train": {
+          "groups_with_multiple_reviews": 1122,
+          "extra_reviews_checked": 5539
+        },
+        "val": {
+          "groups_with_multiple_reviews": 239,
+          "extra_reviews_checked": 1155
+        }
+      }
+    },
+    "review_context": {
+      "n_features": 13,
+      "constant_train_features": 2,
+      "constant_train_feature_examples": [
+        "numeric__review_has_title",
+        "numeric__verified_purchase_missing"
+      ],
+      "product_consistency": null
+    }
+  },
+  "notes": [
+    "Numeric feature standardization is fitted on Train only.",
+    "Some constant columns are expected for sparse, low-coverage source fields.",
+    "Product consistency checks test repeat reviews of the same product.",
+    "Reconstructed sample transforms are compared to disk caches, without refitting.",
+    "This script does not assess predictive accuracy or semantic cluster quality."
+  ]
+}

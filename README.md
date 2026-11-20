@@ -1,6 +1,8 @@
 # Amazon Reviews’23 — All_Beauty (Track B)
 
-Data Analysis course project, Fall 1405. Phase 1: problem framing, data provenance, quality audit, EDA, leakage-aware split design. **No prediction model is trained in Phase 1.**
+Data Analysis course project, Fall 1405. Phase 1 covers problem framing, data provenance, quality audit, EDA, and leakage-aware split design. Phase 2 covers reproducible preprocessing, feature engineering, dimensionality reduction, and unsupervised pattern discovery. **No supervised prediction model has been trained in Phase 1 or Phase 2.**
+
+Phase 1 is committed and tagged `phase-1`. The Phase 2 analytical pipeline is complete locally and its strict release validator reports **77 PASS, 0 WARN, 0 FAIL**. Its release commit, push, and official `phase-2` tag remain intentionally pending explicit user review and authorization.
 
 ## Source and scope
 
@@ -47,11 +49,136 @@ The scripts in `src/` read local input files and save auditable results under `r
 - Product-disjoint split: Train 7,090 reviews / 1,551 products; Validation 1,487 / 332; Test 1,615 / 333. The same product is not shared across partitions; users may overlap.
 - Category values and image references reported by automated extraction should be interpreted cautiously; nested metadata fields can exist without usable content.
 
+## Phase 2 protocol
+
+The fixed product-disjoint split is never regenerated or modified. All learned text vocabularies, scalers, imputers, dimensionality reducers, cluster models, and parameter choices are fitted or selected on Train only.
+
+| Partition | Reviews | Products | Permitted Phase-2 use |
+|---|---:|---:|---|
+| Train | 7,090 | 1,551 | Fit transformations; select and fit clusters; descriptive post-hoc interpretation |
+| Validation | 1,487 | 332 | Transform and assign to already-frozen clusters only |
+| Test | 1,615 | 333 | Locked; IDs may be read only for source-join and split-integrity assertions |
+
+There is zero product overlap between the three partitions. Ratings, `target_high_rating`, product `average_rating`, and `rating_number` never enter the dimensionality-reduction or clustering representations. Train ratings are used only after clustering for descriptive cluster profiles. Validation ratings are not used for selection or metrics, and Test is not fitted, transformed, clustered, tuned, interpreted, or evaluated.
+
+Reproducibility constants:
+
+- Main random seed: `42`.
+- K-means stability seeds: `42`, `52`, `62`.
+- 80% Train subsample-stability seeds: `142`, `152`, `162`.
+- Candidate cluster counts: `2, 3, 4, 5, 6, 8, 10, 12`.
+
+## Phase 2 final feature representations
+
+The final pipeline keeps review and product information separate until explicitly weighted fusion. Exactly four independent `TruncatedSVD` models are fitted on Train—one per feature block—then each block is row-L2-normalized and combined with equal block weights (`1/sqrt(2)` per member of a pair) so feature count or raw numeric scale does not determine dominance. Three additional two-dimensional PCA models are fitted only to draw the Review-side, Product-side, and Combined projections; PCA coordinates are not clustering inputs.
+
+| Block | Train input | Reduced dimensions | Explained variance |
+|---|---:|---:|---:|
+| Clean review TF-IDF | 8,000 | 64 | 13.3793% |
+| Review context | 13 (11 after removing 2 Train-constant columns) | 10 | 99.9609% |
+| Product-text TF-IDF | 3,000 | 32 | 21.4801% |
+| Structured product features | 204 | 32 | 95.1764% |
+
+The earlier feature-engineering milestone reported 12 Review-context columns. The final rerun added Train-referenced `review_age_days_from_train_max`, bringing the executed input to 13; two Train-constant columns were then removed and the remaining 11 columns were reduced to 10. All final artifacts and results use this `13 → 11 → 10` path.
+
+The resulting representations are Review-side `74`, Product-side `64`, and Combined `138` dimensions. HTML line-break artifacts were removed from review text; the Train artifact rate changed from 28.60% before cleaning to 0%. Price remains missing in 80.08% of Train review rows, so explicit missingness indicators and post-hoc dominance diagnostics are retained rather than treating imputation as observed price.
+
+## Phase 2 final clustering results
+
+`MiniBatchKMeans` was compared across all candidate `k` values using sampled Train silhouette, cluster-size and entropy safeguards, three-seed stability, and an 80% Train subsampling check. Validation was predicted only after each final Train model was frozen.
+
+| Representation | Chosen k | Sampled silhouette | Mean seed ARI | Mean 80% subsample ARI | Train cluster sizes |
+|---|---:|---:|---:|---:|---|
+| Review-side | 2 | 0.089417 | 0.351053 | 0.637831 | 3,786 / 3,304 |
+| Product-side | 2 | 0.151227 | 0.998427 | 0.980207 | 1,917 / 5,173 |
+| Combined | 2 | 0.072233 | 0.385368 | 0.325931 | 5,105 / 1,985 |
+
+All three selections occur at the lower boundary of the searched grid, so `k=2` is a defensible result within the evaluated candidates, not a claim of a global optimum. Product-side clusters are highly reproducible but are partly aligned with price availability: price-missingness NMI is 0.2146 with a 42.20 percentage-point cluster spread. Combined clusters show NMI 0.2392 and a 45.32-point spread. These are classified as material, not strong, under the documented heuristic; no strong missingness dominance was detected.
+
+The review-side partition is semantically more interpretable but less seed-stable. Its clusters contrast longer, usage-oriented reviews (median 117 words; post-hoc high-rating share 80.35%) with shorter, strongly positive reviews (37 words; 84.44%). These rating differences are descriptive and were never clustering inputs. Product-side and Combined post-hoc high-rating shares are much closer, while price availability and product vocabulary remain important distinctions.
+
+Combined weight sensitivity is a central limitation. Moving the Review-side squared-norm share from 0.50 to 0.35 preserved almost the same partition (ARI 0.9795 versus equal weighting) and raised silhouette to 0.0945, whereas a 0.65 Review-side share produced a substantially different partition (ARI 0.0056). A higher silhouette is therefore not treated as proof of better semantic clusters.
+
+## Reproducing Phase 2 (Python 3.11+)
+
+Expected local inputs:
+
+```text
+data/reviews_sample.jsonl.gz
+data/meta_sample.jsonl.gz
+data/processed/reviews_deduplicated.jsonl.gz
+configs/product_group_split_v1.csv
+da_p.pdf  # local official assignment reference; not an analytical input
+```
+
+Install the declared dependencies, then run the pipeline from the repository root in Windows PowerShell:
+
+```powershell
+python -m pip install -r .\requirements.txt
+
+# Source, schema, feature-availability, and Train EDA audits
+python .\src\phase2_input_audit.py
+python .\src\phase2_metadata_schema_audit.py
+python .\src\phase2_review_feature_inventory.py
+python .\src\phase2_eda.py
+
+# Historical baseline cache retained for auditability; final work uses phase2_fe_* artifacts
+python .\src\phase2_preprocessing.py
+
+# Final recommended Phase-2 pipeline
+python .\src\phase2_feature_engineering.py
+python .\src\phase2_feature_quality_audit.py
+python .\src\phase2_fe_dimensionality_reduction.py
+python .\src\phase2_fe_pattern_discovery.py
+
+# The editable report must exist before rendering
+python .\src\render_phase2_report.py
+
+# Strict release validation: both Markdown and PDF are required
+python .\src\phase2_final_validation.py
+```
+
+PDF rendering additionally requires a locally installed Google Chrome or Microsoft Edge; the renderer performs no browser download and fails with an actionable message if neither executable is available. The Python dependency ranges are recorded in `requirements.txt`.
+
+During report drafting only, `python .\src\phase2_final_validation.py --allow-missing-report` validates every non-report deliverable and records absent report files as warnings. It is not a substitute for the final strict command.
+
+The final code produces:
+
+- Sparse feature caches, Train-fitted transformers, reduced arrays, cluster models, and labels under ignored `data/processed/phase2_fe_*` paths.
+- Machine-readable inventories and audits in `reports/phase2/`, including `feature_engineering_inventory.csv`, `fe_dimensionality_reduction_summary.json`, all `final_clustering_*` tables, and final validation logs.
+- Dimensionality-reduction and clustering figures `figures/phase2/16_*.png` through `20_*.png`.
+- Editable `reports/phase2_report.md` and rendered/verified `reports/phase2.pdf`.
+
+## Phase 2 script status
+
+| Script group | Role | Status |
+|---|---|---|
+| `phase2_input_audit.py`, `phase2_metadata_schema_audit.py`, `phase2_review_feature_inventory.py`, `phase2_eda.py` | Source/schema audits and Train-only descriptive evidence | Current supporting analyses |
+| `phase2_preprocessing.py` | Original TF-IDF/metadata baseline cache and shared loading utilities | Historical baseline retained; not the final engineered representation |
+| `phase2_dimensionality_reduction.py`, `phase2_clustering_combined.py`, `phase2_clustering_modality_comparison.py` | Original text/metadata/combined experiments | Historical; results preserved |
+| `phase2_cluster_interpretation.py`, `phase2_cluster_diagnostics.py`, `phase2_clustering_sensitivity.py` | HTML, price, missing-brand, and stability diagnostics for the original experiments | Historical evidence retained |
+| `phase2_feature_engineering.py`, `phase2_feature_quality_audit.py` | Final Train-fitted feature blocks and integrity audit | Final recommended pipeline |
+| `phase2_fe_dimensionality_reduction.py` | Constant removal, SVD, block normalization/weighting, and three final representations | Final recommended pipeline |
+| `phase2_fe_pattern_discovery.py` | Final k search, stability/subsampling/weight sensitivity, interpretation, and representative examples | Final recommended pipeline |
+| `render_phase2_report.py`, `phase2_final_validation.py` | PDF render/page verification and fail-closed deliverable validation | Final release checks |
+
+## Phase 2 limitations
+
+- The third-party 3-core/recent-interaction subset is non-random and not representative of all Amazon Reviews'23 or necessarily all `All_Beauty` reviews.
+- Product metadata are incomplete and not guaranteed to reflect their state at review time; price is absent for roughly four in five Train review rows.
+- SVD discards information, silhouette values are low outside Product-side, and centroid-shaped k-means clusters are only one view of the data.
+- Product-side fitting is review-frequency weighted because product features are repeated per review; it is not a one-row-per-product clustering study.
+- Cluster IDs are arbitrary, the `k` grid is finite, and the selected boundary value does not prove global optimality.
+- Stability does not guarantee semantic usefulness: the highly stable Product-side result still reflects missingness structure.
+- Phase 2 makes no predictive, causal, or Test-set performance claim. Supervised Phase 3 work is deliberately out of scope.
+
 ## Files for submission
 
 - `PROJECT_CARD.md` — the 14 required proposal fields, updated with audited decisions.
 - `reports/phase1.pdf` — Phase-1 report (review the final PDF before submission).
+- `reports/phase2_report.md` and `reports/phase2.pdf` — editable and rendered Phase-2 report.
 - `src/` — reproducible code; `reports/phase1/` and `figures/phase1/` — supporting analysis artifacts.
+- `reports/phase2/` and `figures/phase2/` — Phase-2 inventories, parameter/stability results, interpretations, validation logs, and figures.
 - `AI_USAGE.md` — AI assistance disclosure and independent validation obligations.
 
-After reviewing changes, commit and push, then create and push the tag `phase-1`. GitHub and any separate course submission platform are distinct requirements.
+Phase 1 is already committed, pushed, and tagged `phase-1`. The strict Phase-2 validation currently passes (77/77 checks). Do not create a release commit, push, or the official `phase-2` tag until the user explicitly authorizes those Git operations. GitHub and any separate course submission platform remain distinct requirements.

@@ -1,0 +1,49 @@
+{
+  "fit_only_on": "train",
+  "validation_used_for": "transform_only",
+  "test_used_for": "not_loaded",
+  "random_state": 42,
+  "method": "TruncatedSVD for each modality; PCA for combined 2D plotting only",
+  "original_text_train_shape": [
+    7090,
+    8000
+  ],
+  "original_metadata_train_shape": [
+    7090,
+    197
+  ],
+  "text_reduced_train_shape": [
+    7090,
+    64
+  ],
+  "text_reduced_val_shape": [
+    1487,
+    64
+  ],
+  "metadata_reduced_train_shape": [
+    7090,
+    32
+  ],
+  "metadata_reduced_val_shape": [
+    1487,
+    32
+  ],
+  "combined_train_shape": [
+    7090,
+    96
+  ],
+  "combined_val_shape": [
+    1487,
+    96
+  ],
+  "text_explained_variance_ratio_sum": 0.13514168560504913,
+  "metadata_explained_variance_ratio_sum": 0.8926115438141909,
+  "plot_pca_explained_variance_ratio_sum": 0.14244790375232697,
+  "block_normalization": "L2 separately, then each multiplied by 1/sqrt(2)",
+  "clustering_representation": "reduced text / reduced metadata / combined (not 2D plot PCA)",
+  "warnings": [
+    "SVD projection may lose information; analyze stability and sensitivity later.",
+    "The third-party dataset was prefiltered and is not representative of full Amazon Reviews'23.",
+    "Validation and test labels were not used to learn any representation."
+  ]
+}

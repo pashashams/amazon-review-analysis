@@ -1,0 +1,5 @@
+block,method,input_train_rows,input_features_after_train_constant_removal,requested_dimensions,actual_dimensions,explained_variance_ratio_sum,train_zero_norm_rows,validation_zero_norm_rows,input_features_before_train_constant_removal,train_constant_features_removed
+review_text,TruncatedSVD followed by row L2 normalization,7090,8000,64,64,0.13379294914193451,4,0,8000,0
+product_text,TruncatedSVD followed by row L2 normalization,7090,3000,32,32,0.21480091754347086,13,10,3000,0
+product_structured,TruncatedSVD followed by row L2 normalization,7090,204,32,32,0.9517637134995311,0,0,204,0
+review_context,TruncatedSVD followed by row L2 normalization,7090,11,10,10,0.9996093321824446,0,0,13,2

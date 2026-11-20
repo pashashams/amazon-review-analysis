@@ -8,11 +8,15 @@ data/**
 *.parquet
 *.zip
 
+# Local course specification (reference only; not a project deliverable)
+/da_p.pdf
+
 # Python temporary files
 __pycache__/
 *.pyc
 .venv/
 venv/
+tmp/
 
 # Secrets
 .env

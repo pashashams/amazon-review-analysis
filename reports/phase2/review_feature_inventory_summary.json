@@ -1,73 +1,74 @@
 {
-  "review_count": 10192,
-  "unique_products": 2216,
-  "unique_users": 2087,
+  "analysis_scope": "train_only",
+  "test_used_for_source_split_integrity_only": true,
+  "test_used_for_feature_analysis": false,
+  "review_count": 7090,
+  "unique_products": 1551,
+  "unique_users": 1860,
+  "source_review_count_for_integrity": 10192,
+  "source_unique_products_for_integrity": 2216,
   "metadata_matches": 10192,
   "unmatched_metadata_reviews": 0,
+  "rating_distribution_scope": "train_only",
   "rating_distribution": {
-    "1": 332,
-    "2": 389,
-    "3": 1100,
-    "4": 2539,
-    "5": 5832
+    "1": 228,
+    "2": 259,
+    "3": 771,
+    "4": 1777,
+    "5": 4055
   },
+  "target_distribution_scope": "train_only_posthoc_description",
   "target_distribution": {
-    "0": 1821,
-    "1": 8371
+    "0": 1258,
+    "1": 5832
   },
+  "feature_availability_scope": "train_only",
   "review_year_distribution": {
     "2004": 2,
     "2007": 6,
     "2008": 9,
-    "2009": 7,
+    "2009": 4,
     "2010": 3,
-    "2011": 4,
-    "2012": 5,
-    "2013": 20,
-    "2014": 94,
-    "2015": 268,
-    "2016": 290,
-    "2017": 161,
-    "2018": 260,
-    "2019": 611,
-    "2020": 3119,
-    "2021": 2980,
-    "2022": 2093,
-    "2023": 260
+    "2011": 3,
+    "2012": 3,
+    "2013": 10,
+    "2014": 52,
+    "2015": 179,
+    "2016": 172,
+    "2017": 112,
+    "2018": 170,
+    "2019": 466,
+    "2020": 2158,
+    "2021": 2064,
+    "2022": 1488,
+    "2023": 189
   },
   "main_category_distribution": {
-    "All Beauty": 9984,
-    "Premium Beauty": 208
+    "All Beauty": 6975,
+    "Premium Beauty": 115
   },
   "timestamp_validation": {
+    "scope": "train_only",
     "detected_unit": "s",
-    "valid_timestamps": 10192,
+    "valid_timestamps": 7090,
     "missing_timestamps": 0,
     "minimum_date_utc": "2004-12-23 15:01:54+00:00",
     "maximum_date_utc": "2023-08-21 01:42:39+00:00",
-    "reference_date_utc": "2023-08-21 01:42:39+00:00"
+    "reference_date_utc": "2023-08-21 01:42:39+00:00",
+    "reference_date_definition": "latest valid Train review timestamp"
   },
   "split_summary": {
     "train": {
       "reviews": 7090,
-      "products": 1551,
-      "high_rating": 5832,
-      "low_rating": 1258,
-      "missing_target": 0
+      "products": 1551
     },
     "val": {
       "reviews": 1487,
-      "products": 332,
-      "high_rating": 1226,
-      "low_rating": 261,
-      "missing_target": 0
+      "products": 332
     },
     "test": {
       "reviews": 1615,
-      "products": 333,
-      "high_rating": 1313,
-      "low_rating": 302,
-      "missing_target": 0
+      "products": 333
     }
   },
   "split_integrity": {

@@ -1,0 +1,20 @@
+{
+  "scope": "Train only",
+  "model_fitting": "none; existing cluster models and labels reused",
+  "rating_usage": "none",
+  "validation_usage": "none",
+  "test_usage": "no diagnostic analysis (the shared join loader reads all review records before filtering)",
+  "overall_train": {
+    "train_reviews": 7090,
+    "train_unique_products": 1551,
+    "review_br_token_pct": 28.6,
+    "review_br_markup_pct": 28.6,
+    "train_brand_unknown_pct_distinct_products": 24.44
+  },
+  "warnings": [
+    "Standalone 'br' tokens may be legitimate text; presence alone does not prove HTML markup.",
+    "Clustered metadata rows are review-weighted; missingness percentages here use distinct products within each cluster.",
+    "Different cluster IDs across modalities have no intrinsic correspondence.",
+    "These diagnostics do not establish why a model formed its clusters; a controlled preprocessing ablation is needed."
+  ]
+}

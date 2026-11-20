@@ -1,0 +1,370 @@
+{
+  "status": "PASS",
+  "test_usage": "integrity_only source join, then Train filtering; not_used for clustering, selection, metrics, or interpretation",
+  "protocol": {
+    "fit_and_selection": "Train only",
+    "validation": "loaded and predicted only after all Train selection/fits; no metric or tuning",
+    "test": "no fitting, tuning, clustering, metrics, or interpretation; shared source loader only establishes split membership before Train filtering",
+    "rating": "Train-only post-hoc description after clusters were frozen"
+  },
+  "explicitly_excluded_from_all_clustering_inputs": [
+    "rating",
+    "target_high_rating",
+    "average_rating",
+    "rating_number",
+    "helpful_vote"
+  ],
+  "algorithm": {
+    "name": "MiniBatchKMeans",
+    "random_seed": 42,
+    "stability_seeds": [
+      42,
+      52,
+      62
+    ],
+    "candidate_k": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+    ],
+    "silhouette_sample_size": 1200,
+    "minimum_cluster_percent": 1.0,
+    "minimum_normalized_cluster_entropy": 0.7,
+    "selection_rule": "Require complete/non-tiny/balanced-enough clusters where possible; retain k within max(0.01,10%) of best sampled silhouette; among solutions within 0.02 mean seed ARI, choose the smallest k."
+  },
+  "input_paths": {
+    "reduction_summary": "reports\\phase2\\fe_dimensionality_reduction_summary.json",
+    "train": {
+      "review_side": "data\\processed\\phase2_fe_review_side_train.npy",
+      "product_side": "data\\processed\\phase2_fe_product_side_train.npy",
+      "combined": "data\\processed\\phase2_fe_combined_train.npy"
+    },
+    "validation": {
+      "review_side": "data\\processed\\phase2_fe_review_side_val.npy",
+      "product_side": "data\\processed\\phase2_fe_product_side_val.npy",
+      "combined": "data\\processed\\phase2_fe_combined_val.npy"
+    }
+  },
+  "train_rows": 7090,
+  "validation_rows": 1487,
+  "train_unique_products": 1551,
+  "modalities": {
+    "review_side": {
+      "train_shape": [
+        7090,
+        74
+      ],
+      "chosen_k": 2,
+      "selection": {
+        "eligibility_stage": "strict_size_and_entropy",
+        "best_eligible_silhouette": 0.08941742032766342,
+        "silhouette_gate_width": 0.01,
+        "best_gated_mean_seed_ari": 0.3510530583905496,
+        "stability_tolerance": 0.02,
+        "eligible_k": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          10,
+          12
+        ],
+        "silhouette_gated_k": [
+          2,
+          5
+        ],
+        "stability_tied_k": [
+          2,
+          5
+        ],
+        "selected_at_search_boundary": true
+      },
+      "sampled_silhouette": 0.08941742032766342,
+      "mean_pairwise_seed_ari": 0.3510530583905496,
+      "minimum_pairwise_seed_ari": 0.1099178244856447,
+      "mean_80pct_subsample_ari_vs_full": 0.6378314931581702,
+      "minimum_80pct_subsample_ari_vs_full": 0.4905153333105329,
+      "train_cluster_sizes": [
+        3786,
+        3304
+      ],
+      "validation_cluster_sizes_predict_only": [
+        827,
+        660
+      ],
+      "actual_clusters": 2,
+      "smallest_cluster": 3304,
+      "smallest_cluster_pct": 46.60084626234133,
+      "largest_cluster": 3786,
+      "largest_cluster_pct": 53.39915373765867,
+      "normalized_cluster_entropy": 0.9966635765127636
+    },
+    "product_side": {
+      "train_shape": [
+        7090,
+        64
+      ],
+      "chosen_k": 2,
+      "selection": {
+        "eligibility_stage": "strict_size_and_entropy",
+        "best_eligible_silhouette": 0.15122675895690918,
+        "silhouette_gate_width": 0.01512267589569092,
+        "best_gated_mean_seed_ari": 0.9984266048240552,
+        "stability_tolerance": 0.02,
+        "eligible_k": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          10,
+          12
+        ],
+        "silhouette_gated_k": [
+          2
+        ],
+        "stability_tied_k": [
+          2
+        ],
+        "selected_at_search_boundary": true
+      },
+      "sampled_silhouette": 0.15122675895690918,
+      "mean_pairwise_seed_ari": 0.9984266048240552,
+      "minimum_pairwise_seed_ari": 0.9976399072360829,
+      "mean_80pct_subsample_ari_vs_full": 0.98020652018717,
+      "minimum_80pct_subsample_ari_vs_full": 0.9512146098611701,
+      "train_cluster_sizes": [
+        1917,
+        5173
+      ],
+      "validation_cluster_sizes_predict_only": [
+        274,
+        1213
+      ],
+      "actual_clusters": 2,
+      "smallest_cluster": 1917,
+      "smallest_cluster_pct": 27.03808180535966,
+      "largest_cluster": 5173,
+      "largest_cluster_pct": 72.96191819464033,
+      "normalized_cluster_entropy": 0.8420105555486175
+    },
+    "combined": {
+      "train_shape": [
+        7090,
+        138
+      ],
+      "chosen_k": 2,
+      "selection": {
+        "eligibility_stage": "strict_size_and_entropy",
+        "best_eligible_silhouette": 0.07223272323608398,
+        "silhouette_gate_width": 0.01,
+        "best_gated_mean_seed_ari": 0.38536759927112246,
+        "stability_tolerance": 0.02,
+        "eligible_k": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          10,
+          12
+        ],
+        "silhouette_gated_k": [
+          2
+        ],
+        "stability_tied_k": [
+          2
+        ],
+        "selected_at_search_boundary": true
+      },
+      "sampled_silhouette": 0.07223272323608398,
+      "mean_pairwise_seed_ari": 0.38536759927112246,
+      "minimum_pairwise_seed_ari": 0.08828915097125402,
+      "mean_80pct_subsample_ari_vs_full": 0.32593076564398904,
+      "minimum_80pct_subsample_ari_vs_full": -0.0014311184262851826,
+      "train_cluster_sizes": [
+        5105,
+        1985
+      ],
+      "validation_cluster_sizes_predict_only": [
+        1194,
+        293
+      ],
+      "actual_clusters": 2,
+      "smallest_cluster": 1985,
+      "smallest_cluster_pct": 27.997179125528913,
+      "largest_cluster": 5105,
+      "largest_cluster_pct": 72.00282087447108,
+      "normalized_cluster_entropy": 0.8554123713213289
+    }
+  },
+  "subsample_stability": {
+    "fraction": 0.8,
+    "seeds": [
+      142,
+      152,
+      162
+    ],
+    "method": "fit on 80% Train rows, predict all Train rows, ARI against full-Train seed-42 partition"
+  },
+  "combined_weight_sensitivity": {
+    "shares": [
+      0.35,
+      0.5,
+      0.65
+    ],
+    "weight_definition": "squared L2 norm share after separate row L2 normalization",
+    "fixed_k": 2,
+    "saved_equal_weight_max_abs_delta": 5.960464477539063e-08,
+    "purpose": "isolate representation weighting without reselecting k"
+  },
+  "interpretation": {
+    "rating_usage": "post-hoc Train-only description; never clustering input or selection criterion",
+    "product_side_fit_unit": "review rows carrying product features",
+    "product_side_weighting": "review-frequency weighted; products with more Train reviews contribute more rows",
+    "profile_product_statistics": "distinct products within each cluster",
+    "products_assigned_to_multiple_clusters": {
+      "review_side": 880,
+      "product_side": 0,
+      "combined": 9
+    },
+    "term_contrast": "cluster mean TF-IDF minus all-other Train mean TF-IDF",
+    "product_term_deduplication": "Products are de-duplicated separately within each cluster and its complement. In Review-side/Combined clusters, a product may appear once in both groups if its reviews span that cluster boundary.",
+    "representatives": "nearest distinct-product review rows to fitted centroid",
+    "overall_train_high_rating_pct_posthoc": 82.25669957686883,
+    "price_and_brand_missingness": "reported per cluster over distinct products"
+  },
+  "missingness_dominance_diagnostic": {
+    "scope": "post-hoc Train only",
+    "review_row_metrics": "normalized mutual information and adjusted Rand index",
+    "product_profile_metric": "min-max missingness percentage-point spread over distinct products",
+    "heuristic_thresholds": {
+      "strong_alignment": "NMI >= 0.50 and spread >= 80 percentage points",
+      "material_alignment": "NMI >= 0.20 or spread >= 50 percentage points",
+      "limited_alignment": "otherwise"
+    },
+    "warning": "The heuristic is descriptive, not a hypothesis test or proof of causality.",
+    "conclusion": "No strong heuristic dominance was found, but at least one material price/brand missingness alignment remains.",
+    "results": [
+      {
+        "modality": "review_side",
+        "missingness_feature": "price_missing",
+        "review_row_missing_pct": 80.0846262341,
+        "normalized_mutual_information": 0.000777402,
+        "adjusted_rand_index": 0.0024877083,
+        "min_cluster_missing_pct_distinct_products": 80.2284082798,
+        "max_cluster_missing_pct_distinct_products": 82.9126213592,
+        "cluster_missingness_spread_percentage_points": 2.6842130794,
+        "alignment_heuristic": "limited_alignment"
+      },
+      {
+        "modality": "review_side",
+        "missingness_feature": "brand_missing",
+        "review_row_missing_pct": 21.0578279267,
+        "normalized_mutual_information": 8.09478e-05,
+        "adjusted_rand_index": 0.0006049605,
+        "min_cluster_missing_pct_distinct_products": 21.359223301,
+        "max_cluster_missing_pct_distinct_products": 24.1970021413,
+        "cluster_missingness_spread_percentage_points": 2.8377788404,
+        "alignment_heuristic": "limited_alignment"
+      },
+      {
+        "modality": "product_side",
+        "missingness_feature": "price_missing",
+        "review_row_missing_pct": 80.0846262341,
+        "normalized_mutual_information": 0.2146481843,
+        "adjusted_rand_index": 0.3549784951,
+        "min_cluster_missing_pct_distinct_products": 49.3887530562,
+        "max_cluster_missing_pct_distinct_products": 91.5936952715,
+        "cluster_missingness_spread_percentage_points": 42.2049422152,
+        "alignment_heuristic": "material_alignment"
+      },
+      {
+        "modality": "product_side",
+        "missingness_feature": "brand_missing",
+        "review_row_missing_pct": 21.0578279267,
+        "normalized_mutual_information": 0.010553684,
+        "adjusted_rand_index": 0.0523766785,
+        "min_cluster_missing_pct_distinct_products": 21.9789842382,
+        "max_cluster_missing_pct_distinct_products": 31.2958435208,
+        "cluster_missingness_spread_percentage_points": 9.3168592826,
+        "alignment_heuristic": "limited_alignment"
+      },
+      {
+        "modality": "combined",
+        "missingness_feature": "price_missing",
+        "review_row_missing_pct": 80.0846262341,
+        "normalized_mutual_information": 0.2392036047,
+        "adjusted_rand_index": 0.3756639333,
+        "min_cluster_missing_pct_distinct_products": 47.4770642202,
+        "max_cluster_missing_pct_distinct_products": 92.793594306,
+        "cluster_missingness_spread_percentage_points": 45.3165300859,
+        "alignment_heuristic": "material_alignment"
+      },
+      {
+        "modality": "combined",
+        "missingness_feature": "brand_missing",
+        "review_row_missing_pct": 21.0578279267,
+        "normalized_mutual_information": 0.0102240958,
+        "adjusted_rand_index": 0.0500288903,
+        "min_cluster_missing_pct_distinct_products": 21.7971530249,
+        "max_cluster_missing_pct_distinct_products": 30.9633027523,
+        "cluster_missingness_spread_percentage_points": 9.1661497274,
+        "alignment_heuristic": "limited_alignment"
+      }
+    ]
+  },
+  "limitations": [
+    "Candidate k values are a finite grid; a boundary choice is not a global optimum.",
+    "Silhouette in different feature spaces is not a direct measure of semantic quality.",
+    "MiniBatchKMeans assumes centroid-shaped groups in Euclidean reduced space.",
+    "Product-side fitting is review-frequency weighted rather than one-row-per-product.",
+    "Cluster IDs are arbitrary and cannot be matched across modalities by number.",
+    "Post-hoc rating differences are descriptive and do not imply prediction or causality.",
+    "Third-party prefiltering and extensive metadata missingness limit generalization."
+  ],
+  "outputs": {
+    "reports": [
+      "reports/phase2/final_clustering_k_search.csv",
+      "reports/phase2/final_clustering_stability.csv",
+      "reports/phase2/final_clustering_weight_sensitivity.csv",
+      "reports/phase2/final_clustering_profiles.csv",
+      "reports/phase2/final_clustering_missingness_diagnostics.csv",
+      "reports/phase2/final_clustering_top_terms.csv",
+      "reports/phase2/final_clustering_examples.csv",
+      "reports/phase2/final_clustering_summary.json"
+    ],
+    "figures": [
+      "figures/phase2/17_fe_k_selection.png",
+      "figures/phase2/18_fe_cluster_projection.png",
+      "figures/phase2/19_fe_weight_sensitivity.png",
+      "figures/phase2/20_fe_posthoc_rating_profiles.png"
+    ],
+    "ignored_models_and_labels": {
+      "review_side": {
+        "model": "data/processed/phase2_fe_review_side_cluster_model.joblib",
+        "train_labels": "data/processed/phase2_fe_review_side_cluster_train_labels.npy",
+        "validation_labels": "data/processed/phase2_fe_review_side_cluster_val_labels.npy"
+      },
+      "product_side": {
+        "model": "data/processed/phase2_fe_product_side_cluster_model.joblib",
+        "train_labels": "data/processed/phase2_fe_product_side_cluster_train_labels.npy",
+        "validation_labels": "data/processed/phase2_fe_product_side_cluster_val_labels.npy"
+      },
+      "combined": {
+        "model": "data/processed/phase2_fe_combined_cluster_model.joblib",
+        "train_labels": "data/processed/phase2_fe_combined_cluster_train_labels.npy",
+        "validation_labels": "data/processed/phase2_fe_combined_cluster_val_labels.npy"
+      }
+    }
+  }
+}

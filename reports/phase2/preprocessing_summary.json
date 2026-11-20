@@ -1,0 +1,49 @@
+{
+  "train_reviews": 7090,
+  "validation_reviews": 1487,
+  "test_reviews_untouched": 1615,
+  "train_products": 1551,
+  "validation_products": 332,
+  "test_products_untouched": 333,
+  "text_train_shape": [
+    7090,
+    8000
+  ],
+  "text_validation_shape": [
+    1487,
+    8000
+  ],
+  "metadata_train_shape": [
+    7090,
+    197
+  ],
+  "metadata_validation_shape": [
+    1487,
+    197
+  ],
+  "text_vocabulary_size": 8000,
+  "categorical_columns": [
+    "main_category",
+    "store",
+    "brand",
+    "item_form",
+    "skin_type",
+    "hair_type"
+  ],
+  "numeric_columns": [
+    "log_price",
+    "price_missing"
+  ],
+  "excluded_from_inputs": [
+    "rating",
+    "average_rating",
+    "rating_number",
+    "helpful_vote",
+    "user_id",
+    "item_id"
+  ],
+  "fit_only_on": "train",
+  "validation_used_for": "transform_only",
+  "test_used_for": "split_integrity_counts_only",
+  "note": "Products are disjoint; third-party prefiltered dataset; images not downloaded."
+}

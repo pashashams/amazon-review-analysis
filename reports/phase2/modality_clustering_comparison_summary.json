@@ -1,0 +1,152 @@
+{
+  "fit_only_on": "train",
+  "validation_used_for": "predict_only",
+  "test_used_for": "not_loaded",
+  "seed": 42,
+  "candidate_k": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    8
+  ],
+  "silhouette_sample_size": 1000,
+  "min_cluster_size_pct": 1.0,
+  "per_modality": {
+    "combined": {
+      "representation": "combined",
+      "chosen_k": 3,
+      "mean_seed_stability_ari": 0.4058376723964232,
+      "train_cluster_sizes": [
+        5678,
+        722,
+        690
+      ],
+      "validation_cluster_sizes": [
+        1240,
+        98,
+        149
+      ],
+      "train_shape": [
+        7090,
+        96
+      ],
+      "val_shape": [
+        1487,
+        96
+      ],
+      "silhouette_sample": 0.13627353310585022
+    },
+    "text": {
+      "representation": "text",
+      "chosen_k": 8,
+      "silhouette_sample": 0.04387916624546051,
+      "mean_seed_stability_ari": 0.3610768033263987,
+      "seed_stability_pairwise_ari": [
+        {
+          "seed_a": 42,
+          "seed_b": 52,
+          "adjusted_rand_index": 0.3775220763526728
+        },
+        {
+          "seed_a": 42,
+          "seed_b": 62,
+          "adjusted_rand_index": 0.32013250939152305
+        },
+        {
+          "seed_a": 52,
+          "seed_b": 62,
+          "adjusted_rand_index": 0.3855758242350003
+        }
+      ],
+      "train_cluster_sizes": [
+        1249,
+        833,
+        880,
+        1218,
+        868,
+        345,
+        1051,
+        646
+      ],
+      "validation_cluster_sizes": [
+        264,
+        230,
+        190,
+        203,
+        227,
+        63,
+        176,
+        134
+      ],
+      "selection_fallback": false,
+      "train_shape": [
+        7090,
+        64
+      ],
+      "val_shape": [
+        1487,
+        64
+      ]
+    },
+    "metadata": {
+      "representation": "metadata",
+      "chosen_k": 8,
+      "silhouette_sample": 0.3200596570968628,
+      "mean_seed_stability_ari": 0.7671149933183118,
+      "seed_stability_pairwise_ari": [
+        {
+          "seed_a": 42,
+          "seed_b": 52,
+          "adjusted_rand_index": 0.6815406026966269
+        },
+        {
+          "seed_a": 42,
+          "seed_b": 62,
+          "adjusted_rand_index": 0.8137449711100797
+        },
+        {
+          "seed_a": 52,
+          "seed_b": 62,
+          "adjusted_rand_index": 0.8060594061482288
+        }
+      ],
+      "train_cluster_sizes": [
+        1049,
+        508,
+        1409,
+        2005,
+        1022,
+        348,
+        556,
+        193
+      ],
+      "validation_cluster_sizes": [
+        66,
+        66,
+        409,
+        469,
+        251,
+        100,
+        81,
+        45
+      ],
+      "selection_fallback": false,
+      "train_shape": [
+        7090,
+        32
+      ],
+      "val_shape": [
+        1487,
+        32
+      ]
+    }
+  },
+  "warnings": [
+    "Silhouette scores across distinct feature spaces are not automatically comparable as a measure of semantic quality.",
+    "Low silhouette or ARI means clusters may be weak or initialization-sensitive; interpret cautiously.",
+    "Labels are not used to choose k; no test data are loaded.",
+    "2D scatter plots are projections for illustration, not clustering inputs."
+  ]
+}

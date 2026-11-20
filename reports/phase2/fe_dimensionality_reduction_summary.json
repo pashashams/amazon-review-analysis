@@ -1,0 +1,191 @@
+{
+  "status": "PASS",
+  "fit_only_on": "train",
+  "validation_usage": "transform only; no selection or fitting",
+  "test_usage": "integrity_only: source join/split checks; not_used for fingerprinting, transformation, fitting, plotting, or metrics",
+  "random_state": 42,
+  "input_blocks": {
+    "review_text": {
+      "train_shape_before_constant_removal": [
+        7090,
+        8000
+      ],
+      "validation_rows": 1487
+    },
+    "product_text": {
+      "train_shape_before_constant_removal": [
+        7090,
+        3000
+      ],
+      "validation_rows": 1487
+    },
+    "product_structured": {
+      "train_shape_before_constant_removal": [
+        7090,
+        204
+      ],
+      "validation_rows": 1487
+    },
+    "review_context": {
+      "train_shape_before_constant_removal": [
+        7090,
+        13
+      ],
+      "validation_rows": 1487
+    }
+  },
+  "block_reduction": [
+    {
+      "block": "review_text",
+      "method": "TruncatedSVD followed by row L2 normalization",
+      "input_train_rows": 7090,
+      "input_features_after_train_constant_removal": 8000,
+      "requested_dimensions": 64,
+      "actual_dimensions": 64,
+      "explained_variance_ratio_sum": 0.13379294914193451,
+      "train_zero_norm_rows": 4,
+      "validation_zero_norm_rows": 0,
+      "input_features_before_train_constant_removal": 8000,
+      "train_constant_features_removed": 0
+    },
+    {
+      "block": "product_text",
+      "method": "TruncatedSVD followed by row L2 normalization",
+      "input_train_rows": 7090,
+      "input_features_after_train_constant_removal": 3000,
+      "requested_dimensions": 32,
+      "actual_dimensions": 32,
+      "explained_variance_ratio_sum": 0.21480091754347086,
+      "train_zero_norm_rows": 13,
+      "validation_zero_norm_rows": 10,
+      "input_features_before_train_constant_removal": 3000,
+      "train_constant_features_removed": 0
+    },
+    {
+      "block": "product_structured",
+      "method": "TruncatedSVD followed by row L2 normalization",
+      "input_train_rows": 7090,
+      "input_features_after_train_constant_removal": 204,
+      "requested_dimensions": 32,
+      "actual_dimensions": 32,
+      "explained_variance_ratio_sum": 0.9517637134995311,
+      "train_zero_norm_rows": 0,
+      "validation_zero_norm_rows": 0,
+      "input_features_before_train_constant_removal": 204,
+      "train_constant_features_removed": 0
+    },
+    {
+      "block": "review_context",
+      "method": "TruncatedSVD followed by row L2 normalization",
+      "input_train_rows": 7090,
+      "input_features_after_train_constant_removal": 11,
+      "requested_dimensions": 10,
+      "actual_dimensions": 10,
+      "explained_variance_ratio_sum": 0.9996093321824446,
+      "train_zero_norm_rows": 0,
+      "validation_zero_norm_rows": 0,
+      "input_features_before_train_constant_removal": 13,
+      "train_constant_features_removed": 2
+    }
+  ],
+  "review_context_constant_variance_tolerance": 1e-10,
+  "review_context_kept_features": [
+    "numeric__review_body_log_words",
+    "numeric__review_title_log_words",
+    "numeric__review_body_log_chars",
+    "numeric__review_exclamation_log_count",
+    "numeric__review_question_log_count",
+    "numeric__review_has_body",
+    "numeric__review_year",
+    "numeric__review_age_days_from_train_max",
+    "numeric__review_month_sin",
+    "numeric__review_month_cos",
+    "numeric__verified_purchase"
+  ],
+  "review_context_removed_constant_features": [
+    "numeric__review_has_title",
+    "numeric__verified_purchase_missing"
+  ],
+  "representation_shapes": {
+    "review_side": {
+      "train": [
+        7090,
+        74
+      ],
+      "validation": [
+        1487,
+        74
+      ]
+    },
+    "product_side": {
+      "train": [
+        7090,
+        64
+      ],
+      "validation": [
+        1487,
+        64
+      ]
+    },
+    "combined": {
+      "train": [
+        7090,
+        138
+      ],
+      "validation": [
+        1487,
+        138
+      ]
+    }
+  },
+  "block_normalization_and_weighting": {
+    "block_normalization": "row L2 after Train-fitted SVD",
+    "within_review_side": "review_text and review_context each multiplied by 1/sqrt(2)",
+    "within_product_side": "product_text and product_structured each multiplied by 1/sqrt(2)",
+    "side_normalization": "row L2 before final combination",
+    "within_combined": "review_side and product_side each multiplied by 1/sqrt(2)",
+    "purpose": "Prevent a block from dominating solely because it has more features or a larger numeric scale."
+  },
+  "plot": {
+    "path": "figures/phase2/16_train_fe_representations_2d.png",
+    "sample_size": 1800,
+    "sample_seed": 42,
+    "uses_labels": false,
+    "pca_explained_variance_ratio_sum": {
+      "review_side": 0.22476796060800552,
+      "product_side": 0.21390438824892044,
+      "combined": 0.14149833470582962
+    },
+    "note": "PCA coordinates are visualization-only, not clustering inputs."
+  },
+  "row_order_integrity": {
+    "fingerprint_algorithm": "SHA-256 over ordered pandas uint64 hashes plus row count",
+    "fingerprint_columns": [
+      "item_id",
+      "user_id",
+      "timestamp",
+      "clean_review_text"
+    ],
+    "train_row_order_fingerprint": "a1cefde4fd5c668074e36d16e7447a59593ad803ff0bbe9c12055b4f96288cd7",
+    "validation_row_order_fingerprint": "7ab945541339a21cb7249b163587f706099e9dcbf0eb92cabd33dff9408eff82",
+    "train_rows": 7090,
+    "validation_rows": 1487,
+    "train_products": 1551,
+    "validation_products": 332,
+    "test_usage": "integrity_only: source join/split checks; not_used for fingerprinting, transformation, fitting, plotting, or metrics"
+  },
+  "labels_or_ratings_used": false,
+  "excluded_from_input": [
+    "rating",
+    "target_high_rating",
+    "average_rating",
+    "rating_number",
+    "helpful_vote"
+  ],
+  "historical_artifacts_overwritten": false,
+  "warnings": [
+    "Explained variance is representation-specific and not semantic quality.",
+    "Equal block weighting is a documented modeling choice and must be checked in clustering sensitivity analysis.",
+    "Product-side rows are review-weighted because repeated reviews of a product share the same product features."
+  ]
+}

@@ -1,0 +1,9 @@
+matrix,rows,features,nnz,density_pct,empty_rows,empty_rows_pct,mean_nonzeros_per_row,all_finite,max_sample_transform_delta
+review_text_train,7090,8000,288253,0.5082,4,0.056,40.66,True,0.0
+review_text_val,1487,8000,58618,0.4928,0,0.0,39.42,True,0.0
+product_text_train,7090,3000,258912,1.2173,13,0.183,36.52,True,0.0
+product_text_val,1487,3000,39489,0.8852,10,0.672,26.56,True,0.0
+product_structured_train,7090,204,106350,7.3529,0,0.0,15.0,True,0.0
+product_structured_val,1487,204,22305,7.3529,0,0.0,15.0,True,0.0
+review_context_train,7090,13,77990,84.6154,0,0.0,11.0,True,0.0
+review_context_val,1487,13,16357,84.6154,0,0.0,11.0,True,0.0

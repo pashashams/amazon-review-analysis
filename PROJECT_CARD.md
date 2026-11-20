@@ -1,6 +1,6 @@
-# Project Card — Phase 1 (Audited v1.0)
+# Project Card — Phase 1 + Phase 2 (Audited v2.0)
 
-> **Status:** Phase-1 audits and EDA completed; repository report/submission checks still required. This is a third-party prefiltered subset and not representative of the complete dataset.  
+> **Status:** Phase 1 is committed and tagged `phase-1`. The local Phase-2 preprocessing, feature engineering, dimensionality reduction, report, and unsupervised pattern-discovery pipeline is complete and the strict validator reports 77 PASS, 0 WARN, and 0 FAIL; the Phase-2 release commit/push/tag remains pending user review and explicit authorization. This is a third-party prefiltered subset and not representative of the complete dataset.
 > **Course:** Data Analysis — Fall 1405  
 > **Selected track:** B — Amazon Reviews'23  
 > **Source:** https://amazon-reviews-2023.github.io/main.html
@@ -86,11 +86,11 @@
 
 ## 12. Proposed unsupervised pattern discovery
 
-در فاز دوم، خوشه‌بندی سبک روی بردارهای کاهش‌بعدی متن نقد (`TF-IDF + TruncatedSVD` و `MiniBatchKMeans` روی نمونهٔ محدود)، بدون استفاده از برچسب امتیاز برای تشکیل خوشه‌ها، و بررسی ارتباط خوشه‌ها با rating پس از خوشه‌بندی. حجم 10 هزار نقد برای CPU مناسب است؛ انتخاب نهایی پارامترها به منابع موجود بستگی دارد.
+این مؤلفه در فاز دوم اجرا شد: چهار بلوک ویژگی Train-fitted با `TF-IDF`/ویژگی‌های ساخت‌یافته ساخته و دقیقاً چهار مدل مستقل `TruncatedSVD`، یکی برای هر بلوک، فقط روی Train برازش شد. سه PCA دوبعدی جداگانه صرفاً برای شکل‌ها بودند و وارد خوشه‌بندی نشدند. بلوک‌ها در سه بازنمایی Review-side، Product-side و Combined با نرمال‌سازی بلوکی ترکیب و با `MiniBatchKMeans` خوشه‌بندی شدند. انتخاب روی Train و با `k ∈ {2,3,4,5,6,8,10,12}`، silhouette نمونه‌ای، قید اندازه/entropy، سه بذر و زیرنمونهٔ ۸۰٪ انجام شد. در هر سه بازنمایی `k=2` انتخاب شد، اما چون این مقدار مرز پایین grid است ادعای optimum جهانی مطرح نمی‌شود. امتیاز فقط پس از خوشه‌بندی برای توصیف به کار رفت و هیچ rating یا مشتق آن وارد بازنمایی نشد.
 
 ## 13. Track-specific advanced component
 
-دو وجه اصلی: **متن نقد** و **فرادادهٔ ساخت‌یافتهٔ محصول**. ارزش افزودهٔ وجه دوم با مقایسهٔ `text-only`, `metadata-only` و `combined` بررسی می‌شود. در مرحله‌های بعد **modality ablation** و تحلیل خطا انجام می‌دهیم. از دانلود و آموزش مدل بزرگ تصویری، LLM یا GPU استفاده نخواهیم کرد.
+دو وجه اصلی: **سمت نقد** (متن پاک‌شده + زمینهٔ نقد) و **سمت محصول** (متن محصول + فرادادهٔ ساخت‌یافته). در فاز دوم هر وجه ابتدا جداگانه و سپس با وزن بلوکی برابر ترکیب شد؛ ابعاد نهایی به‌ترتیب 74، 64 و 138 بودند. حساسیت وزن Combined نیز بررسی شد و نشان داد افزایش سهم Review-side تا 0.65 پارتیشن را به‌شدت تغییر می‌دهد. تصویر، embedding بزرگ، LLM و GPU وارد تحلیل نشدند. مقایسهٔ supervised مدالیته‌ها و تحلیل خطای پیش‌بینی مربوط به فازهای بعد است و در فاز دوم اجرا نشده است.
 
 ## 14. Ethics, privacy and possible bias
 
@@ -125,6 +125,35 @@
 
 **تقسیم داده:** اسکریپت تقسیم گروهی هیچ همپوشانی محصول بین Train، Validation و Test پیدا نکرد؛ اما اشتراک کاربران طبیعی است (742 بین Train/Validation، 758 بین Train/Test و 444 بین Validation/Test). هیچ مدل پیش‌بینی در فاز اول آموزش داده نشده است.
 
+**توضیح تصویر:** مقدار صفر در جدول ممیزی فاز ۱ نتیجهٔ همان استخراج‌گر محدود برای «URL قابل استفاده» است و نباید به نبود ساختاری فیلدهای تصویری تعبیر شود. فاز دوم عمداً هیچ تصویری را دانلود، بازنمایی یا مدل‌سازی نکرد؛ این تصمیم با دامنهٔ CPU-friendly و سؤال فعلی سازگار است.
+
+## Audited Phase-2 findings
+
+| مؤلفه | نتیجهٔ اجراشده | تفسیر / محدودیت |
+|---|---:|---|
+| پاک‌سازی HTML در Train | 28.60% پیش از پاک‌سازی؛ 0% پس از آن | artifact قالب‌بندی از متن حذف شد؛ نتیجهٔ تاریخی قبل/بعد حفظ شده است |
+| چهار ماتریس Train | 8,000 / 3,000 / 204 / 13 ویژگی | Review Context تاریخی ۱۲ بود؛ با افزودن سن نقد به ۱۳ رسید و دو ستون ثابت فقط با آمار Train حذف شدند |
+| ابعاد Review/Product/Combined | 74 / 64 / 138 | چهار TruncatedSVD فقط روی Train برازش و Validation فقط transform شد؛ سه PCA فقط نمایشی بود |
+| explained variance چهار بلوک | 13.38% / 21.48% / 95.18% / 99.96% | explained variance معیار معنای خوشه نیست |
+| Review-side | `k=2`, silhouette 0.0894, seed ARI 0.3511 | معنایی‌تر اما نسبت به initialization ناپایدارتر |
+| Product-side | `k=2`, silhouette 0.1512, seed ARI 0.9984 | بسیار پایدار، ولی هم‌راستا با موجودبودن قیمت |
+| Combined | `k=2`, silhouette 0.0722, seed ARI 0.3854 | به وزن وجه‌ها و missingness حساس است |
+| غلبهٔ missingness قیمت | NMI برابر 0.2146 / 0.2392 در Product/Combined | مادی ولی نه تعیین‌کنندهٔ کامل؛ Brand محدود بود |
+| کنترل Test | فقط شمارش/اتصال/ناهمپوشانی | هیچ fit، transform، clustering، tuning، interpretation یا evaluation روی Test انجام نشد |
+| اعتبارسنج نهایی | 77 PASS، 0 WARN، 0 FAIL | گزارش Markdown/PDF، شکل‌ها، آرایه‌ها، برچسب‌ها و سیاست Test بررسی شدند |
+
+## Phase-2 deliverables checklist
+
+- [x] pipeline تکرارپذیر پاک‌سازی، تبدیل نوع، missingness، scaling و مهندسی ویژگی
+- [x] inventory ویژگی و سیاست مستند دادهٔ گمشده
+- [x] TF-IDF، کاهش بعد و سه بازنمایی نهایی Train-fitted
+- [x] خوشه‌بندی، انتخاب پارامتر، پایداری seed/زیرنمونه و حساسیت وزن
+- [x] تفسیر، نمونه‌های نماینده، missingness diagnostics و rating post-hoc
+- [x] نمودارهای کاهش بعد و خوشه‌بندی
+- [x] گزارش فارسی Markdown و PDF و لاگ اعتبارسنجی نهایی
+- [x] README، requirements و AI disclosure به‌روز
+- [ ] commit/push انتشار و tag رسمی `phase-2` — فقط پس از بازبینی و مجوز صریح کاربر
+
 ## Phase-1 deliverables checklist
 
 - [x] تعریف مسئله، حداقل سه سؤال جایگزین و انتخاب سؤال اصلی
@@ -135,7 +164,7 @@
 - [x] ممیزی پوشش مدالیته‌ها، طول و نویسه‌های متن
 - [x] طراحی و ممیزی تقسیم محصول‌ناهمپوشان
 - [x] تهیهٔ فایل گزارش `reports/phase1.pdf`
-- [ ] بازبینی محلی اسناد و Git status، Commit/Push گزارش و اسناد جدید، ساخت Git tag `phase-1`
+- [x] بازبینی محلی، Commit/Push فاز ۱ و ساخت Git tag رسمی `phase-1`
 - [ ] تأیید شرایط استفاده از زیرمجموعهٔ شخص ثالث با تیم درس، در صورت لزوم
 
 ## References

@@ -1,0 +1,670 @@
+{
+  "status": "PASS",
+  "generated_at_utc": "2026-11-20T09:31:48.966184+00:00",
+  "script": "src/phase2_final_validation.py",
+  "protocol": "No fitting or model selection. Test membership is read only for fixed source/split-integrity counts; Test features, labels, clusters, and metrics are never loaded or evaluated.",
+  "allow_missing_report": false,
+  "expected_counts": {
+    "rows": {
+      "raw_reviews": 12219,
+      "deduplicated_reviews": 10192,
+      "metadata_products": 2216
+    },
+    "split_reviews": {
+      "train": 7090,
+      "val": 1487,
+      "test": 1615
+    },
+    "split_products": {
+      "train": 1551,
+      "val": 332,
+      "test": 333
+    }
+  },
+  "observed_data_integrity": {
+    "raw_reviews": 12219,
+    "deduplicated_reviews": 10192,
+    "metadata_products": 2216,
+    "split_product_counts": {
+      "test": 333,
+      "train": 1551,
+      "val": 332
+    },
+    "split_review_counts": {
+      "test": 1615,
+      "train": 7090,
+      "val": 1487
+    },
+    "product_overlaps": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "unmapped_review_products": 0,
+    "missing_review_item_ids": 0
+  },
+  "check_counts": {
+    "total": 77,
+    "pass": 77,
+    "warn": 0,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "check_id": "source_phase2_preprocessing",
+      "category": "reproducible_code",
+      "requirement": "mandatory Phase 2 source file exists and is syntax-valid",
+      "status": "PASS",
+      "evidence": "readable and syntax-valid, 9,804 characters",
+      "path": "src/phase2_preprocessing.py"
+    },
+    {
+      "check_id": "source_phase2_feature_engineering",
+      "category": "reproducible_code",
+      "requirement": "mandatory Phase 2 source file exists and is syntax-valid",
+      "status": "PASS",
+      "evidence": "readable and syntax-valid, 25,483 characters",
+      "path": "src/phase2_feature_engineering.py"
+    },
+    {
+      "check_id": "source_phase2_feature_quality_audit",
+      "category": "reproducible_code",
+      "requirement": "mandatory Phase 2 source file exists and is syntax-valid",
+      "status": "PASS",
+      "evidence": "readable and syntax-valid, 10,935 characters",
+      "path": "src/phase2_feature_quality_audit.py"
+    },
+    {
+      "check_id": "source_phase2_fe_dimensionality_reduction",
+      "category": "reproducible_code",
+      "requirement": "mandatory Phase 2 source file exists and is syntax-valid",
+      "status": "PASS",
+      "evidence": "readable and syntax-valid, 20,423 characters",
+      "path": "src/phase2_fe_dimensionality_reduction.py"
+    },
+    {
+      "check_id": "source_phase2_final_validation",
+      "category": "reproducible_code",
+      "requirement": "mandatory Phase 2 source file exists and is syntax-valid",
+      "status": "PASS",
+      "evidence": "readable and syntax-valid, 37,019 characters",
+      "path": "src/phase2_final_validation.py"
+    },
+    {
+      "check_id": "source_final_clustering",
+      "category": "reproducible_code",
+      "requirement": "final feature-engineered clustering script exists and is syntax-valid",
+      "status": "PASS",
+      "evidence": "readable and syntax-valid, 48,318 characters",
+      "path": "src/phase2_fe_pattern_discovery.py"
+    },
+    {
+      "check_id": "report_preprocessing_summary",
+      "category": "supporting_reports",
+      "requirement": "mandatory supporting report exists and is readable",
+      "status": "PASS",
+      "evidence": "valid JSON object with 18 top-level fields",
+      "path": "reports/phase2/preprocessing_summary.json"
+    },
+    {
+      "check_id": "report_feature_engineering_summary",
+      "category": "supporting_reports",
+      "requirement": "mandatory supporting report exists and is readable",
+      "status": "PASS",
+      "evidence": "valid JSON object with 23 top-level fields",
+      "path": "reports/phase2/feature_engineering_summary.json"
+    },
+    {
+      "check_id": "report_feature_engineering_inventory",
+      "category": "supporting_reports",
+      "requirement": "mandatory supporting report exists and is readable",
+      "status": "PASS",
+      "evidence": "readable CSV with 5 columns",
+      "path": "reports/phase2/feature_engineering_inventory.csv"
+    },
+    {
+      "check_id": "report_feature_engineering_quality_summary",
+      "category": "supporting_reports",
+      "requirement": "mandatory supporting report exists and is readable",
+      "status": "PASS",
+      "evidence": "valid JSON object with 12 top-level fields",
+      "path": "reports/phase2/feature_engineering_quality_summary.json"
+    },
+    {
+      "check_id": "report_fe_dimensionality_reduction_summary",
+      "category": "supporting_reports",
+      "requirement": "mandatory supporting report exists and is readable",
+      "status": "PASS",
+      "evidence": "valid JSON object with 18 top-level fields",
+      "path": "reports/phase2/fe_dimensionality_reduction_summary.json"
+    },
+    {
+      "check_id": "report_final_clustering_summary",
+      "category": "supporting_reports",
+      "requirement": "mandatory supporting report exists and is readable",
+      "status": "PASS",
+      "evidence": "valid JSON object with 16 top-level fields",
+      "path": "reports/phase2/final_clustering_summary.json"
+    },
+    {
+      "check_id": "cache_phase2_fe_review_text_train",
+      "category": "engineered_features",
+      "requirement": "engineered Train/Validation cache exists and is readable",
+      "status": "PASS",
+      "evidence": "readable, 1,509,250 bytes",
+      "path": "data/processed/phase2_fe_review_text_train.npz"
+    },
+    {
+      "check_id": "cache_phase2_fe_review_text_val",
+      "category": "engineered_features",
+      "requirement": "engineered Train/Validation cache exists and is readable",
+      "status": "PASS",
+      "evidence": "readable, 300,505 bytes",
+      "path": "data/processed/phase2_fe_review_text_val.npz"
+    },
+    {
+      "check_id": "cache_phase2_fe_product_text_train",
+      "category": "engineered_features",
+      "requirement": "engineered Train/Validation cache exists and is readable",
+      "status": "PASS",
+      "evidence": "readable, 418,818 bytes",
+      "path": "data/processed/phase2_fe_product_text_train.npz"
+    },
+    {
+      "check_id": "cache_phase2_fe_product_text_val",
+      "category": "engineered_features",
+      "requirement": "engineered Train/Validation cache exists and is readable",
+      "status": "PASS",
+      "evidence": "readable, 61,294 bytes",
+      "path": "data/processed/phase2_fe_product_text_val.npz"
+    },
+    {
+      "check_id": "cache_phase2_fe_product_structured_train",
+      "category": "engineered_features",
+      "requirement": "engineered Train/Validation cache exists and is readable",
+      "status": "PASS",
+      "evidence": "readable, 55,544 bytes",
+      "path": "data/processed/phase2_fe_product_structured_train.npz"
+    },
+    {
+      "check_id": "cache_phase2_fe_product_structured_val",
+      "category": "engineered_features",
+      "requirement": "engineered Train/Validation cache exists and is readable",
+      "status": "PASS",
+      "evidence": "readable, 11,826 bytes",
+      "path": "data/processed/phase2_fe_product_structured_val.npz"
+    },
+    {
+      "check_id": "cache_phase2_fe_review_context_train",
+      "category": "engineered_features",
+      "requirement": "engineered Train/Validation cache exists and is readable",
+      "status": "PASS",
+      "evidence": "readable, 163,153 bytes",
+      "path": "data/processed/phase2_fe_review_context_train.npz"
+    },
+    {
+      "check_id": "cache_phase2_fe_review_context_val",
+      "category": "engineered_features",
+      "requirement": "engineered Train/Validation cache exists and is readable",
+      "status": "PASS",
+      "evidence": "readable, 37,198 bytes",
+      "path": "data/processed/phase2_fe_review_context_val.npz"
+    },
+    {
+      "check_id": "final_clustering_detail_csv_count",
+      "category": "clustering_reports",
+      "requirement": "final clustering exports detailed parameter, stability, sensitivity, and interpretation tables",
+      "status": "PASS",
+      "evidence": "found 7 final_clustering_*.csv file(s); minimum is 4",
+      "path": "reports/phase2"
+    },
+    {
+      "check_id": "clustering_csv_final_clustering_examples",
+      "category": "clustering_reports",
+      "requirement": "final clustering detail CSV is readable",
+      "status": "PASS",
+      "evidence": "readable CSV with 11 columns",
+      "path": "reports/phase2/final_clustering_examples.csv"
+    },
+    {
+      "check_id": "clustering_csv_final_clustering_k_search",
+      "category": "clustering_reports",
+      "requirement": "final clustering detail CSV is readable",
+      "status": "PASS",
+      "evidence": "readable CSV with 18 columns",
+      "path": "reports/phase2/final_clustering_k_search.csv"
+    },
+    {
+      "check_id": "clustering_csv_final_clustering_missingness_diagnostics",
+      "category": "clustering_reports",
+      "requirement": "final clustering detail CSV is readable",
+      "status": "PASS",
+      "evidence": "readable CSV with 9 columns",
+      "path": "reports/phase2/final_clustering_missingness_diagnostics.csv"
+    },
+    {
+      "check_id": "clustering_csv_final_clustering_profiles",
+      "category": "clustering_reports",
+      "requirement": "final clustering detail CSV is readable",
+      "status": "PASS",
+      "evidence": "readable CSV with 19 columns",
+      "path": "reports/phase2/final_clustering_profiles.csv"
+    },
+    {
+      "check_id": "clustering_csv_final_clustering_stability",
+      "category": "clustering_reports",
+      "requirement": "final clustering detail CSV is readable",
+      "status": "PASS",
+      "evidence": "readable CSV with 13 columns",
+      "path": "reports/phase2/final_clustering_stability.csv"
+    },
+    {
+      "check_id": "clustering_csv_final_clustering_top_terms",
+      "category": "clustering_reports",
+      "requirement": "final clustering detail CSV is readable",
+      "status": "PASS",
+      "evidence": "readable CSV with 6 columns",
+      "path": "reports/phase2/final_clustering_top_terms.csv"
+    },
+    {
+      "check_id": "clustering_csv_final_clustering_weight_sensitivity",
+      "category": "clustering_reports",
+      "requirement": "final clustering detail CSV is readable",
+      "status": "PASS",
+      "evidence": "readable CSV with 13 columns",
+      "path": "reports/phase2/final_clustering_weight_sensitivity.csv"
+    },
+    {
+      "check_id": "data_raw_reviews",
+      "category": "data_integrity",
+      "requirement": "raw_reviews row count is fixed at 12,219",
+      "status": "PASS",
+      "evidence": "observed 12,219; expected 12,219",
+      "path": "data/reviews_sample.jsonl.gz"
+    },
+    {
+      "check_id": "data_deduplicated_reviews",
+      "category": "data_integrity",
+      "requirement": "deduplicated_reviews row count is fixed at 10,192",
+      "status": "PASS",
+      "evidence": "observed 10,192; expected 10,192",
+      "path": "data/processed/reviews_deduplicated.jsonl.gz"
+    },
+    {
+      "check_id": "data_metadata_products",
+      "category": "data_integrity",
+      "requirement": "metadata_products row count is fixed at 2,216",
+      "status": "PASS",
+      "evidence": "observed 2,216; expected 2,216",
+      "path": "data/meta_sample.jsonl.gz"
+    },
+    {
+      "check_id": "split_product_counts",
+      "category": "split_integrity",
+      "requirement": "fixed product counts and one unique split per product",
+      "status": "PASS",
+      "evidence": "observed {'test': 333, 'train': 1551, 'val': 332}; expected {'train': 1551, 'val': 332, 'test': 333}",
+      "path": "configs/product_group_split_v1.csv"
+    },
+    {
+      "check_id": "split_review_counts",
+      "category": "split_integrity",
+      "requirement": "fixed review counts are preserved",
+      "status": "PASS",
+      "evidence": "observed {'test': 1615, 'train': 7090, 'val': 1487}; expected {'train': 7090, 'val': 1487, 'test': 1615}",
+      "path": "configs/product_group_split_v1.csv"
+    },
+    {
+      "check_id": "split_disjoint_complete",
+      "category": "split_integrity",
+      "requirement": "split is product-disjoint and covers every deduplicated review product",
+      "status": "PASS",
+      "evidence": "overlaps={'train_val': 0, 'train_test': 0, 'val_test': 0}; unmapped products=0; missing review item_id=0; manifest products=2,216",
+      "path": "configs/product_group_split_v1.csv"
+    },
+    {
+      "check_id": "feature_engineering_quality_json",
+      "category": "machine_readable_reports",
+      "requirement": "feature engineering quality summary is valid JSON",
+      "status": "PASS",
+      "evidence": "valid JSON object with 12 top-level fields",
+      "path": "reports/phase2/feature_engineering_quality_summary.json"
+    },
+    {
+      "check_id": "feature_engineering_quality_status",
+      "category": "pipeline_status",
+      "requirement": "feature engineering quality reports status PASS",
+      "status": "PASS",
+      "evidence": "reported status=PASS",
+      "path": "reports/phase2/feature_engineering_quality_summary.json"
+    },
+    {
+      "check_id": "feature_engineering_quality_test_policy",
+      "category": "leakage_control",
+      "requirement": "feature_engineering_quality contains no Test fitting, selection, tuning, clustering, or evaluation",
+      "status": "PASS",
+      "evidence": "all explicit Test-use fields are safe",
+      "path": "reports/phase2/feature_engineering_quality_summary.json"
+    },
+    {
+      "check_id": "fe_dimensionality_reduction_json",
+      "category": "machine_readable_reports",
+      "requirement": "fe dimensionality reduction summary is valid JSON",
+      "status": "PASS",
+      "evidence": "valid JSON object with 18 top-level fields",
+      "path": "reports/phase2/fe_dimensionality_reduction_summary.json"
+    },
+    {
+      "check_id": "fe_dimensionality_reduction_status",
+      "category": "pipeline_status",
+      "requirement": "fe dimensionality reduction reports status PASS",
+      "status": "PASS",
+      "evidence": "reported status=PASS",
+      "path": "reports/phase2/fe_dimensionality_reduction_summary.json"
+    },
+    {
+      "check_id": "fe_dimensionality_reduction_test_policy",
+      "category": "leakage_control",
+      "requirement": "fe_dimensionality_reduction contains no Test fitting, selection, tuning, clustering, or evaluation",
+      "status": "PASS",
+      "evidence": "all explicit Test-use fields are safe",
+      "path": "reports/phase2/fe_dimensionality_reduction_summary.json"
+    },
+    {
+      "check_id": "final_clustering_json",
+      "category": "machine_readable_reports",
+      "requirement": "final clustering summary is valid JSON",
+      "status": "PASS",
+      "evidence": "valid JSON object with 16 top-level fields",
+      "path": "reports/phase2/final_clustering_summary.json"
+    },
+    {
+      "check_id": "final_clustering_status",
+      "category": "pipeline_status",
+      "requirement": "final clustering reports status PASS",
+      "status": "PASS",
+      "evidence": "reported status=PASS",
+      "path": "reports/phase2/final_clustering_summary.json"
+    },
+    {
+      "check_id": "final_clustering_test_policy",
+      "category": "leakage_control",
+      "requirement": "final_clustering contains no Test fitting, selection, tuning, clustering, or evaluation",
+      "status": "PASS",
+      "evidence": "all explicit Test-use fields are safe",
+      "path": "reports/phase2/final_clustering_summary.json"
+    },
+    {
+      "check_id": "feature_quality_alignment",
+      "category": "engineered_features",
+      "requirement": "engineered feature audit uses the fixed Train/Validation rows",
+      "status": "PASS",
+      "evidence": "observed {'train_rows': 7090, 'val_rows': 1487}; expected {'train_rows': 7090, 'val_rows': 1487}",
+      "path": "reports/phase2/feature_engineering_quality_summary.json"
+    },
+    {
+      "check_id": "fe_dimensionality_reduction_declared_figures",
+      "category": "figures",
+      "requirement": "fe_dimensionality_reduction declares at least one figure",
+      "status": "PASS",
+      "evidence": "declared 1 PNG figure(s)",
+      "path": "reports/phase2/fe_dimensionality_reduction_summary.json"
+    },
+    {
+      "check_id": "figure_fe_dimensionality_reduction_16_train_fe_representations_2d",
+      "category": "figures",
+      "requirement": "declared figure exists and has a valid PNG structure",
+      "status": "PASS",
+      "evidence": "valid PNG header, 3041x925 pixels",
+      "path": "figures/phase2/16_train_fe_representations_2d.png"
+    },
+    {
+      "check_id": "final_clustering_declared_figures",
+      "category": "figures",
+      "requirement": "final_clustering declares at least one figure",
+      "status": "PASS",
+      "evidence": "declared 4 PNG figure(s)",
+      "path": "reports/phase2/final_clustering_summary.json"
+    },
+    {
+      "check_id": "figure_final_clustering_17_fe_k_selection",
+      "category": "figures",
+      "requirement": "declared figure exists and has a valid PNG structure",
+      "status": "PASS",
+      "evidence": "valid PNG header, 2550x816 pixels",
+      "path": "figures/phase2/17_fe_k_selection.png"
+    },
+    {
+      "check_id": "figure_final_clustering_18_fe_cluster_projection",
+      "category": "figures",
+      "requirement": "declared figure exists and has a valid PNG structure",
+      "status": "PASS",
+      "evidence": "valid PNG header, 2720x884 pixels",
+      "path": "figures/phase2/18_fe_cluster_projection.png"
+    },
+    {
+      "check_id": "figure_final_clustering_19_fe_weight_sensitivity",
+      "category": "figures",
+      "requirement": "declared figure exists and has a valid PNG structure",
+      "status": "PASS",
+      "evidence": "valid PNG header, 1955x782 pixels",
+      "path": "figures/phase2/19_fe_weight_sensitivity.png"
+    },
+    {
+      "check_id": "figure_final_clustering_20_fe_posthoc_rating_profiles",
+      "category": "figures",
+      "requirement": "declared figure exists and has a valid PNG structure",
+      "status": "PASS",
+      "evidence": "valid PNG header, 2635x816 pixels",
+      "path": "figures/phase2/20_fe_posthoc_rating_profiles.png"
+    },
+    {
+      "check_id": "reduced_phase2_fe_review_text_reduced_train",
+      "category": "reduced_representations",
+      "requirement": "saved reduced array is readable, aligned, and finite",
+      "status": "PASS",
+      "evidence": "shape=[7090, 64], dtype=float32, all finite",
+      "path": "data/processed/phase2_fe_review_text_reduced_train.npy"
+    },
+    {
+      "check_id": "reduced_phase2_fe_review_text_reduced_val",
+      "category": "reduced_representations",
+      "requirement": "saved reduced array is readable, aligned, and finite",
+      "status": "PASS",
+      "evidence": "shape=[1487, 64], dtype=float32, all finite",
+      "path": "data/processed/phase2_fe_review_text_reduced_val.npy"
+    },
+    {
+      "check_id": "reduced_phase2_fe_review_context_reduced_train",
+      "category": "reduced_representations",
+      "requirement": "saved reduced array is readable, aligned, and finite",
+      "status": "PASS",
+      "evidence": "shape=[7090, 10], dtype=float32, all finite",
+      "path": "data/processed/phase2_fe_review_context_reduced_train.npy"
+    },
+    {
+      "check_id": "reduced_phase2_fe_review_context_reduced_val",
+      "category": "reduced_representations",
+      "requirement": "saved reduced array is readable, aligned, and finite",
+      "status": "PASS",
+      "evidence": "shape=[1487, 10], dtype=float32, all finite",
+      "path": "data/processed/phase2_fe_review_context_reduced_val.npy"
+    },
+    {
+      "check_id": "reduced_phase2_fe_product_text_reduced_train",
+      "category": "reduced_representations",
+      "requirement": "saved reduced array is readable, aligned, and finite",
+      "status": "PASS",
+      "evidence": "shape=[7090, 32], dtype=float32, all finite",
+      "path": "data/processed/phase2_fe_product_text_reduced_train.npy"
+    },
+    {
+      "check_id": "reduced_phase2_fe_product_text_reduced_val",
+      "category": "reduced_representations",
+      "requirement": "saved reduced array is readable, aligned, and finite",
+      "status": "PASS",
+      "evidence": "shape=[1487, 32], dtype=float32, all finite",
+      "path": "data/processed/phase2_fe_product_text_reduced_val.npy"
+    },
+    {
+      "check_id": "reduced_phase2_fe_product_structured_reduced_train",
+      "category": "reduced_representations",
+      "requirement": "saved reduced array is readable, aligned, and finite",
+      "status": "PASS",
+      "evidence": "shape=[7090, 32], dtype=float32, all finite",
+      "path": "data/processed/phase2_fe_product_structured_reduced_train.npy"
+    },
+    {
+      "check_id": "reduced_phase2_fe_product_structured_reduced_val",
+      "category": "reduced_representations",
+      "requirement": "saved reduced array is readable, aligned, and finite",
+      "status": "PASS",
+      "evidence": "shape=[1487, 32], dtype=float32, all finite",
+      "path": "data/processed/phase2_fe_product_structured_reduced_val.npy"
+    },
+    {
+      "check_id": "reduced_phase2_fe_review_side_train",
+      "category": "reduced_representations",
+      "requirement": "saved reduced array is readable, aligned, and finite",
+      "status": "PASS",
+      "evidence": "shape=[7090, 74], dtype=float32, all finite",
+      "path": "data/processed/phase2_fe_review_side_train.npy"
+    },
+    {
+      "check_id": "reduced_phase2_fe_review_side_val",
+      "category": "reduced_representations",
+      "requirement": "saved reduced array is readable, aligned, and finite",
+      "status": "PASS",
+      "evidence": "shape=[1487, 74], dtype=float32, all finite",
+      "path": "data/processed/phase2_fe_review_side_val.npy"
+    },
+    {
+      "check_id": "reduced_phase2_fe_product_side_train",
+      "category": "reduced_representations",
+      "requirement": "saved reduced array is readable, aligned, and finite",
+      "status": "PASS",
+      "evidence": "shape=[7090, 64], dtype=float32, all finite",
+      "path": "data/processed/phase2_fe_product_side_train.npy"
+    },
+    {
+      "check_id": "reduced_phase2_fe_product_side_val",
+      "category": "reduced_representations",
+      "requirement": "saved reduced array is readable, aligned, and finite",
+      "status": "PASS",
+      "evidence": "shape=[1487, 64], dtype=float32, all finite",
+      "path": "data/processed/phase2_fe_product_side_val.npy"
+    },
+    {
+      "check_id": "reduced_phase2_fe_combined_train",
+      "category": "reduced_representations",
+      "requirement": "saved reduced array is readable, aligned, and finite",
+      "status": "PASS",
+      "evidence": "shape=[7090, 138], dtype=float32, all finite",
+      "path": "data/processed/phase2_fe_combined_train.npy"
+    },
+    {
+      "check_id": "reduced_phase2_fe_combined_val",
+      "category": "reduced_representations",
+      "requirement": "saved reduced array is readable, aligned, and finite",
+      "status": "PASS",
+      "evidence": "shape=[1487, 138], dtype=float32, all finite",
+      "path": "data/processed/phase2_fe_combined_val.npy"
+    },
+    {
+      "check_id": "cluster_label_coverage",
+      "category": "clustering_artifacts",
+      "requirement": "saved Train and Validation labels exist for all three final representations",
+      "status": "PASS",
+      "evidence": "found coverage=[('combined', 'train'), ('combined', 'val'), ('product_side', 'train'), ('product_side', 'val'), ('review_side', 'train'), ('review_side', 'val')]; expected=[('combined', 'train'), ('combined', 'val'), ('product_side', 'train'), ('product_side', 'val'), ('review_side', 'train'), ('review_side', 'val')]",
+      "path": "data/processed"
+    },
+    {
+      "check_id": "labels_phase2_fe_combined_cluster_train_labels",
+      "category": "clustering_artifacts",
+      "requirement": "saved cluster labels are readable, aligned, finite, and integer-valued",
+      "status": "PASS",
+      "evidence": "shape=[7090], dtype=int32, all finite",
+      "path": "data/processed/phase2_fe_combined_cluster_train_labels.npy"
+    },
+    {
+      "check_id": "labels_phase2_fe_combined_cluster_val_labels",
+      "category": "clustering_artifacts",
+      "requirement": "saved cluster labels are readable, aligned, finite, and integer-valued",
+      "status": "PASS",
+      "evidence": "shape=[1487], dtype=int32, all finite",
+      "path": "data/processed/phase2_fe_combined_cluster_val_labels.npy"
+    },
+    {
+      "check_id": "labels_phase2_fe_product_side_cluster_train_labels",
+      "category": "clustering_artifacts",
+      "requirement": "saved cluster labels are readable, aligned, finite, and integer-valued",
+      "status": "PASS",
+      "evidence": "shape=[7090], dtype=int32, all finite",
+      "path": "data/processed/phase2_fe_product_side_cluster_train_labels.npy"
+    },
+    {
+      "check_id": "labels_phase2_fe_product_side_cluster_val_labels",
+      "category": "clustering_artifacts",
+      "requirement": "saved cluster labels are readable, aligned, finite, and integer-valued",
+      "status": "PASS",
+      "evidence": "shape=[1487], dtype=int32, all finite",
+      "path": "data/processed/phase2_fe_product_side_cluster_val_labels.npy"
+    },
+    {
+      "check_id": "labels_phase2_fe_review_side_cluster_train_labels",
+      "category": "clustering_artifacts",
+      "requirement": "saved cluster labels are readable, aligned, finite, and integer-valued",
+      "status": "PASS",
+      "evidence": "shape=[7090], dtype=int32, all finite",
+      "path": "data/processed/phase2_fe_review_side_cluster_train_labels.npy"
+    },
+    {
+      "check_id": "labels_phase2_fe_review_side_cluster_val_labels",
+      "category": "clustering_artifacts",
+      "requirement": "saved cluster labels are readable, aligned, finite, and integer-valued",
+      "status": "PASS",
+      "evidence": "shape=[1487], dtype=int32, all finite",
+      "path": "data/processed/phase2_fe_review_side_cluster_val_labels.npy"
+    },
+    {
+      "check_id": "phase2_markdown_report",
+      "category": "final_report",
+      "requirement": "final Phase 2 report exists and is readable",
+      "status": "PASS",
+      "evidence": "UTF-8 report with 22,267 characters, 31 headings, and 11,154 Persian/Arabic characters",
+      "path": "reports/phase2_report.md"
+    },
+    {
+      "check_id": "phase2_pdf_report",
+      "category": "final_report",
+      "requirement": "final Phase 2 report exists and is readable",
+      "status": "PASS",
+      "evidence": "pypdf reopened all 13 pages; 1,619,917 bytes",
+      "path": "reports/phase2.pdf"
+    },
+    {
+      "check_id": "phase2_tag_absent",
+      "category": "release_safety",
+      "requirement": "official phase-2 tag is absent pending explicit user authorization",
+      "status": "PASS",
+      "evidence": "phase-2 tag is absent",
+      "path": ".git"
+    },
+    {
+      "check_id": "output_final_validation",
+      "category": "validation_outputs",
+      "requirement": "machine-readable final validation report is generated",
+      "status": "PASS",
+      "evidence": "generated by this validation run",
+      "path": "reports/phase2/final_validation.json"
+    },
+    {
+      "check_id": "output_deliverables_checklist",
+      "category": "validation_outputs",
+      "requirement": "deliverables checklist is generated",
+      "status": "PASS",
+      "evidence": "generated by this validation run",
+      "path": "reports/phase2/deliverables_checklist.csv"
+    }
+  ]
+}

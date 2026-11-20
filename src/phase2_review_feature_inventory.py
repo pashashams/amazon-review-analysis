@@ -36,7 +36,7 @@ reviews = pd.read_json(
     REVIEWS_PATH,
     lines=True,
     compression="gzip",
-    convert_dates=False
+    dtype=False
 )
 
 meta = pd.read_json(
@@ -319,10 +319,10 @@ def count_distribution(series, integer_keys=False):
 
 
 # ============================================================
-# 4. EXPAND PRODUCT DETAILS
+# 4. DEFINE PRODUCT-DETAIL FIELDS
 # ============================================================
 
-print("Expanding product details...")
+print("Defining product-detail fields...")
 
 
 DETAIL_FIELDS = {
@@ -364,29 +364,6 @@ DETAIL_FIELDS = {
 }
 
 
-details_dict = meta["details"].apply(
-    parse_details
-)
-
-
-for original_name, column_name in DETAIL_FIELDS.items():
-
-    meta[column_name] = details_dict.apply(
-        lambda d: d.get(original_name, np.nan)
-    )
-
-
-# Convert product features and descriptions into text
-
-meta["product_features_text"] = (
-    meta["features"].apply(normalize_metadata_text)
-)
-
-meta["product_description_text"] = (
-    meta["description"].apply(normalize_metadata_text)
-)
-
-
 # ============================================================
 # 5. JOIN REVIEWS AND PRODUCT METADATA
 # ============================================================
@@ -410,17 +387,13 @@ metadata_columns = [
 
     "description",
 
-    "product_features_text",
-
-    "product_description_text",
-
     "average_rating",
 
     "rating_number",
 
     "images",
 
-    *DETAIL_FIELDS.values()
+    "details"
 
 ]
 
@@ -459,26 +432,6 @@ unmatched_metadata_reviews = (
 
 df = df.drop(
     columns="_metadata_merge"
-)
-
-
-# Preserve product title separately from review title
-
-df["product_title"] = df["title_product"]
-
-
-# Check actual image URL references.
-# This does NOT mean images have been downloaded.
-
-df["image_url_reference"] = (
-    df["images"]
-    .fillna("")
-    .astype(str)
-    .str.contains(
-        r"https?://",
-        case=False,
-        regex=True
-    )
 )
 
 
@@ -559,6 +512,61 @@ if any(split_overlaps.values()):
     )
 
 
+# Test is retained above only for source/join/split-integrity counts. All
+# feature construction, availability statistics, timestamp analysis and
+# rating/target summaries below are deliberately restricted to Train.
+
+analysis_df = (
+    df.loc[df["split"] == "train"]
+    .copy()
+)
+
+if analysis_df.empty:
+    raise ValueError("Train split is empty.")
+
+print(
+    "Feature inventory analysis scope: Train only "
+    f"({len(analysis_df)} reviews)"
+)
+
+
+# Expand product metadata only inside the Train analysis frame.
+
+details_dict = analysis_df["details"].apply(
+    parse_details
+)
+
+for original_name, column_name in DETAIL_FIELDS.items():
+
+    analysis_df[column_name] = details_dict.apply(
+        lambda d: d.get(original_name, np.nan)
+    )
+
+analysis_df["product_features_text"] = (
+    analysis_df["features"].apply(normalize_metadata_text)
+)
+
+analysis_df["product_description_text"] = (
+    analysis_df["description"].apply(normalize_metadata_text)
+)
+
+analysis_df["product_title"] = analysis_df["title_product"]
+
+
+# Image availability means an actual URL reference, not a downloaded image.
+
+analysis_df["image_url_reference"] = (
+    analysis_df["images"]
+    .fillna("")
+    .astype(str)
+    .str.contains(
+        r"https?://",
+        case=False,
+        regex=True
+    )
+)
+
+
 # ============================================================
 # 7. ENGINEER REVIEW-LEVEL FEATURES
 # ============================================================
@@ -567,13 +575,13 @@ print("Creating engineered features...")
 
 
 text = (
-    df["text"]
+    analysis_df["text"]
     .fillna("")
     .astype(str)
 )
 
 title = (
-    df["title_review"]
+    analysis_df["title_review"]
     .fillna("")
     .astype(str)
 )
@@ -581,7 +589,7 @@ title = (
 
 # Combined review text
 
-df["review_text_combined"] = (
+analysis_df["review_text_combined"] = (
 
     title.str.strip()
     + " "
@@ -596,15 +604,15 @@ df["review_text_combined"] = (
 
 # Review length features
 
-df["review_word_count"] = (
+analysis_df["review_word_count"] = (
     text.str.split().str.len()
 )
 
-df["review_title_word_count"] = (
+analysis_df["review_title_word_count"] = (
     title.str.split().str.len()
 )
 
-df["review_char_count"] = (
+analysis_df["review_char_count"] = (
     text.str.len()
 )
 
@@ -616,7 +624,7 @@ df["review_char_count"] = (
 print("Processing timestamps...")
 
 
-raw_timestamp = df["timestamp"]
+raw_timestamp = analysis_df["timestamp"]
 
 
 timestamp_unit, timestamp_numeric = (
@@ -630,7 +638,7 @@ if timestamp_unit is not None:
 
     dates = pd.Series(
         pd.NaT,
-        index=df.index,
+        index=analysis_df.index,
         dtype="datetime64[ns, UTC]"
     )
 
@@ -713,12 +721,12 @@ print("Maximum date:", dates.max())
 
 # Time-based features
 
-df["review_year"] = dates.dt.year
+analysis_df["review_year"] = dates.dt.year
 
-df["review_month"] = dates.dt.month
+analysis_df["review_month"] = dates.dt.month
 
 
-df["review_age_days"] = (
+analysis_df["review_age_days"] = (
 
     reference_date - dates
 
@@ -729,13 +737,13 @@ df["review_age_days"] = (
 # Product price features
 # ------------------------------------------------------------
 
-df["price_numeric"] = (
-    df["price"].apply(parse_price)
+analysis_df["price_numeric"] = (
+    analysis_df["price"].apply(parse_price)
 )
 
 
-df["price_missing"] = (
-    df["price_numeric"].isna().astype(int)
+analysis_df["price_missing"] = (
+    analysis_df["price_numeric"].isna().astype(int)
 )
 
 
@@ -743,17 +751,17 @@ df["price_missing"] = (
 # Target variable
 # ------------------------------------------------------------
 
-df["rating"] = pd.to_numeric(
-    df["rating"],
+analysis_df["rating"] = pd.to_numeric(
+    analysis_df["rating"],
     errors="coerce"
 )
 
 
 invalid_ratings = (
 
-    df["rating"].notna()
+    analysis_df["rating"].notna()
 
-    & ~df["rating"].between(1, 5)
+    & ~analysis_df["rating"].between(1, 5)
 
 )
 
@@ -769,11 +777,11 @@ if invalid_ratings.any():
 # 0 = Low rating (1, 2, 3)
 # 1 = High rating (4, 5)
 
-df["target_high_rating"] = np.where(
+analysis_df["target_high_rating"] = np.where(
 
-    df["rating"].notna(),
+    analysis_df["rating"].notna(),
 
-    (df["rating"] >= 4).astype(int),
+    (analysis_df["rating"] >= 4).astype(int),
 
     np.nan
 
@@ -784,9 +792,9 @@ df["target_high_rating"] = np.where(
 # Helpful votes
 # ------------------------------------------------------------
 
-df["helpful_vote"] = pd.to_numeric(
+analysis_df["helpful_vote"] = pd.to_numeric(
 
-    df["helpful_vote"],
+    analysis_df["helpful_vote"],
 
     errors="coerce"
 
@@ -795,18 +803,18 @@ df["helpful_vote"] = pd.to_numeric(
 
 # Numeric metadata fields
 
-df["average_rating"] = pd.to_numeric(
+analysis_df["average_rating"] = pd.to_numeric(
 
-    df["average_rating"],
+    analysis_df["average_rating"],
 
     errors="coerce"
 
 )
 
 
-df["rating_number"] = pd.to_numeric(
+analysis_df["rating_number"] = pd.to_numeric(
 
-    df["rating_number"],
+    analysis_df["rating_number"],
 
     errors="coerce"
 
@@ -861,7 +869,7 @@ FEATURES = [
         "Time",
         "Numeric",
         "Input candidate",
-        "Days before the latest review in this dataset."
+        "Days before the latest Train review; reference is derived from Train only."
     ),
 
     (
@@ -1161,23 +1169,23 @@ inventory = []
 
 for column, source, data_type, role, note in FEATURES:
 
-    if column not in df.columns:
-
-        raise ValueError(
-            f"Missing feature column: {column}"
-        )
-
-
     # Image URL availability means an actual URL exists.
     # False is not counted as available.
 
+    if column not in analysis_df.columns:
+
+        raise ValueError(
+            f"Missing Train analysis feature column: {column}"
+        )
+
+
     if column == "image_url_reference":
 
-        mask = df[column].fillna(False).astype(bool)
+        mask = analysis_df[column].fillna(False).astype(bool)
 
     else:
 
-        mask = df[column].apply(
+        mask = analysis_df[column].apply(
             lambda x: not is_missing(x)
         )
 
@@ -1186,7 +1194,7 @@ for column, source, data_type, role, note in FEATURES:
 
     unique_values = int(
 
-        df.loc[mask, column]
+        analysis_df.loc[mask, column]
         .astype(str)
         .nunique()
 
@@ -1205,12 +1213,12 @@ for column, source, data_type, role, note in FEATURES:
 
         "available_reviews": available,
 
-        "missing_reviews": len(df) - available,
+        "missing_reviews": len(analysis_df) - available,
 
-        "total_reviews": len(df),
+        "total_reviews": len(analysis_df),
 
         "coverage_pct": round(
-            100 * available / len(df), 2
+            100 * available / len(analysis_df), 2
         ),
 
         "unique_values": unique_values,
@@ -1237,19 +1245,19 @@ inventory_df.to_csv(
 # ============================================================
 
 rating_distribution = count_distribution(
-    df["rating"],
+    analysis_df["rating"],
     integer_keys=True
 )
 
 
 target_distribution = count_distribution(
-    df["target_high_rating"],
+    analysis_df["target_high_rating"],
     integer_keys=True
 )
 
 
 year_distribution = count_distribution(
-    df["review_year"].dropna(),
+    analysis_df["review_year"].dropna(),
     integer_keys=True
 )
 
@@ -1258,7 +1266,7 @@ main_category_distribution = {
 
     str(k): int(v)
 
-    for k, v in df["main_category"]
+    for k, v in analysis_df["main_category"]
     .value_counts(dropna=False)
     .items()
 
@@ -1280,18 +1288,6 @@ for name in ["train", "val", "test"]:
 
         "products": int(
             subset["item_id"].nunique()
-        ),
-
-        "high_rating": int(
-            (subset["target_high_rating"] == 1).sum()
-        ),
-
-        "low_rating": int(
-            (subset["target_high_rating"] == 0).sum()
-        ),
-
-        "missing_target": int(
-            subset["target_high_rating"].isna().sum()
         )
 
     }
@@ -1300,6 +1296,8 @@ for name in ["train", "val", "test"]:
 # Timestamp validation summary
 
 timestamp_summary = {
+
+    "scope": "train_only",
 
     "detected_unit": timestamp_unit,
 
@@ -1315,7 +1313,9 @@ timestamp_summary = {
 
     "maximum_date_utc": str(dates.max()),
 
-    "reference_date_utc": str(reference_date)
+    "reference_date_utc": str(reference_date),
+
+    "reference_date_definition": "latest valid Train review timestamp"
 
 }
 
@@ -1355,23 +1355,41 @@ split_integrity = {
 
 summary = {
 
-    "review_count": int(len(df)),
+    "analysis_scope": "train_only",
+
+    "test_used_for_source_split_integrity_only": True,
+
+    "test_used_for_feature_analysis": False,
+
+    "review_count": int(len(analysis_df)),
 
     "unique_products": int(
-        df["item_id"].nunique()
+        analysis_df["item_id"].nunique()
     ),
 
     "unique_users": int(
-        df["user_id"].nunique()
+        analysis_df["user_id"].nunique()
+    ),
+
+    "source_review_count_for_integrity": int(len(df)),
+
+    "source_unique_products_for_integrity": int(
+        df["item_id"].nunique()
     ),
 
     "metadata_matches": metadata_matches,
 
     "unmatched_metadata_reviews": unmatched_metadata_reviews,
 
+    "rating_distribution_scope": "train_only",
+
     "rating_distribution": rating_distribution,
 
+    "target_distribution_scope": "train_only_posthoc_description",
+
     "target_distribution": target_distribution,
+
+    "feature_availability_scope": "train_only",
 
     "review_year_distribution": year_distribution,
 

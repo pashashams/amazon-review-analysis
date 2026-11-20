@@ -1,0 +1,20 @@
+{
+  "scope": "train only",
+  "method": "Post-hoc cluster profiling with distinct-product metadata summaries, contrastive TF-IDF terms, and centroid-nearest review examples",
+  "fit_or_retraining": "none",
+  "rating_usage": "post-hoc analysis only; never an input to the fitted clusters or k selection",
+  "validation_and_test_used": "no",
+  "num_train_reviews": 7090,
+  "per_modality_clusters": {
+    "text": 8,
+    "metadata": 8,
+    "combined": 3
+  },
+  "interpretation_limits": [
+    "Metadata categories and brands are summarized across unique products within each cluster; other row statistics are review-level.",
+    "Distinctive words are diagnostic, not proof of a semantic category.",
+    "Rating relationships are descriptive and do not establish causality.",
+    "Cluster IDs are arbitrary and not comparable across modalities.",
+    "Cluster content is exploratory and may change with seed, k, and representation."
+  ]
+}
