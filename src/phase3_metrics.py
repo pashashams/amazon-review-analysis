@@ -48,7 +48,7 @@ def by_product(y, pred, group, n):
 
 
 def bootstrap(frame, predictions):
-    """Sample N products with replacement N times per replicate, shared across models."""
+    """Draw N products with replacement per replicate, shared across models."""
     cfg = CFG["bootstrap"]
     group, products = pd.factorize(frame[cfg["unit"]])
     n = len(products)

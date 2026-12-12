@@ -1,0 +1,12 @@
+# Exact local versions used for Phase 3. Install with -r requirements.txt -c configs/phase3_versions.txt
+numpy==2.1.2
+scipy==1.17.1
+pandas==3.1.1
+scikit-learn==1.9.1
+joblib==1.6.0
+threadpoolctl==3.8.0
+matplotlib==3.11.2
+Markdown==3.11.3
+pypdf==7.1.1
+PyMuPDF==2.1
+reportlab==5.1.0

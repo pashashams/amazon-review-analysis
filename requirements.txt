@@ -7,3 +7,5 @@ joblib>=1.4,<2
 Markdown>=3.7,<4
 pypdf>=6,<8
 PyMuPDF>=1.24,<3
+reportlab>=4,<6
+threadpoolctl>=3.5,<4

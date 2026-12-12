@@ -1,6 +1,6 @@
-# Project Card — Phase 1 + Phase 2 (Audited v2.0)
+# Project Card — Phases 1–3
 
-> **Status:** Phase 1 is committed and tagged `phase-1`. The local Phase-2 preprocessing, feature engineering, dimensionality reduction, report, and unsupervised pattern-discovery pipeline is complete and the strict validator reports 77 PASS, 0 WARN, and 0 FAIL; the Phase-2 release commit/push/tag remains pending user review and explicit authorization. This is a third-party prefiltered subset and not representative of the complete dataset.
+> **Status** · Phases 1 and 2 have release tags. Phase 3 covers the [predictive benchmark](reports/phase3.pdf) on unseen products. Findings apply to the third-party prefiltered sample.
 > **Course:** Data Analysis — Fall 1405  
 > **Selected track:** B — Amazon Reviews'23  
 > **Source:** https://amazon-reviews-2023.github.io/main.html
@@ -152,7 +152,27 @@
 - [x] نمودارهای کاهش بعد و خوشه‌بندی
 - [x] گزارش فارسی Markdown و PDF و لاگ اعتبارسنجی نهایی
 - [x] README، requirements و AI disclosure به‌روز
-- [ ] commit/push انتشار و tag رسمی `phase-2` — فقط پس از بازبینی و مجوز صریح کاربر
+- [x] انتشار فاز دوم با برچسب `phase-2`
+
+## Phase 3 · Predictive benchmark
+
+**پاسخ به پرسش منتخب.** در آزمون محصولات دیده‌نشده، افزودن مشخصات ساخت‌یافتهٔ محصول به متن نقد بهبود پایداری نشان نداد. در رگرسیون لجستیک اختلاف Macro-F1 ترکیب با متن برابر `−0.0057` با بازهٔ ۹۵٪ `[−0.0178, +0.0057]` بود. افزودن متن معرفی کالا نیز نتیجه را به‌طور محسوسی تغییر نداد. این مشاهده برای نمونه و بازنمایی‌های فعلی معتبر است.
+
+| تصمیم یا خروجی | نتیجه |
+|---|---|
+| هدف و زمان تصمیم | طبقه‌بندی یک نقد در زمان دسترسی به متن و کاتالوگ، با پنهان کردن ستارهٔ ثبت‌شده |
+| تقسیم ثابت | آموزش ۷٬۰۹۰، اعتبارسنجی ۱٬۴۸۷ و آزمون ۱٬۶۱۵ نقد با همپوشانی صفر محصول |
+| ویژگی‌ها | متن نقد ۸٬۰۰۰، ویژگی ساخت‌یافتهٔ محصول ۱۹۷ و متن معرفی کالا ۳٬۰۰۰ بُعد، با نرمال‌سازی مستقل |
+| مقایسه | اکثریت، رگرسیون لجستیک، SVM خطی و Extra Trees در ۱۲ حالت به‌علاوهٔ ۳ کنترل ثابت |
+| انتخاب | ۳۹۷ تنظیم اعتبارسنجی شامل آستانه‌ها، ثبت انتخاب پیش از آزمون در کامیت `994860e` |
+| مدل منتخب | لجستیک فقط‌متن با `C=4` و آستانهٔ ۰٫۴۵، Macro-F1 اعتبارسنجی ۰٫۸۰۹۷ و آزمون ۰٫۸۱۱۳ |
+| مقایسهٔ آزمون | اکثریت ۰٫۴۴۸۴، لجستیک ساخت‌یافته ۰٫۴۹۲۳، ترکیب ۰٫۸۰۵۶ و ترکیب گسترده ۰٫۸۱۰۸ |
+| حساسیت و خطا | بازنمونه‌گیری جفتی محصول با ۲٬۰۰۰ تکرار، تحلیل گروه‌ها، ۱۵ نمونهٔ خطا و کنترل شباهت متن |
+| هزینهٔ خطا | ۸۵ نقد کم‌امتیاز کشف نشد و ۱۰۵ نقد با امتیاز بالا در صف بررسی قرار گرفت |
+
+مدل روی آموزش برازش شد و اعتبارسنجی برای انتخاب به کار رفت. آزمون پس از تثبیت گزینه‌ها فقط برای ارزیابی و تحلیل خطا استفاده شد. این آزمون اکنون مشاهده شده است. برای انتخاب‌های بعدی پروژه باید از آموزش و اعتبارسنجی استفاده شود. اشتراک کاربر، نامشخص بودن تاریخ کاتالوگ، سوگیری نمونه و کوچک بودن برخی گروه‌ها در تفسیر لحاظ می‌شوند.
+
+[گزارش](reports/phase3.pdf) · [تنظیمات](configs/phase3.json) · [جدول معیارها](reports/phase3/benchmark.csv) · [بازه‌های عدم قطعیت](reports/phase3/intervals.csv) · [گروه‌ها](reports/phase3/subgroups.csv) · [کنترل نهایی](reports/phase3/final_validation.json)
 
 ## Phase-1 deliverables checklist
 
@@ -169,5 +189,5 @@
 
 ## References
 
-1. Course project specification, *From Raw Data to Reliable, Reproducible, and Responsible Data Products*, Fall 1405, especially §§4–5, 11–13.
+1. Course project specification, *From Raw Data to Reliable, Reproducible, and Responsible Data Products*, Fall 1405, especially §§4–7, 11–15.
 2. McAuley Lab, Amazon Reviews'23: https://amazon-reviews-2023.github.io/main.html

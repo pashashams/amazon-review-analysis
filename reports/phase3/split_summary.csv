@@ -1,0 +1,4 @@
+split,n,products,lower,high,share_high,price_missing,masked_rows,empty_after_mask
+train,7090,1551,1258,5832,0.822566995769,5678,452,0
+val,1487,332,261,1226,0.824478816409,1240,101,0
+test,1615,333,302,1313,0.813003095975,1279,121,0

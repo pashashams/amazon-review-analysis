@@ -1,4 +1,4 @@
-# AI_USAGE.md — AI Assistance Record (Phase 1 + Phase 2)
+# AI_USAGE.md — AI Assistance Record (Phases 1–3)
 
 ## Scope and disclosure
 
@@ -25,15 +25,24 @@
 5. **Reporting and visual QA:** Drafted the Persian Markdown report, generated a 13-page PDF with locally installed browser tooling, reopened the PDF programmatically, rendered every page to PNG, and visually inspected all pages for clipping and layout defects.
 6. **Release safety:** Updated `.gitignore` for local data, temporary render files, and the local assignment PDF. No commit, push, force-push, or `phase-2` tag was created by the assistant; those actions remain subject to explicit user review and authorization.
 
+## Phase 3 · AI-assisted implementation and evaluation
+
+**Tool and task.** OpenAI Codex was asked to complete Phase 3 against the assignment PDF. The user's main instruction was «شروع کن تمامی موارد برای فاز سوم طبق پی دی اف رو انجام بده». The user separately authorized the Git commit, tag and GitHub publication. The assistant read the specification and prior project files, designed the experiment within the existing question, wrote and ran the Python code, reviewed the outputs and drafted the Persian report, figures and documentation.
+
+**Protocol.** Preserve the product split and 1–3 vs 4–5 target. Fit features and models on Train only. Use validation macro-F1 to select among majority, logistic regression, linear SVM and Extra Trees with single-source and fused views. Freeze the panel and fixed controls before testing. Quantify paired uncertainty by product and inspect class, subgroup and high-margin errors. The full configuration, validation log and selection were recorded in commit `994860e` before scoring Test. No LLM or VLM supplied labels, embeddings, features or predictions.
+
+**Access and privacy.** Code ran on the local data. The assistant saw aggregate results, source schemas and selected masked error texts to prepare the five Persian paraphrases. Each example was the largest distance from the frozen threshold within its star rating. This is AI-assisted descriptive interpretation without independent human annotation. The paraphrases are illustrative and did not enter model fitting or metrics. The Phase 3 public deliverables omit original review text, individual identifiers, model pickles and row-level prediction files.
+
+**Checks and limitations.** The assistant replayed preparation and training in a separate folder from the local sample archive, then reran the frozen evaluation. The 10 numeric/configuration files and 5 plots matched byte for byte. The nine-page report was rendered and visually inspected. The Phase 3 validator checks input hashes, Train-fitted transformations, validation choices, model metrics, bootstrap arithmetic, error counts and report tables. A reproducible run cannot rule out sampling bias, incomplete rating masking, common authors, stale metadata, ambiguous reviews or alternative interpretations. The replay used the same machine and package versions. The new download notebook retains the original retrieval and Parquet conversion steps, with export restricted to the two source data files. A live Colab download was not part of this replay.
+
 ## Independent validation / student responsibility
 
 - Check the generated code and outputs against the actual local `.jsonl.gz` data and reproducible runs; do not treat assistant narratives as independent dataset validation.
 - Verify the sampling design and the third-party publisher's release terms; confirm acceptability for course Track B with the instructor when relevant.
 - Validate that every table, figure and number in the report matches the local JSON, CSV and image artifacts.
 - Review the actual group assignment, its fixed random seed and lack of product overlap before training any model. Keep the test set unused for selection.
-- Confirm there are no private data, passwords or unapproved datasets committed; review the PDF, README and the commit before creating tag `phase-1`.
-- Review the Phase-2 source, generated examples, cluster interpretations, Persian report, and Git diff before authorizing the Phase-2 release commit or `phase-2` tag.
-- Re-run `python .\src\phase2_final_validation.py` after any change to a required artifact. A passing structural/integrity validator does not prove that every scientific interpretation is uniquely correct.
+- Confirm the released files exclude private data, passwords and unapproved datasets.
+- Review the Phase 3 source, paraphrases, threshold trade-off and the limitations of a product-disjoint split. Run `python src/phase3_validate.py` after reproducing the benchmark. The historical Phase 2 validator contains a pre-release tag check.
 - Be prepared to explain all analytical decisions and any AI-assisted code at the oral defense.
 
 ## Limitations of AI assistance

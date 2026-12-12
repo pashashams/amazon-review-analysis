@@ -2,7 +2,50 @@
 
 Data Analysis course project, Fall 1405. Phase 1 covers problem framing, data provenance, quality audit, EDA, and leakage-aware split design. Phase 2 covers reproducible preprocessing, feature engineering, dimensionality reduction, and unsupervised pattern discovery. **No supervised prediction model has been trained in Phase 1 or Phase 2.**
 
-Phase 1 is committed and tagged `phase-1`. The Phase 2 analytical pipeline is complete locally and its strict release validator reports **77 PASS, 0 WARN, 0 FAIL**. Its release commit, push, and official `phase-2` tag remain intentionally pending explicit user review and authorization.
+## Phase 3 · Predictive modeling on unseen products
+
+[Persian benchmark report](reports/phase3.pdf) · [Editable report](reports/phase3_report.md) · [All results](reports/phase3/benchmark.csv) · [Experiment settings](configs/phase3.json) · [Validation checks](reports/phase3/final_validation.json)
+
+Can review text and product information distinguish 1–3 from 4–5 stars when the recorded rating is hidden? On **1,615 reviews of 333 held-out products**, the validation-selected text logistic regression found **217 of 302** lower-rated reviews and flagged 105 higher-rated ones. Structured information added to text did not give a reliable improvement. The paired difference in macro-F1 was **−0.0057** with a 95% product bootstrap interval of **[−0.0178, +0.0057]**.
+
+| Model | Validation macro-F1 | Test macro-F1 | Lower recall | Lower AP |
+|---|---:|---:|---:|---:|
+| Train majority | 0.4519 | 0.4484 | 0.0000 | 0.1870 |
+| LR, structured product fields | 0.5314 | 0.4923 | 0.1556 | 0.2009 |
+| **LR, review text (selected)** | **0.8097** | **0.8113** | **0.7185** | **0.7451** |
+| LR, text + structured | 0.8027 | 0.8056 | 0.6689 | 0.7424 |
+| LR, text + structured + product copy | 0.8037 | 0.8108 | 0.7152 | 0.7417 |
+| Linear SVM, review text | 0.8028 | 0.8127 | 0.7119 | 0.7414 |
+| Extra Trees, review text | 0.7768 | 0.7781 | 0.6523 | 0.6865 |
+
+The full benchmark contains the majority rule, 11 tuned models and 3 fixed controls. The slightly higher SVM test score did not change the validation-based choice. The dataset contains repeated users and metadata of uncertain vintage. This is a product cold-start evaluation on a filtered subset. It does not measure future performance or guarantee new-user generalization.
+
+### Reproduce Phase 3 directly
+
+Use Python 3.11 and the two input files described in [the data guide](data/README.md). The existing `amazon_beauty_phase1_sample.zip` supplies both files. For a fresh download use [the Colab notebook](notebooks/get_beauty_sample.ipynb). Only the analysis and reporting packages go into the local environment. Run from the repository root. The fixed manifest is already tracked. Phase 2 caches and the private assignment PDF are unnecessary for Phase 3.
+
+```powershell
+python -m pip install -r requirements.txt -c configs/phase3_versions.txt
+python src/prepare_phase1.py
+python src/phase3_train.py
+python src/phase3_evaluate.py
+python src/phase3_figures.py
+python src/render_phase3_report.py
+python src/phase3_validate.py
+```
+
+The analytical run was tested with Python 3.11.3 on Windows and CPU. Exact numeric package versions are in [environment.json](reports/phase3/environment.json). Report rendering uses an installed Chrome or Edge with Tahoma, plus ReportLab for page headers and numbering. The PDF is already included. The validator reads the PDF and the local scores produced by evaluation.
+
+### Experimental record
+
+1. The [Phase 1 manifest](configs/product_group_split_v1.csv) separates products. Train has 7,090 reviews, Validation 1,487 and Test 1,615. Training checks full-file hashes and membership counts. Only Train and Validation rows enter development. Ratings 1–3 map to 0, ratings 4–5 to 1. The score threshold applies to class 1. AP and trapezoidal PR-AUC are reported separately for both classes.
+2. [Feature construction](src/phase3_data.py) cleans HTML, masks common explicit star expressions and keeps negation. The Train-only blocks are review TF-IDF, categorical and numeric product fields, and optional product TF-IDF. Each nonzero block has unit L2 norm before weighted sparse concatenation. Product title, description and bullets are excluded from the structured-only model. No IDs, aggregate ratings, vote counts, review context, cluster assignments or target-derived variables are features.
+3. [Training](src/phase3_train.py) uses seed 42. It scores all [397 validation settings](reports/phase3/validation_grid.csv), including thresholds. Ties use grid order. The [frozen panel](reports/phase3/frozen_plan.json) was committed at `994860e` before test evaluation. A rerun stops if the training files, normalized inputs or chosen parameters disagree with the published lock. Check versions and source bytes if this happens. Do not use the exposed Test results to change the search.
+4. [Evaluation](src/phase3_evaluate.py) applies the Train-fitted models unchanged. [Intervals](reports/phase3/intervals.csv) use 2,000 paired product draws with seed 31415. Each review has equal weight within a draw. These intervals condition on the fitted models. They do not account for shared users across products, retraining or multiple comparisons. [Subgroups](reports/phase3/subgroups.csv) omit intervals below 10 products or 10 observations in either class. The small Premium Beauty group has only 8 products.
+5. [Overlap checks](reports/phase3/overlap.csv) compare normalized tokens and five-word shingle sets. Excluding five overlapping test reviews gave 0.8107 for text and 0.8049 for fusion. [Errors by star](reports/phase3/errors_by_star.csv) and [anonymous case summaries](reports/phase3/error_cases.csv) support the Persian discussion. A case code records true stars and rank by distance from the threshold. It contains no source row or user key.
+6. Fitted models, row scores and private example text are confined to ignored `data/processed/phase3/`. Load only locally generated joblib files. The [figures](figures/phase3/) and public summaries can be rebuilt without publishing the underlying records.
+
+Earlier releases are tagged `phase-1` and `phase-2`. The Phase 2 validator recorded 77 passing checks before release, including a historical check for an absent tag. Its release check predates the creation of `phase-2`. The current Phase 3 validator is independent of that check.
 
 ## Source and scope
 
@@ -36,7 +79,7 @@ python .\src\phase1_modality_split_audit.py
 python .\src\phase1_text_audit.py
 ```
 
-The scripts in `src/` read local input files and save auditable results under `reports/phase1/`, plots under `figures/phase1/`, and a product-group split manifest under `configs/`. Raw input files remain unchanged; splitting and modeling are separate future tasks.
+The scripts in `src/` read local input files and save auditable results under `reports/phase1/`, plots under `figures/phase1/`, and a product-group split manifest under `configs/`. Raw input files remain unchanged. Phase 3 reuses the committed split.
 
 ## Observed Phase-1 findings
 
@@ -170,7 +213,7 @@ The final code produces:
 - Product-side fitting is review-frequency weighted because product features are repeated per review; it is not a one-row-per-product clustering study.
 - Cluster IDs are arbitrary, the `k` grid is finite, and the selected boundary value does not prove global optimality.
 - Stability does not guarantee semantic usefulness: the highly stable Product-side result still reflects missingness structure.
-- Phase 2 makes no predictive, causal, or Test-set performance claim. Supervised Phase 3 work is deliberately out of scope.
+- Phase 2 makes no predictive, causal, or Test-set performance claim. Supervised results are reported separately in Phase 3.
 
 ## Files for submission
 
@@ -181,4 +224,6 @@ The final code produces:
 - `reports/phase2/` and `figures/phase2/` — Phase-2 inventories, parameter/stability results, interpretations, validation logs, and figures.
 - `AI_USAGE.md` — AI assistance disclosure and independent validation obligations.
 
-Phase 1 is already committed, pushed, and tagged `phase-1`. The strict Phase-2 validation currently passes (77/77 checks). Do not create a release commit, push, or the official `phase-2` tag until the user explicitly authorizes those Git operations. GitHub and any separate course submission platform remain distinct requirements.
+- `reports/phase3.pdf`, `reports/phase3_report.md`, `reports/phase3/`, `figures/phase3/`, `configs/phase3*` and the Phase 3 scripts cover the benchmark, experiments and evaluation.
+
+Release tags are `phase-1`, `phase-2` and `phase-3`. The course's final CW submission and oral defense are separate from phase releases.
