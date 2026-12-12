@@ -1,0 +1,33 @@
+{
+  "seed": 42,
+  "split_sha256_lf": "f680ebf36cec5200edd0025d5df5a6a7d98f50196e88da09b992caf3194f77b6",
+  "expected_reviews_products": {"train": [7090, 1551], "val": [1487, 332], "test": [1615, 333]},
+  "target": {"lower": [1, 2, 3], "high": [4, 5]},
+  "review_tfidf": {"max_features": 8000, "min_df": 3},
+  "product_tfidf": {"max_features": 3000, "min_df": 2},
+  "tfidf_shared": {"ngram_range": [1, 2], "max_df": 0.95, "sublinear_tf": true, "stop_words": null},
+  "onehot_min_frequency": 15,
+  "class_weight": "balanced",
+  "fit": "train",
+  "selection": "val_macro_f1",
+  "tie_break": "first configuration in file order, then first threshold in list",
+  "models": {
+    "LR": {"C": [0.25, 1.0, 4.0], "thresholds": [0.50, 0.45, 0.55, 0.40, 0.60, 0.35, 0.65, 0.30, 0.70]},
+    "SVM": {"C": [0.03, 0.1, 0.3], "thresholds": [0, -0.1, 0.1, -0.2, 0.2, -0.3, 0.3, -0.4, 0.4]},
+    "ET": {"n_estimators": 200, "min_samples_leaf": [1, 3], "thresholds": [0.50, 0.45, 0.55, 0.40, 0.60, 0.35, 0.65, 0.30, 0.70, 0.75, 0.80, 0.85]}
+  },
+  "views": {
+    "structured": ["structured"],
+    "text": ["review"],
+    "fusion": ["review", "structured"],
+    "product": ["product", "structured"],
+    "extended": ["review", "product", "structured"]
+  },
+  "lr_only": ["product", "extended"],
+  "auxiliary_scales": [0.25, 1.0],
+  "primary_contrast": ["LR_fusion", "LR_text"],
+  "fixed_lr_control": {"C": 1.0, "scale": 0.25, "threshold": 0.5},
+  "bootstrap": {"unit": "item_id", "repetitions": 2000, "seed": 31415, "confidence": 0.95},
+  "near_duplicate": {"min_words": 20, "shingle_size": 5, "jaccard": 0.8},
+  "subgroups": ["main_category", "price_available", "length_50_words", "seen_user", "rating_cue", "contrast", "no_text_overlap"]
+}
