@@ -1,0 +1,65 @@
+case,term,contribution
+correct_low,didn,-0.9122501061
+correct_low,not worth,-0.9029660515
+correct_low,not,-0.5341227875
+correct_low,for me,-0.3692299431
+correct_low,the lashes,-0.3214722605
+correct_low,work for,-0.3110805278
+correct_low,didnt,-0.307820246
+correct_low,me,-0.3034840645
+correct_high,great,0.7758705845
+correct_high,truly,0.6212233159
+correct_high,perfect,0.4431572215
+correct_high,happy,0.3784116222
+correct_high,soft,0.321933045
+correct_high,easy to,0.3024642894
+correct_high,highly recommend,0.299525009
+correct_high,plenty,0.2816911657
+missed_low,however,-0.5694029178
+missed_low,great,0.4097556765
+missed_low,perfect,0.3962672988
+missed_low,really like,0.3433589937
+missed_low,works,0.2832630503
+missed_low,easy to,0.2704609135
+missed_low,natural,0.2358122547
+missed_low,it,-0.2292113946
+false_alarm,okay,-0.9862877077
+false_alarm,didn,-0.6419092199
+false_alarm,not,-0.6363492106
+false_alarm,stick,-0.515218383
+false_alarm,were,-0.336654205
+false_alarm,but didn,-0.2635108729
+false_alarm,didn feel,-0.2495446429
+false_alarm,but,-0.230960306
+borderline_low,smells like,-0.6155739066
+borderline_low,not,-0.5090235866
+borderline_low,gently,0.3342463813
+borderline_low,at all,-0.287179051
+borderline_low,smells,-0.205486573
+borderline_low,size is,0.1941883286
+borderline_low,but,-0.184747999
+borderline_low,cleanser,0.1691897844
+borderline_high,the device,-0.477546819
+borderline_high,device,-0.4185174672
+borderline_high,may,-0.3167017563
+borderline_high,model,-0.2809924392
+borderline_high,effects,-0.2521457834
+borderline_high,skin,0.227992092
+borderline_high,feeling,0.2070428384
+borderline_high,better than,0.1964080377
+fusion_corrects,not,-0.3965553952
+fusion_corrects,were,-0.3552115743
+fusion_corrects,well,0.3134597305
+fusion_corrects,dried,-0.2370094149
+fusion_corrects,polish,0.1936877825
+fusion_corrects,money,-0.1733440879
+fusion_corrects,three,-0.1674342013
+fusion_corrects,good,0.1627100097
+fusion_breaks,nice,0.5584166924
+fusion_breaks,not,-0.5176792435
+fusion_breaks,couldn,-0.4157332996
+fusion_breaks,terrible,-0.3993071984
+fusion_breaks,unit,0.3161142467
+fusion_breaks,not bad,0.2986534997
+fusion_breaks,had to,-0.294063985
+fusion_breaks,bad,-0.199392888

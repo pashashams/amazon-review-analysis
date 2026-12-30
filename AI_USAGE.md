@@ -1,4 +1,4 @@
-# AI_USAGE.md — AI Assistance Record (Phases 1–3)
+# AI_USAGE.md — AI Assistance Record (Phases 1–4)
 
 ## Scope and disclosure
 
@@ -35,7 +35,21 @@
 
 **Checks and limitations.** The assistant replayed preparation and training in a separate folder from the local sample archive, then reran the frozen evaluation. The 10 numeric/configuration files and 5 plots matched byte for byte. The nine-page report was rendered and visually inspected. The Phase 3 validator checks input hashes, Train-fitted transformations, validation choices, model metrics, bootstrap arithmetic, error counts and report tables. A reproducible run cannot rule out sampling bias, incomplete rating masking, common authors, stale metadata, ambiguous reviews or alternative interpretations. The replay used the same machine and package versions. The new download notebook retains the original retrieval and Parquet conversion steps, with export restricted to the two source data files. A live Colab download was not part of this replay.
 
+## Phase 4 · AI-assisted interpretation and extended analysis
+
+**Tool and task.** Claude Code (Anthropic, model Claude Opus 5.6) was asked to complete every Phase 4 requirement in the assignment PDF, including the Track B bonus. It read the specification and prior files, designed the analysis, wrote and ran the Python code, drew the figures and drafted the Persian report and documentation.
+
+**Protocol.** Keep the Phase 1 split and the Phase 3 text model. Fit on Train, choose on Validation, commit the plan (`310a98a`) and then score Test. Use only strictly earlier Train reviews for user history. The paired interval between two cost rules was added after Test results were seen.
+
+**Pretrained components.** CLIP ViT-B/32 supplies frozen picture embeddings. VADER supplies rule-based sentiment. No large language model supplied features, labels or predictions to any model.
+
+**AI reading of samples.** The assistant read 72 Train clauses to judge aspect and tone, and 30 Train reviews where lexicon tone and stars disagree. An earlier draw led to two pattern changes: `pretty` was dropped from appearance, and `breakouts` and `last few months` from durability. The durability stratum was then drawn again. The assistant also paraphrased eight Test cases chosen by a fixed rule. These are unblinded judgments by one AI reader, without human validation.
+
+**Checks and limitations.** `src/phase4_validate.py` recomputes metrics, history values, a bootstrap draw and decision costs, and compares report tables with result files. The assistant inspected all 12 rendered pages. It cannot vouch for the representativeness of the sample, the assumed cost ratio or the causes of any association.
+
 ## Independent validation / student responsibility
+
+- Read `data/processed/phase4/aspect_audit_private.csv` (72 clauses) and `mismatch_audit_private.csv` (30 reviews) and correct the AI judgments where you disagree. Update the two public audit tables and the report if the counts change.
 
 - Check the generated code and outputs against the actual local `.jsonl.gz` data and reproducible runs; do not treat assistant narratives as independent dataset validation.
 - Verify the sampling design and the third-party publisher's release terms; confirm acceptability for course Track B with the instructor when relevant.

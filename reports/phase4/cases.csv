@@ -1,0 +1,9 @@
+case,stars,words,text_score,text_threshold,text_prediction,fusion_score,fusion_threshold,fusion_prediction
+correct_low,2,47,0.005422411159,0.45,0,0.007851666198,0.4,0
+correct_high,5,60,0.999182236,0.45,1,0.9994949502,0.4,1
+missed_low,3,74,0.9636466267,0.45,1,0.9607092008,0.4,1
+false_alarm,4,40,0.02062084662,0.45,0,0.01618864444,0.4,0
+borderline_low,5,46,0.4455780821,0.45,0,0.3481991443,0.4,0
+borderline_high,4,47,0.4537843357,0.45,1,0.5117772769,0.4,1
+fusion_corrects,1,85,0.6419975637,0.45,1,0.3920889489,0.4,0
+fusion_breaks,4,63,0.5404413942,0.45,1,0.328009679,0.4,0

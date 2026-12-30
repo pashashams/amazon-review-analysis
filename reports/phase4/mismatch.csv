@@ -1,0 +1,9 @@
+sample,kind,n,share,median_words,mean_negative_clause_share,model_error_estimate,model_error_ci_low,model_error_ci_high
+development,consistent,7324,0.8539116241,70,0.08356477261,,,
+development,positive_text_low_star,269,0.03136294742,81,0.1511622725,,,
+development,negative_text_high_star,67,0.007811589134,53,0.4874173505,,,
+development,three_star,917,0.1069138393,93,0.1904955543,,,
+test,consistent,1369,0.8476780186,73,0.08285326201,0.07815924032,0.06234996005,0.09414377539
+test,positive_text_low_star,52,0.03219814241,83.5,0.1365723078,0.25,0.1363636364,0.3829787234
+test,negative_text_high_star,11,0.006811145511,74,0.4727272727,0.2727272727,0,0.6
+test,three_star,183,0.1133126935,78,0.1922327093,0.3661202186,0.2928143107,0.4408715735

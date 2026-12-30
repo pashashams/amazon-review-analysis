@@ -131,11 +131,14 @@ def decision(test, z, plan, fixed):
         naive = min(("review_none", "review_all"), key=lambda k: sample[k][0])
         for k, flag in rules.items():
             saving = interval(sample[naive] - sample[k])
+            versus = interval(sample["phase3_threshold"] - sample[k])
             rows.append(dict(cost_ratio=ratio, rule=k, probability_cut=1 / (1 + ratio) if "cost" in k else None,
                              flagged=int(flag.sum()), missed_low=int(((y == 0) & ~flag).sum()),
                              needless=int(((y == 1) & flag).sum()), cost_per_1000=sample[k][0],
                              better_naive=naive, saving_per_1000=saving["estimate"],
-                             saving_low=saving["ci_low"], saving_high=saving["ci_high"]))
+                             saving_low=saving["ci_low"], saving_high=saving["ci_high"],
+                             saving_vs_phase3=versus["estimate"], versus_low=versus["ci_low"],
+                             versus_high=versus["ci_high"]))
     for k, p in p_low.items():
         order = np.argsort(-p, kind="stable")
         for share in CFG4["decision"]["capacity_shares"]:

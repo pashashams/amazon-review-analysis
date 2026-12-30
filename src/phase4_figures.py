@@ -85,13 +85,14 @@ def terms():
 def permutation():
     p = table("permutation_importance")
     p = p[p.model == "all"]
-    fig, ax = plt.subplots(figsize=(8.2, 2.9))
+    fig, ax = plt.subplots(figsize=(9.6, 2.9))
     names = ["text", "history", "catalog", "time", "image"]
     for part, dy, color in (("val", -.18, BLUE), ("test", .18, ORANGE)):
         values = p[p.split == part].set_index("permuted").loc[names]
-        bars = ax.barh(np.arange(5) + dy, values.auc_drop, height=.32, color=color,
+        bars = ax.barh(np.arange(5) + dy, values.auc_drop.round(3).clip(lower=0), height=.32, color=color,
                        label={"val": "Validation", "test": "Test"}[part])
-        ax.bar_label(bars, fmt="%.3f", padding=4, fontsize=9.5, color=INK)
+        ax.bar_label(bars, [f"{v:.3f}".replace("-0.000", "0.000").replace("-", "−") for v in values.auc_drop],
+                     padding=4, fontsize=9.5, color=INK)
     rows_axis(ax, [SOURCE[n] for n in names])
     ax.set_xlabel("Mean ROC-AUC lost when the source is shuffled")
     ax.set_xlim(right=p.auc_drop.max() * 1.13)
@@ -110,7 +111,7 @@ def case_terms():
                 color=np.where(part.contribution > 0, BLUE, ORANGE))
         rows_axis(ax, part.term.tolist())
         c = cases.loc[key]
-        ax.set_title(f"{title}: {c.stars} stars, score {c.text_score:.2f}")
+        ax.set_title(f"{title}: {int(c.stars)} stars, score {c.text_score:.2f}")
     for ax in axes[1]:
         ax.set_xlabel("Contribution to log-odds of 4-5 stars")
     save(fig, "04_cases")
@@ -145,7 +146,7 @@ def subgroups():
         whiskers(ax, i + .16, row, ORANGE, "Same star mix" if i == 0 else None,
                  "standardized_low", "standardized_high", "standardized_gap")
     rows_axis(ax, [label[d] for d in s.dimension])
-    ax.xaxis.set_major_formatter(lambda v, _: f"{100 * v:+.0f}" if abs(v) > 1e-9 else "0")
+    ax.set_xticks([-.05, 0, .05, .10], ["−5", "0", "+5", "+10"])
     ax.set_xlabel("Error-rate gap, percentage points (95% interval)")
     ax.legend(loc="lower center", bbox_to_anchor=(.5, 1), ncol=2)
     save(fig, "06_subgroups")
@@ -200,6 +201,7 @@ def over_time():
     axes[0].set_title("1-3 star share (%)")
     axes[1].plot(x, dev.median_words, color=BLUE, lw=2, marker="o", ms=7, mec="white", mew=1.4)
     axes[1].set_title("Median review words")
+    axes[1].set_ylim(top=95)
     line(axes[2], test, "error", ORANGE)
     axes[2].set_title("Model error on Test (%)")
     for ax in axes:

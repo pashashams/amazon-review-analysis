@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "checks_passed": 26,
+  "checks": [
+    "Inputs, code and embeddings match the locked plan",
+    "Local models belong to the locked plan",
+    "Complete validation search",
+    "Every panel member is its validation optimum",
+    "Text reference equals the Phase 3 selection",
+    "Products are disjoint",
+    "History excludes same-time and later reviews",
+    "History of 60 test rows recomputed directly from Train",
+    "Test label order",
+    "All models reported",
+    "Test metrics recomputed with scikit-learn",
+    "Interval estimates and order",
+    "Whole-product bootstrap draw recomputed",
+    "Repeated CV covers development rows only",
+    "All sensitivity variants and the reference",
+    "Subgroups partition Test and its errors",
+    "Thirty terms with stable signs",
+    "Eight cases",
+    "Decision costs recomputed",
+    "Periods cover all rows",
+    "Agreement groups cover all rows",
+    "No review text or identifiers in public tables",
+    "Report tables match result files",
+    "Nine figures",
+    "Twelve populated pages with nine charts",
+    "Scores in PDF"
+  ]
+}

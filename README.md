@@ -2,6 +2,44 @@
 
 Data Analysis course project, Fall 1405. Phase 1 covers problem framing, data provenance, quality audit, EDA, and leakage-aware split design. Phase 2 covers reproducible preprocessing, feature engineering, dimensionality reduction, and unsupervised pattern discovery. **No supervised prediction model has been trained in Phase 1 or Phase 2.**
 
+## Phase 4 · Interpretation, multimodal ablation and decisions
+
+[Persian report](reports/phase4.pdf) · [Editable report](reports/phase4_report.md) · [Result tables](reports/phase4/) · [Settings](configs/phase4.json) · [Locked plan](reports/phase4/frozen_plan.json) · [Checks](reports/phase4/final_validation.json)
+
+What did the selected text model learn, where does it fail, and does any other source help? Three new sources (product image, user history, time) join review text and catalog fields.
+
+| Input | Validation macro-F1 | Test macro-F1 | ROC-AUC | Lower AP |
+|---|---:|---:|---:|---:|
+| **Review text (Phase 3 model)** | 0.8097 | 0.8113 | 0.9198 | 0.7451 |
+| Catalog + image + history + time, no text | 0.5800 | 0.5507 | 0.6340 | 0.3044 |
+| All five sources, early fusion | 0.8095 | 0.8089 | 0.9175 | 0.7420 |
+| All five sources, late fusion | 0.8040 | 0.8038 | 0.9215 | 0.7519 |
+
+- **Fusion.** All five sources minus text: −0.0024 macro-F1, 95% interval [−0.0188, +0.0136]. Repeated product-grouped CV on Train + Validation agrees that no added source gives a clear gain.
+- **Interpretation.** Negation and contrast drive the model. Removing stop words, which include `not` and `but`, costs 0.0327 macro-F1. Deleting the five strongest terms changes 36.4% of decisions, against 3.2% for five random terms.
+- **Failure.** Reviews with contrast words have 9.5 points more error. With the same star mix the gap is 3.0 points and its interval includes zero.
+- **Decision.** If one missed low rating costs five needless reads, the calibrated cost rule misses 46 low ratings where the Phase 3 threshold misses 85, for 136 more needless reads. The cost ratio is an assumption. The cost advantage is not conclusive at 5 and is clear at 10.
+- **Correction.** Phase 1 reported no usable image URLs because its extractor missed a nested string. Pictures were embedded for 2,201 of 2,216 products.
+
+### Reproduce Phase 4
+
+Run Phase 3 training and evaluation first. The image step downloads about 370 MB (encoder and thumbnails) from Hugging Face and Amazon's image host. Everything else runs offline on CPU, in a few minutes.
+
+```powershell
+python -m pip install -r requirements.txt -c configs/phase4_versions.txt
+python src/phase4_images.py       # CLIP ViT-B/32 embeddings, SHA-256 checked
+python src/phase4_train.py        # Train fit, Validation choice, compares with the locked plan
+python src/phase4_devcv.py        # repeated CV without Test
+python src/phase4_evaluate.py     # Test tables: benchmark, sensitivity, subgroups, cost
+python src/phase4_explain.py      # coefficients, SHAP, permutation, deletion, cases
+python src/phase4_language.py     # aspects, disagreement, change over time
+python src/phase4_figures.py
+python src/render_phase4_report.py
+python src/phase4_validate.py
+```
+
+The plan was committed at `310a98a` before Phase 4 models scored Test. The paired cost comparison between the two threshold rules was added afterwards. Test had already been opened in Phase 3, so its results are a reused-holdout check. Two tables, `aspect_audit.csv` and `mismatch_audit.csv`, record an AI assistant's reading of Train samples. They are not independent human labels and the scripts do not regenerate them.
+
 ## Phase 3 · Predictive modeling on unseen products
 
 [Persian benchmark report](reports/phase3.pdf) · [Editable report](reports/phase3_report.md) · [All results](reports/phase3/benchmark.csv) · [Experiment settings](configs/phase3.json) · [Validation checks](reports/phase3/final_validation.json)
@@ -226,4 +264,6 @@ The final code produces:
 
 - `reports/phase3.pdf`, `reports/phase3_report.md`, `reports/phase3/`, `figures/phase3/`, `configs/phase3*` and the Phase 3 scripts cover the benchmark, experiments and evaluation.
 
-Release tags are `phase-1`, `phase-2` and `phase-3`. The course's final CW submission and oral defense are separate from phase releases.
+- `reports/phase4.pdf`, `reports/phase4_report.md`, `reports/phase4/`, `figures/phase4/`, `configs/phase4*` and the Phase 4 scripts cover interpretation, ablation, sensitivity, subgroups and decisions.
+
+Release tags are `phase-1`, `phase-2`, `phase-3` and `phase-4`. The course's final CW submission and oral defense are separate from phase releases.

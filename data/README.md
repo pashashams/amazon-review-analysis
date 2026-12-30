@@ -1,6 +1,6 @@
 # Data sources and handling
 
-## Working sample for Phases 1–3
+## Working sample for Phases 1–4
 
 The project uses the [third-party All Beauty subset](https://huggingface.co/datasets/debolut/amazon-reviews-2023-all-beauty-sample). See [the provenance note](README_SAMPLE.md). Its product key is `item_id`.
 
@@ -17,6 +17,10 @@ SHA-256 of decompressed JSONL after replacing CRLF with LF
 | processed/reviews_deduplicated.jsonl.gz | `dd9599b4668d64bdf402ca6bd5c7abf7a2b1819dc3485a108693521e2f8fa4d8` |
 
 Re-exporting with a different serializer may change the bytes. Verify the source and conversion before interpreting any hash difference. The full parent collection below has a different schema and cannot replace the frozen subset.
+
+## Phase 4 pictures and encoder
+
+`python src/phase4_images.py` reads the first `images.large` URL of each product and stores 224-pixel thumbnails, encoder weights and embeddings under ignored `data/processed/phase4/`. The encoder is `Xenova/clip-vit-base-patch32` at a pinned revision with a SHA-256 check. Pictures belong to their owners and must not be committed.
 
 ## Parent collection
 
