@@ -1,0 +1,67 @@
+{
+  "seed": 42,
+  "protocol": "Fit on Train. Choose C, block scale, stacker and thresholds on Validation macro-F1. Commit the plan before scoring Test. Test was already opened once in Phase 3 for the text model, so new Test results are a reused-holdout check.",
+  "image": {
+    "source_field": "images.large[0]",
+    "size_suffix": "._SL224_.jpg",
+    "placeholder_ids": ["01RmK+J4pJL"],
+    "encoder_repo": "Xenova/clip-vit-base-patch32",
+    "encoder_revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+    "encoder_file": "onnx/vision_model.onnx",
+    "encoder_sha256": "fd6e1402a588279d1723c7534d4bcba5bc0b14b47dfab0e46f8c47b8270d7d40",
+    "pca_components": 64
+  },
+  "history": {"reference": "train rows of the same user with strictly earlier timestamp", "smoothing": 3},
+  "blocks": {
+    "text": ["review"],
+    "catalog": ["structured", "product"],
+    "image": ["image"],
+    "history": ["history"],
+    "time": ["time"]
+  },
+  "views": {
+    "text": ["text"],
+    "catalog": ["catalog"],
+    "image": ["image"],
+    "history": ["history"],
+    "time": ["time"],
+    "text+catalog": ["text", "catalog"],
+    "text+image": ["text", "image"],
+    "text+history": ["text", "history"],
+    "text+time": ["text", "time"],
+    "all": ["text", "catalog", "image", "history", "time"],
+    "all-text": ["catalog", "image", "history", "time"],
+    "all-catalog": ["text", "image", "history", "time"],
+    "all-image": ["text", "catalog", "history", "time"],
+    "all-history": ["text", "catalog", "image", "time"],
+    "all-time": ["text", "catalog", "image", "history"],
+    "text+history_nolabel": ["text", "history_nolabel"]
+  },
+  "grid": {
+    "C": [0.25, 1.0, 4.0],
+    "auxiliary_scales": [0.25, 1.0],
+    "thresholds": [0.50, 0.45, 0.55, 0.40, 0.60, 0.35, 0.65, 0.30, 0.70]
+  },
+  "stacking": {"folds": 5, "C": [0.25, 1.0, 4.0]},
+  "primary_contrast": "Validation-best of early fusion (all) and late fusion (late) minus text",
+  "development_cv": {"folds": 5, "repeats": 4, "C": 4.0, "scale": 0.25, "threshold": 0.45},
+  "bootstrap": {"unit": "item_id", "repetitions": 2000, "seed": 31415, "confidence": 0.95},
+  "explanation": {"refits": 200, "top_terms": 15, "deletion_k": [1, 3, 5, 10], "permutations": 30, "case_words": [20, 90]},
+  "sensitivity": ["reference", "C=1", "C=16", "unigrams", "stopwords_removed", "stars_not_masked", "title_only", "body_only", "unweighted_classes", "linear_svm", "complement_nb", "drop_3_star_training", "target_1-2_vs_3-5"],
+  "aspects": {
+    "scent": "smell\\w*|scent\\w*|fragran\\w*|odou?rs?|perfume\\w*",
+    "price_value": "price[sdy]?|pric(?:ing|ey)|costs?|value|money|cheap\\w*|expensive|worth|afford\\w*",
+    "packaging_delivery": "packag\\w*|box(?:es)?|bottles?|containers?|lids?|pumps?|leak\\w*|arriv\\w*|shipp\\w*|deliver\\w*",
+    "durability": "quality|durab\\w*|sturd\\w*|flims\\w*|break(?:s|ing|age|able)?(?!-?\\s?outs?)|broke|broken|last(?:s|ed|ing)|last long(?:er)?|fell (?:off|apart)|fall(?:s|ing)? (?:off|apart)|chip(?:s|ped|ping)?",
+    "effectiveness": "work(?:s|ed|ing)?|effective\\w*|results?|difference|improv\\w*",
+    "ease_of_use": "easy|easier|easily|difficult\\w*|hard to|simple|instructions?|directions",
+    "appearance": "colou?r\\w*|shades?|looks?|looked|looking|beautiful\\w*|cute|shin[ey]\\w*",
+    "size_fit": "siz(?:e|es|ed|ing)|small\\w*|large\\w*|big(?:ger|gest)?|fit(?:s|ted|ting)?|too (?:short|long|thick|thin)",
+    "skin_feel": "soft\\w*|irritat\\w*|burn\\w*|sensitive|dry|drie[sd]|drying|moistur\\w*|itch\\w*|rash\\w*|comfort\\w*|pain\\w*|hurt\\w*|greas\\w*|stick[iy]\\w*"
+  },
+  "clause_split": "(?<=[.!?])\\s+|\\s*\\b(?:but|however|although|though|yet)\\b\\s*",
+  "sentiment_cutoff": 0.05,
+  "periods": {"2004-2018": [2004, 2018], "2019": [2019, 2019], "2020": [2020, 2020], "2021": [2021, 2021], "2022-2023": [2022, 2023]},
+  "language_contrast": {"early": [2004, 2019], "late": [2021, 2023], "min_count": 30, "prior_scale": 500},
+  "decision": {"cost_ratios": [1, 2, 3, 5, 10, 20], "reference_ratio": 5, "capacity_shares": [0.05, 0.10, 0.20, 0.30]}
+}

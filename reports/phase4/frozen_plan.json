@@ -1,0 +1,254 @@
+{
+  "inputs_sha256": {
+    "phase3.json": "13b9278b4785f2b0083d8445e538c2a84a3d8e479a3a211016fb3ce92d4a56df",
+    "phase4.json": "b1364beeaafdf22acf91abe8e88c22626bef85b1f3365fbd17bff0f9e8c0c761",
+    "product_group_split_v1.csv": "f680ebf36cec5200edd0025d5df5a6a7d98f50196e88da09b992caf3194f77b6",
+    "reviews_deduplicated.jsonl.gz": "dd9599b4668d64bdf402ca6bd5c7abf7a2b1819dc3485a108693521e2f8fa4d8",
+    "meta_sample.jsonl.gz": "f6daf84001ccdaac77d7bc6ab9e94ffa36ffb6a3b11e8d9b0b282bf9e8365b9b",
+    "phase2_preprocessing.py": "ae7e943b4dcbbd97ccc8ea0265120e4cacdf8e2da015e9ea912390b0e8373e94",
+    "phase2_feature_engineering.py": "99359eb7b14c5728ced9ed48f143e5e651bcc01b935771be8da030ccff63f2e5",
+    "phase3_data.py": "14ad762ab8a33faf12da8d72a9204bf8a3c0f8984c8833c9127421bee21720b5",
+    "phase4_images.py": "ceec1ec66180abdfcaa156a5083a1fb939473cccff159a10ae3293e53ca91f11",
+    "phase4_data.py": "c8b7693c4a457bb21b9bc3dd241375be8857457c402944fedd12b998e035c7b0",
+    "phase4_text.py": "013c22445657afbfc99768232fefade5d348444b50d4b3625063951e20769fde",
+    "phase4_train.py": "7209bcbc2b64f2b7fea292cdeea7c271f62147b071d3738e93d18d273a37bb7e",
+    "image_embeddings_rounded": "b0bcf26603c718fa08559a3c6f9b4201"
+  },
+  "protocol": "Fit on Train. Choose C, block scale, stacker and thresholds on Validation macro-F1. Commit the plan before scoring Test. Test was already opened once in Phase 3 for the text model, so new Test results are a reused-holdout check.",
+  "settings_scored": 756,
+  "panel": {
+    "text": {
+      "view": "text",
+      "C": 4.0,
+      "scale": 1.0,
+      "threshold": 0.45,
+      "val_macro_f1": 0.8096898912914363
+    },
+    "catalog": {
+      "view": "catalog",
+      "C": 0.25,
+      "scale": 1.0,
+      "threshold": 0.45,
+      "val_macro_f1": 0.5427679956904257
+    },
+    "image": {
+      "view": "image",
+      "C": 1.0,
+      "scale": 1.0,
+      "threshold": 0.45,
+      "val_macro_f1": 0.5217923590791145
+    },
+    "history": {
+      "view": "history",
+      "C": 0.25,
+      "scale": 1.0,
+      "threshold": 0.4,
+      "val_macro_f1": 0.5365311186127865
+    },
+    "time": {
+      "view": "time",
+      "C": 0.25,
+      "scale": 1.0,
+      "threshold": 0.45,
+      "val_macro_f1": 0.5511513165485888
+    },
+    "text+catalog": {
+      "view": "text+catalog",
+      "C": 4.0,
+      "scale": 0.25,
+      "threshold": 0.45,
+      "val_macro_f1": 0.8042774233834926
+    },
+    "text+image": {
+      "view": "text+image",
+      "C": 4.0,
+      "scale": 0.25,
+      "threshold": 0.45,
+      "val_macro_f1": 0.8140274217953865
+    },
+    "text+history": {
+      "view": "text+history",
+      "C": 4.0,
+      "scale": 0.25,
+      "threshold": 0.5,
+      "val_macro_f1": 0.8052691209793709
+    },
+    "text+time": {
+      "view": "text+time",
+      "C": 4.0,
+      "scale": 0.25,
+      "threshold": 0.45,
+      "val_macro_f1": 0.8048449222016714
+    },
+    "all": {
+      "view": "all",
+      "C": 4.0,
+      "scale": 0.25,
+      "threshold": 0.4,
+      "val_macro_f1": 0.8094856220935751
+    },
+    "all-text": {
+      "view": "all-text",
+      "C": 0.25,
+      "scale": 0.25,
+      "threshold": 0.45,
+      "val_macro_f1": 0.5800223181221176
+    },
+    "all-catalog": {
+      "view": "all-catalog",
+      "C": 4.0,
+      "scale": 0.25,
+      "threshold": 0.4,
+      "val_macro_f1": 0.8112560926076361
+    },
+    "all-image": {
+      "view": "all-image",
+      "C": 4.0,
+      "scale": 0.25,
+      "threshold": 0.5,
+      "val_macro_f1": 0.8049684598639038
+    },
+    "all-history": {
+      "view": "all-history",
+      "C": 4.0,
+      "scale": 0.25,
+      "threshold": 0.4,
+      "val_macro_f1": 0.8050561221935923
+    },
+    "all-time": {
+      "view": "all-time",
+      "C": 4.0,
+      "scale": 0.25,
+      "threshold": 0.45,
+      "val_macro_f1": 0.8085259416441581
+    },
+    "text+history_nolabel": {
+      "view": "text+history_nolabel",
+      "C": 4.0,
+      "scale": 0.25,
+      "threshold": 0.45,
+      "val_macro_f1": 0.8085259416441581
+    },
+    "late": {
+      "view": "late",
+      "C": 0.25,
+      "scale": 1.0,
+      "threshold": 0.3,
+      "val_macro_f1": 0.8039838230630574
+    }
+  },
+  "primary": [
+    "all",
+    "text"
+  ],
+  "block_sizes": {
+    "text": 8000,
+    "catalog": 3197,
+    "image": 64,
+    "history": 5,
+    "history_nolabel": 3,
+    "time": 4
+  },
+  "image_pca_variance": 0.696787,
+  "late_weights": {
+    "text": 2.331254,
+    "catalog": 0.014499,
+    "image": 0.06958,
+    "history": 0.252051,
+    "time": 0.089165
+  },
+  "calibration": {
+    "text": {
+      "slope": 1.110003,
+      "intercept": 0.877589
+    },
+    "all": {
+      "slope": 1.090037,
+      "intercept": 0.912591
+    }
+  },
+  "vader_baseline": {
+    "threshold": 0.15,
+    "val_macro_f1": 0.7380091386451467
+  },
+  "sensitivity": {
+    "reference": {
+      "column": "review",
+      "cut": 4,
+      "threshold": 0.45,
+      "val_macro_f1": 0.8096898912914363
+    },
+    "C=1": {
+      "column": "review",
+      "cut": 4,
+      "threshold": 0.45,
+      "val_macro_f1": 0.7937684058946076
+    },
+    "C=16": {
+      "column": "review",
+      "cut": 4,
+      "threshold": 0.4,
+      "val_macro_f1": 0.7969730192873546
+    },
+    "unigrams": {
+      "column": "review",
+      "cut": 4,
+      "threshold": 0.35,
+      "val_macro_f1": 0.778669142570719
+    },
+    "stopwords_removed": {
+      "column": "review",
+      "cut": 4,
+      "threshold": 0.45,
+      "val_macro_f1": 0.7678639207571658
+    },
+    "stars_not_masked": {
+      "column": "stars_not_masked",
+      "cut": 4,
+      "threshold": 0.45,
+      "val_macro_f1": 0.809132295148622
+    },
+    "title_only": {
+      "column": "title_only",
+      "cut": 4,
+      "threshold": 0.4,
+      "val_macro_f1": 0.737412146969144
+    },
+    "body_only": {
+      "column": "body_only",
+      "cut": 4,
+      "threshold": 0.4,
+      "val_macro_f1": 0.7792162384811387
+    },
+    "unweighted_classes": {
+      "column": "review",
+      "cut": 4,
+      "threshold": 0.7,
+      "val_macro_f1": 0.806259976456515
+    },
+    "linear_svm": {
+      "column": "review",
+      "cut": 4,
+      "threshold": -0.1,
+      "val_macro_f1": 0.8027673459457126
+    },
+    "complement_nb": {
+      "column": "review",
+      "cut": 4,
+      "threshold": 0.55,
+      "val_macro_f1": 0.7776253698396856
+    },
+    "drop_3_star_training": {
+      "column": "review",
+      "cut": 4,
+      "threshold": 0.65,
+      "val_macro_f1": 0.7914990523343519
+    },
+    "target_1-2_vs_3-5": {
+      "column": "review",
+      "cut": 3,
+      "threshold": 0.5,
+      "val_macro_f1": 0.7414112918808209
+    }
+  }
+}

@@ -1,0 +1,7 @@
+kind,reading,n,sampled,judge
+negative_text_high_star,lexicon_missed_context,7,15,AI assistant reading of Train reviews
+negative_text_high_star,mixed_review,2,15,AI assistant reading of Train reviews
+negative_text_high_star,non_english_text,3,15,AI assistant reading of Train reviews
+negative_text_high_star,text_harsher_than_star,3,15,AI assistant reading of Train reviews
+positive_text_low_star,lexicon_missed_context,10,15,AI assistant reading of Train reviews
+positive_text_low_star,mixed_review,5,15,AI assistant reading of Train reviews

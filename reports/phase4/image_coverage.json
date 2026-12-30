@@ -1,0 +1,13 @@
+{
+  "products": 2216,
+  "url_present": 2202,
+  "placeholder_or_absent": 14,
+  "embedded": 2201,
+  "dimensions": 512,
+  "embedded_by_split": {
+    "train": 1539,
+    "val": 332,
+    "test": 330
+  },
+  "pictures_shared_across_splits": 3
+}
