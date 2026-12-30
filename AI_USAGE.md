@@ -45,7 +45,7 @@
 
 **AI reading of samples.** The assistant read 72 Train clauses to judge aspect and tone, and 30 Train reviews where lexicon tone and stars disagree. An earlier draw led to two pattern changes: `pretty` was dropped from appearance, and `breakouts` and `last few months` from durability. The durability stratum was then drawn again. The assistant also paraphrased eight Test cases chosen by a fixed rule. These are unblinded judgments by one AI reader, without human validation.
 
-**Checks and limitations.** `src/phase4_validate.py` recomputes metrics, history values, a bootstrap draw and decision costs, and compares report tables with result files. The assistant inspected all 12 rendered pages. It cannot vouch for the representativeness of the sample, the assumed cost ratio or the causes of any association.
+**Checks and limitations.** `src/phase4_validate.py` recomputes metrics, history values, a bootstrap draw and decision costs, and compares report tables with result files. The assistant inspected all 12 rendered pages. It also replayed Phases 1 (preparation), 3 (training, evaluation) and 4 from a clean clone on the same machine, with cached pictures and encoder weights. Every tracked output matched byte for byte. It cannot vouch for the representativeness of the sample, the assumed cost ratio or the causes of any association.
 
 ## Independent validation / student responsibility
 
