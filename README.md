@@ -1,6 +1,46 @@
-# Amazon Reviews’23 — All_Beauty (Track B)
+# Amazon Review Analysis
 
-Data Analysis course project, Fall 1405. Phase 1 covers problem framing, data provenance, quality audit, EDA, and leakage-aware split design. Phase 2 covers reproducible preprocessing, feature engineering, dimensionality reduction, and unsupervised pattern discovery. **No supervised prediction model has been trained in Phase 1 or Phase 2.**
+**A reproducible machine learning study of Amazon Reviews’23 (All_Beauty)**
+
+An end-to-end data analysis course project exploring whether review text, catalog metadata, product images, user history and time help distinguish lower-rated (1–3 star) from higher-rated (4–5 star) reviews on previously unseen products.
+
+`Python` · `scikit-learn` · `pandas` · `NLP` · `TF-IDF` · `Exploratory Data Analysis` · `Multimodal Learning`
+
+## Results at a glance
+
+| 10,192 | 2,216 | 0.8113 | 0.9198 |
+| :---: | :---: | :---: | :---: |
+| Deduplicated reviews | Products | Test macro-F1 | Test ROC-AUC |
+
+![Predictive model benchmark on the product-disjoint evaluation](figures/phase3/01_benchmark.png)
+
+The **validation-selected text logistic regression** was the strongest practical benchmark. On 1,615 reviews of 333 held-out products, it correctly identified 217 of 302 lower-rated reviews. Additional structured, image, history and time features did **not** show a reliable macro-F1 gain over text alone.
+
+The figures above are results on a third-party, prefiltered sample of Amazon Reviews’23. They are not claims about all Amazon reviews or future generalization. Phase 4 reuses the Phase 3 test holdout and is reported as a reused-holdout check.
+
+## Project workflow
+
+| Phase | Focus | Deliverables |
+| :--- | :--- | :--- |
+| 1 | Data provenance, quality audit and exploratory analysis | [EDA results](reports/phase1/) |
+| 2 | Train-only feature engineering, dimensionality reduction and clustering | [Clustering results](reports/phase2/) |
+| 3 | Product-disjoint predictive modeling and evaluation | [Benchmark](reports/phase3/benchmark.csv) · [Report (FA)](reports/phase3.pdf) |
+| 4 | Multimodal ablation, interpretation and decision analysis | [Results](reports/phase4/) · [Report (FA)](reports/phase4.pdf) |
+
+**What makes the study rigorous:** product-disjoint Train/Validation/Test splits, Train-only transformations, validation-based model selection, frozen experimental plans, paired product bootstrap intervals and automated validation checks. The recorded validators report 74 checks passed for Phase 3 and 26 for Phase 4.
+
+## Reproduce the analysis
+
+- Python 3.11; install the dependencies listed in [requirements.txt](requirements.txt).
+- Obtain the sample using the [data guide](data/README.md) or [download notebook](notebooks/get_beauty_sample.ipynb).
+- Follow the phase-specific commands below; raw review data and private example text are excluded from Git.
+- Read the [project card](PROJECT_CARD.md) for scope and limitations and the [AI usage record](AI_USAGE.md) for transparency.
+
+---
+
+## Technical documentation
+
+Preserved experimental details, phase results, methodology, limitations and reproduction steps follow.
 
 ## Phase 4 · Interpretation, multimodal ablation and decisions
 
