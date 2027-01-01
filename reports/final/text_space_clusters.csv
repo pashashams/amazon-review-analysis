@@ -1,0 +1,5 @@
+space,cluster,reviews,terms,main_type,main_type_share,low_share,median_words,verified_share,active_user_share
+TF-IDF,0,2746,these they great love are colors,hair,0.4231609614,0.09322651129,40,0.1565914057,0.3335761107
+TF-IDF,1,4344,skin this that but not face,skin & body,0.4265653775,0.2306629834,97,0.06215469613,0.3630294659
+MiniLM,0,3664,hair they these are cute colors,hair,0.4585152838,0.1713973799,59,0.1337336245,0.3291484716
+MiniLM,1,3426,skin face scent this product smell,skin & body,0.5691768827,0.1838879159,89,0.06129597198,0.3756567426

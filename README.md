@@ -8,15 +8,19 @@ An end-to-end data analysis course project exploring whether review text, catalo
 
 ## Results at a glance
 
-| 10,192 | 2,216 | 0.8113 | 0.9198 |
+| 10,192 | 2,216 | 0.8113 | 0.8676 |
 | :---: | :---: | :---: | :---: |
-| Deduplicated reviews | Products | Test macro-F1 | Test ROC-AUC |
+| Deduplicated reviews | Products | Test macro-F1, TF-IDF text model | Test macro-F1, with a pretrained star-rating BERT |
 
-![Predictive model benchmark on the product-disjoint evaluation](figures/phase3/01_benchmark.png)
+![From the majority rule to a pretrained model on reviews of unseen products](figures/final/04_benchmark.png)
 
-The **validation-selected text logistic regression** was the strongest practical benchmark. On 1,615 reviews of 333 held-out products, it correctly identified 217 of 302 lower-rated reviews. Additional structured, image, history and time features did **not** show a reliable macro-F1 gain over text alone.
+- **Extra sources did not help.** Catalog fields, product pictures, user history and time added no reliable macro-F1 to review text. This held for the simple model (−0.0024, 95% interval [−0.0188, +0.0136]) and next to BERT (+0.0062 [−0.0048, +0.0179]).
+- **A better text model did help.** A star-rating BERT released by others cut Test errors from 190 to 124. The gain also holds on reviews written after that model was published.
+- **Mixed reviews set the limit.** 57% of the text model's errors are reviews that praise and criticise at once. Three-star reviews stay near 37% error with both models.
 
-The figures above are results on a third-party, prefiltered sample of Amazon Reviews’23. They are not claims about all Amazon reviews or future generalization. Phase 4 reuses the Phase 3 test holdout and is reported as a reused-holdout check.
+Test holds 1,615 reviews of 333 products that no model saw in training. All numbers describe a third-party, prefiltered sample of Amazon Reviews’23. They are not claims about all Amazon reviews. Phases 4 and 5 reuse the Phase 3 test holdout, so their results are reused-holdout checks.
+
+**Start here:** [final report (Persian, PDF)](reports/final/final_report.pdf) · [data notebook](notebooks/01_data_and_eda.ipynb) · [model and results notebook](notebooks/02_models_and_results.ipynb) · [model card](models/README.md)
 
 ## Project workflow
 
@@ -26,14 +30,22 @@ The figures above are results on a third-party, prefiltered sample of Amazon Rev
 | 2 | Train-only feature engineering, dimensionality reduction and clustering | [Clustering results](reports/phase2/) |
 | 3 | Product-disjoint predictive modeling and evaluation | [Benchmark](reports/phase3/benchmark.csv) · [Report (FA)](reports/phase3.pdf) |
 | 4 | Multimodal ablation, interpretation and decision analysis | [Results](reports/phase4/) · [Report (FA)](reports/phase4.pdf) |
+| 5 | Strong baseline, cold start, time shift, robustness, error taxonomy and the final report | [Results](reports/final/) · [Final report (FA)](reports/final/final_report.pdf) |
 
-**What makes the study rigorous:** product-disjoint Train/Validation/Test splits, Train-only transformations, validation-based model selection, frozen experimental plans, paired product bootstrap intervals and automated validation checks. The recorded validators report 74 checks passed for Phase 3 and 26 for Phase 4.
+**What makes the study rigorous:** product-disjoint Train/Validation/Test splits, Train-only transformations, validation-based model selection, frozen experimental plans, paired product bootstrap intervals and automated validation checks. The recorded validators report 74 checks passed for Phase 3, 26 for Phase 4 and 38 for the final phase.
 
 ## Reproduce the analysis
 
-- Python 3.11; install the dependencies listed in [requirements.txt](requirements.txt).
-- Obtain the sample using the [data guide](data/README.md) or [download notebook](notebooks/get_beauty_sample.ipynb).
-- Follow the phase-specific commands below; raw review data and private example text are excluded from Git.
+```powershell
+python -m pip install -r requirements.txt -c configs/phase5_versions.txt
+python src/run_all.py --list          # show every step
+python src/run_all.py                 # raw download to final report
+python src/run_all.py --from phase5   # final phase only, earlier outputs must exist
+```
+
+- Python 3.11 on a normal CPU. The run downloads about 800 MB in total: data, product thumbnails and three pretrained encoders, each pinned and hash-checked.
+- Report pages are printed with an installed Chrome or Edge.
+- The [data guide](data/README.md) explains the sample. Raw reviews, pictures, fitted models and private example text are excluded from Git.
 - Read the [project card](PROJECT_CARD.md) for scope and limitations and the [AI usage record](AI_USAGE.md) for transparency.
 
 ---
@@ -41,6 +53,28 @@ The figures above are results on a third-party, prefiltered sample of Amazon Rev
 ## Technical documentation
 
 Preserved experimental details, phase results, methodology, limitations and reproduction steps follow.
+
+## Phase 5 · Final experiments
+
+[Final report](reports/final/final_report.pdf) · [Editable report](reports/final/final_report.md) · [Result tables](reports/final/) · [Settings](configs/phase5.json) · [Locked plan](reports/final/frozen_plan.json) · [Checks](reports/final/final_validation.json)
+
+| Model | Validation macro-F1 | Test macro-F1 | ROC-AUC | Lower AP |
+|---|---:|---:|---:|---:|
+| Sentence embedding (MiniLM) + LR | 0.7525 | 0.7878 | 0.8888 | 0.6702 |
+| TF-IDF text + LR (Phase 3) | 0.8097 | 0.8113 | 0.9198 | 0.7451 |
+| TF-IDF + sentence embedding | 0.8200 | 0.8144 | 0.9300 | 0.7647 |
+| Star-rating BERT as released, threshold only | 0.8792 | 0.8674 | 0.9626 | 0.8624 |
+| **TF-IDF + BERT stars (Validation choice)** | 0.8818 | 0.8676 | 0.9629 | 0.8661 |
+| Five sources + BERT stars | 0.8795 | 0.8737 | 0.9636 | 0.8672 |
+
+- **Contamination check.** The star model's authors do not name their training source. On 1,322 Test reviews written after its release on 2020-02-14, the released model still beats the Phase 3 model by 0.0538 macro-F1 [0.0271, 0.0832].
+- **Cold start.** With equal training size, text loses less than 0.01 ROC-AUC on unseen products or users. Catalog fields fall from 0.605 to 0.517 on unseen products, and user history from 0.603 to 0.489 on unseen users. Both are then no better than chance.
+- **Time.** Training on reviews up to 2020 is not clearly worse for 2022-2023 than training on all years (−0.0033 macro-F1 [−0.0231, +0.0175]). Training on recent reviews only is not better either.
+- **Errors.** Of 190 text-model errors, 108 are mixed reviews and 65 have a clear tone that the model misread. The pretrained model fixes 56 of those 65 but only half of the mixed ones.
+- **Decision.** If a missed low rating costs five needless reads, the new model misses 34 low ratings with 131 needless reads. The Phase 3 model misses 46 with 241.
+- **Text changes.** Typos in 20% of the words do not clearly hurt the star-rating BERT (−0.0087 macro-F1 [−0.0242, +0.0074]). Losing 30% of the words does (−0.0618 [−0.0844, −0.0374]). One added negative sentence brings 144 more reviews into the queue of the chosen model. One added positive sentence takes 21 of its 266 out.
+
+The plan was committed at `d7c0322` before the new models scored Test. The search range was widened twice before that, on Validation scores only, because optima sat on its edge. The codes behind the error types are one AI assistant's blinded reading of 250 reviews, not human labels.
 
 ## Phase 4 · Interpretation, multimodal ablation and decisions
 

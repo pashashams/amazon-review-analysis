@@ -13,3 +13,8 @@ requests>=2.31,<3
 pillow>=10,<14
 onnxruntime>=1.17,<2
 vaderSentiment==3.3.2
+tokenizers>=1.0,<2
+pyarrow>=15,<28
+nbformat>=5.10,<6
+nbclient>=0.10,<1
+ipykernel>=6.29,<8

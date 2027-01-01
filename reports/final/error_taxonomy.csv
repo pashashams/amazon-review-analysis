@@ -1,0 +1,7 @@
+type,errors,share,missed_low,false_alarm,three_or_four_stars,fixed_by_selected,median_words
+genuinely mixed review,108,0.5684210526,58,50,0.8796296296,53,84
+"clear tone, plain miss",39,0.2052631579,16,23,0.4615384615,33,73
+"clear tone, contrast or negation",16,0.08421052632,1,15,0.3125,13,86.5
+tone disagrees with stars,11,0.05789473684,7,4,1,0,74
+"clear tone, other product or earlier time",10,0.05263157895,1,9,0,10,116.5
+little or no evidence,6,0.03157894737,2,4,0.5,3,30

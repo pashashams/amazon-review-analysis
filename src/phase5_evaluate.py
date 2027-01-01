@@ -162,7 +162,10 @@ def robustness(panel, test, scores, predictions):
                 wrong_way = {"add_negative": move > tolerance, "add_positive": move < -tolerance}.get(kind)
                 rows.append(dict(family=family, change=kind, model=k, macro_f1=result[f"{k}|new"]["macro_f1"][0],
                                  delta=gap["estimate"], ci_low=gap["ci_low"], ci_high=gap["ci_high"],
-                                 flipped=float(np.mean(p[k] != predictions[k])), mean_shift=float(move.mean()),
+                                 flipped=float(np.mean(p[k] != predictions[k])),
+                                 left_queue=int(((predictions[k] == 0) & (p[k] == 1)).sum()),
+                                 joined_queue=int(((predictions[k] == 1) & (p[k] == 0)).sum()),
+                                 mean_shift=float(move.mean()),
                                  wrong_direction=None if wrong_way is None else float(wrong_way.mean())))
             print(f"  {kind} done", flush=True)
     save("robustness", rows)
@@ -179,7 +182,7 @@ def behaviour(panel):
     rows = []
     for test, part in frame.groupby("test", sort=False):
         for k, v in s.items():
-            rows.append(dict(test=test, model=k, sentences=len(part), expected_high=int(part.label.iloc[0]),
+            rows.append(dict(test=test, model=k, sentences=len(part), expected_high=float(part.label.mean()),
                              failure_rate=float(np.mean((v[part.index] >= panel.cut[k]) != part.label))))
     save("behaviour", rows)
 

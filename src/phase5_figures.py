@@ -154,12 +154,13 @@ def cold_start():
         for i, (name, row) in enumerate(part.iterrows()):
             clear = i and (row.gap_high < 0 or row.gap_low > 0)
             whiskers(ax, i, row, GRAY if i == 0 else ORANGE if clear else BLUE)
-            ax.text(row.ci_high + .008, i, f"{row.estimate:.3f}", va="center", fontsize=9)
+            ax.text(row.estimate, i - .3, f"{row.estimate:.3f}", ha="center", va="center", fontsize=9)
         rows_axis(ax, [n.replace(", ", ",\n").replace(" and user", "\nand user") for n in names], zero=False)
         ax.set_title(title[v])
-        low, high = part.ci_low.min(), part.ci_high.max()
-        ax.set_xlim(low - .01, max(high + .05, low + .14))
-    fig.supxlabel("ROC-AUC on the same 8,577 development reviews. Orange: gap to the first row excludes zero", fontsize=10)
+        ax.set_xlim(*((.80, 1.0) if part.estimate.min() > .8 else (.46, .66)))  # equal width, so gaps compare
+        ax.set_xticks([.85, .90, .95] if part.estimate.min() > .8 else [.50, .55, .60, .65])
+    fig.supxlabel("ROC-AUC on the same 8,577 development reviews, axes of equal width. "
+                  "Orange: gap to the first row excludes zero", fontsize=10)
     save(fig, "05_cold_start")
 
 
@@ -196,7 +197,8 @@ def robustness():
                 if column == "delta":
                     whiskers(ax, i + dy, row, color, NAMES[model] if i == 0 else None, mid="delta")
                 else:
-                    ax.scatter(scale * row[column], i + dy, s=58, color=color, edgecolor="white", zorder=3)
+                    ax.scatter(scale * row[column], i + dy, s=58, color=color, edgecolor="white", zorder=3,
+                               clip_on=False)
         rows_axis(ax, label.values(), zero=column == "delta")
         ax.set_xlabel(title)
     axes[1].set_xlim(left=0)
@@ -238,7 +240,7 @@ def learning():
         ax.fill_between(part.reviews, part.macro_f1 - sd, part.macro_f1 + sd, color=color, alpha=.13, lw=0)
         ax.plot(part.reviews, part.macro_f1, color=color, lw=2, marker="o", ms=7, mec="white", mew=1.4, label=NAMES[model])
     ax.axhline(b["starbert_zero_shot"]["val_macro_f1"], color=ORANGE, lw=2, ls=(0, (6, 3)),
-               label=NAMES["starbert_zero_shot"] + " (no project labels)")
+               label=NAMES["starbert_zero_shot"] + " (only its threshold is ours)")
     ax.set_xscale("log")
     ticks = d[d.model == "text"].reviews.round(-1).astype(int)
     ax.set_xticks(ticks, [f"{t:,}" for t in ticks])

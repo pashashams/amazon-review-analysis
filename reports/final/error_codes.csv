@@ -1,0 +1,23 @@
+sample,n,code_type,code,count
+errors,190,tone,positive,54
+errors,190,tone,negative,22
+errors,190,tone,mixed,108
+errors,190,tone,no verdict,6
+errors,190,obstacle,contrast or negation,16
+errors,190,obstacle,other product or earlier time,10
+errors,190,obstacle,service or delivery,5
+errors,190,obstacle,too little text,1
+errors,190,obstacle,positive and negative points,130
+errors,190,obstacle,none seen,28
+correct controls,60,tone,positive,46
+correct controls,60,tone,negative,9
+correct controls,60,tone,mixed,4
+correct controls,60,tone,no verdict,1
+correct controls,60,obstacle,contrast or negation,16
+correct controls,60,obstacle,other product or earlier time,3
+correct controls,60,obstacle,service or delivery,1
+correct controls,60,obstacle,too little text,1
+correct controls,60,obstacle,positive and negative points,18
+correct controls,60,obstacle,none seen,21
+errors,76,tone agrees with stars,yes,65
+correct controls,55,tone agrees with stars,yes,55

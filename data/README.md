@@ -1,10 +1,10 @@
 # Data sources and handling
 
-## Working sample for Phases 1–4
+## Working sample for all phases
 
 The project uses the [third-party All Beauty subset](https://huggingface.co/datasets/debolut/amazon-reviews-2023-all-beauty-sample). See [the provenance note](README_SAMPLE.md). Its product key is `item_id`.
 
-1. Use the two compressed JSONL files from the original sample archive, or run [the Colab download notebook](../notebooks/get_beauty_sample.ipynb) in order. It verifies SHA-256 of both Parquet inputs and exports records in source order.
+1. Run `python src/get_data.py`. It downloads both Parquet files, verifies their SHA-256 and exports records in source order. [The Colab notebook](../notebooks/get_beauty_sample.ipynb) does the same online.
 2. Put only `reviews_sample.jsonl.gz` and `meta_sample.jsonl.gz` under `data/`. Keep them out of version control.
 3. From the project root run `python src/prepare_phase1.py`. This keeps the first occurrence of each exact JSON record, producing 10,192 reviews from 12,219. Reuse the committed product split.
 
@@ -21,6 +21,14 @@ Re-exporting with a different serializer may change the bytes. Verify the source
 ## Phase 4 pictures and encoder
 
 `python src/phase4_images.py` reads the first `images.large` URL of each product and stores 224-pixel thumbnails, encoder weights and embeddings under ignored `data/processed/phase4/`. The encoder is `Xenova/clip-vit-base-patch32` at a pinned revision with a SHA-256 check. Pictures belong to their owners and must not be committed.
+
+## Phase 5 text encoders
+
+`src/phase5_encoder.py` downloads two encoders at pinned revisions into ignored `data/processed/phase5/encoders/` and checks their SHA-256. Together they take about 250 MB. Sources and licenses are in the [model card](../models/README.md).
+
+## License and terms
+
+The publisher of the subset tags it MIT. The page of the original collection states no license. This project therefore redistributes no reviews, pictures or user keys.
 
 ## Parent collection
 

@@ -222,7 +222,10 @@ def main():
     examples_frame = pd.DataFrame(example_rows)
     summary_frame.to_csv(REPORT_DIR / "cluster_interpretation_summary.csv", index=False)
     terms_frame.to_csv(REPORT_DIR / "cluster_interpretation_top_terms.csv", index=False)
-    examples_frame.to_csv(REPORT_DIR / "cluster_interpretation_examples.csv", index=False)
+    # Review excerpts stay local. The public table keeps the product and the distance.
+    examples_frame.to_csv(DATA_DIR / "cluster_interpretation_examples_private.csv", index=False)
+    examples_frame.drop(columns="review_excerpt").to_csv(
+        REPORT_DIR / "cluster_interpretation_examples.csv", index=False)
 
     report = {
         "scope": "train only",

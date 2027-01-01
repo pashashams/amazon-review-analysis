@@ -1,4 +1,4 @@
-# AI_USAGE.md — AI Assistance Record (Phases 1–4)
+# AI_USAGE.md — AI Assistance Record (Phases 1–5)
 
 ## Scope and disclosure
 
@@ -47,7 +47,26 @@
 
 **Checks and limitations.** `src/phase4_validate.py` recomputes metrics, history values, a bootstrap draw and decision costs, and compares report tables with result files. The assistant inspected all 12 rendered pages. It also replayed Phases 1 (preparation), 3 (training, evaluation) and 4 from a clean clone on the same machine, with cached pictures and encoder weights. Every tracked output matched byte for byte. It cannot vouch for the representativeness of the sample, the assumed cost ratio or the causes of any association.
 
+## Phase 5 · AI-assisted final experiments, report and audit
+
+**Tool and task.** Claude Code (Anthropic, model Claude Opus 5.6) was asked to complete every Phase 5 requirement and to audit the whole project against the assignment PDF, including the Track B bonus. It designed the final experiments, wrote and ran the code, built the notebooks and figures, and drafted the Persian final report and the documentation.
+
+**Protocol.** Keep the Phase 1 split and the Phase 3 and 4 models. Fit on Train, choose on Validation, commit the plan (`d7c0322`), then score Test. The search range for the pretrained models was widened twice before that commit because optima sat on its edge. Only Validation scores were used for this. Cold-start, temporal and learning-curve runs never read Test.
+
+**Pretrained components in the analysis.** Two frozen encoders ran locally on CPU: `all-MiniLM-L6-v2` for sentence vectors and `nlptown/bert-base-multilingual-uncased-sentiment` for star probabilities. Both are ordinary classifiers or encoders. No generative language model produced a feature, label or prediction, so no prompt was part of the method.
+
+**AI reading of errors.** The assistant read 250 Test reviews: all 190 errors of the Phase 3 text model and 60 correct controls, in random order, without stars or predictions. Texts above 165 words were shown with the middle removed. It gave each text a tone and an obstacle code. The rules that turn codes into error types were written before the codes met the labels. This is one AI reader without human validation. The codes are in `reports/final/error_reading_codes.csv`, so a person can correct them and rerun `src/phase5_errors.py summarize`.
+
+**Related work.** The assistant opened the papers or their publisher pages and checked each quoted number there. The CRCNet entry [6] was read through a summary of the publisher page. The student should open every cited paper before the defense.
+
+**Checks.** `src/phase5_validate.py` recomputes metrics, intervals, decision costs, error types and coverage. It also compares the report with the result files and searches public files for user keys and review passages. The assistant inspected every page of the final PDF and every figure.
+
+**Corrections made with AI help.** Phase 1 had reported that no product pictures were available. That was wrong and is corrected in the final report. Two Phase 2 tables of cluster examples held 56 short review excerpts without user keys. The text column was removed from the current files, but older commits still contain it. An 8-bit model gave wrong scores on this processor until a precision flag was set. The error was found by scoring simple sentences before any result was used.
+
 ## Independent validation / student responsibility
+
+- Read `data/processed/phase5/error_reading_private.csv` next to `reports/final/error_reading_codes.csv`. Correct codes you disagree with and rebuild the error table.
+- Record the delivery video yourself and be ready to explain each experiment in the final report.
 
 - Read `data/processed/phase4/aspect_audit_private.csv` (72 clauses) and `mismatch_audit_private.csv` (30 reviews) and correct the AI judgments where you disagree. Update the two public audit tables and the report if the counts change.
 

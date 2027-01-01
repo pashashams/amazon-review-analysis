@@ -1,0 +1,5 @@
+scenario,known_product,known_user
+"known product, known user",0.8697885748,0.8314338922
+new product,0,0.8647955469
+new user,0.9035575898,0
+new product and user,0,0

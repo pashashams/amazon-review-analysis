@@ -29,7 +29,7 @@ STEPS = {
                "phase4_language.py", "phase4_figures.py", "phase4_validate.py"],
     "phase5": ["phase5_audit.py", "phase5_train.py", "phase5_representation.py", "phase5_shift.py",
                "phase5_evaluate.py", "phase5_errors.py export", "phase5_errors.py summarize", "phase5_figures.py"],
-    "report": ["render_final_report.py", "phase5_validate.py"],
+    "report": ["run_notebooks.py", "render_final_report.py", "phase5_validate.py"],
 }
 
 

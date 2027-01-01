@@ -1,4 +1,5 @@
 """Render the Persian final report: one Markdown section per A4 page, checked after printing."""
+import re
 from io import BytesIO
 
 import markdown
@@ -13,8 +14,8 @@ from render_phase3_report import STYLE as BASE_STYLE
 SOURCE = ROOT / "reports/final/final_report.md"
 PDF = ROOT / "reports/final/final_report.pdf"
 TEMP = ROOT / "tmp/pdfs/final_report"
-STYLE = "\n".join(line for line in BASE_STYLE.splitlines() if "nth-child(" not in line
-                  or line.startswith("tbody")) + """
+STYLE = "\n".join(line.replace("p:has(> em:only-child)", "p.note") for line in BASE_STYLE.splitlines()
+                  if "nth-child(" not in line or line.startswith("tbody")) + """
 section {font-size:10pt; line-height:1.72; zoom:.935}
 td {padding:1.05mm 1.7mm}
 blockquote {margin:3mm 0; padding:2.6mm 4mm}
@@ -65,6 +66,8 @@ def main():
         if first.startswith("<!-- page:"):  # layout class for one page
             name, text = first.removeprefix("<!-- page:").removesuffix("-->").strip(), rest
         html = markdown.markdown(text, extensions=["tables", "fenced_code"], output_format="html5")
+        html = re.sub(r"<p><em>((?:(?!</?em>|</p>).)*)</em></p>", r'<p class="note"><em>\1</em></p>', html, flags=re.S)
+        html = html.replace('src="../../figures/', 'src="../figures/')  # the shared helper resolves from reports/
         body += f'<section class="{name}">{embed_repo_images(html)[0]}</section>'
     page = TEMP / "body.html"
     page.write_text('<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8">'

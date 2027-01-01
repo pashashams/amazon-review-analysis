@@ -995,7 +995,10 @@ def main() -> None:
         REPORT_DIR / "final_clustering_missingness_diagnostics.csv", index=False
     )
     terms.to_csv(REPORT_DIR / "final_clustering_top_terms.csv", index=False)
-    examples.to_csv(REPORT_DIR / "final_clustering_examples.csv", index=False)
+    # Review excerpts stay local. The public table keeps the product and the distance.
+    examples.to_csv(DATA_DIR / "final_clustering_examples_private.csv", index=False)
+    examples.drop(columns="review_excerpt").to_csv(
+        REPORT_DIR / "final_clustering_examples.csv", index=False)
 
     modality_summary: dict[str, object] = {}
     for modality in ("review_side", "product_side", "combined"):

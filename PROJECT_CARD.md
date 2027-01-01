@@ -1,6 +1,6 @@
-# Project Card — Phases 1–4
+# Project Card — Phases 1–5
 
-> **Status** · Phases 1 to 3 have release tags. Phase 4 covers [interpretation, multimodal ablation and decisions](reports/phase4.pdf). Findings apply to the third-party prefiltered sample.
+> **Status** · All five phases are complete. Start with the [final report](reports/final/final_report.pdf). Findings apply to the third-party prefiltered sample.
 > **Course:** Data Analysis — Fall 1405  
 > **Selected track:** B — Amazon Reviews'23  
 > **Source:** https://amazon-reviews-2023.github.io/main.html
@@ -191,6 +191,27 @@
 
 - [x] گزارش تحلیل توسعه‌یافته، جدول‌های حساسیت و زیرگروه و حذف منابع، و نُه نمودار
 - [ ] بازبینی انسانی نمونه‌های `aspect_audit` و `mismatch_audit` توسط دانشجو
+
+## Phase 5 · Final experiments and report
+
+**پاسخ نهایی.** متن نقد برای تشخیص امتیاز پایین کافی است. کاتالوگ، تصویر، تاریخچه و زمان نه به مدل ساده سود رساندند و نه به مدل قوی. یک BERT آماده که روی نقد محصول تنظیم شده بود، Macro-F1 آزمون را از `0.8113` به `0.8676` رساند.
+
+| الزام | آنچه انجام شد |
+|---|---|
+| کارهای مرتبط | نُه مطالعه با مسئله، داده، روش، معیار و محدودیت، و جایگاه این پروژه |
+| خط پایهٔ ساده و قوی | اکثریت، فقط فراداده، واژه‌نامهٔ احساس، TF-IDF، بردار جمله و Star-BERT |
+| استواری و حساسیت | دوازده تغییر متن، ۲۵۶ جملهٔ الگو، نبود هر منبع، پنج نرخ امتیاز پایین |
+| تغییر توزیع | شروع سرد محصول و کاربر با مقدار آموزش برابر، و گذر زمان |
+| نوع خطا | خوانش ۱۹۰ خطا و ۶۰ کنترل بدون دیدن ستاره |
+| مسیر ب | ساخت‌یافته در برابر متن در برابر چندوجهی، حذف منابع، زمان و شروع سرد، شکست متن و تصویر |
+| اخلاق و حاکمیت | مجوز، حریم خصوصی، سوگیری، کاربرد مجاز و خطر سوءاستفاده |
+
+طرح پیش از امتیازدهی آزمون در کامیت `d7c0322` قفل شد.
+
+- [x] گزارش نهایی با شانزده بخش خواسته‌شده، نُه نمودار تازه و جدول‌های تکمیلی
+- [x] دو نوت‌بوک اجراشده و یک دستور برای اجرای کل پروژه
+- [ ] ضبط ویدئوی اجباری توسط دانشجو
+- [ ] بازبینی انسانی کدهای نوع خطا توسط دانشجو
 
 ## Phase-1 deliverables checklist
 
