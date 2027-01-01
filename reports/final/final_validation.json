@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "checks_passed": 38,
+  "checks_passed": 39,
   "checks": [
     "Inputs and training code match the locked plan",
     "Local models belong to the locked plan",
@@ -28,8 +28,9 @@
     "Twelve text changes for every model",
     "Error types rebuilt from the reading codes",
     "Price coverage recounted from the raw table",
+    "Long reviews recounted",
     "Association measure on a known case",
-    "No user keys or nine-word review passages in 117 public documents",
+    "No user keys or nine-word review passages in 118 public documents",
     "All sixteen required sections",
     "Report tables match result files",
     "Figures exist",

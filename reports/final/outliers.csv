@@ -1,0 +1,5 @@
+variable,n,median,q3,fence,above_fence,share_pct,largest
+words per review,10192,68,118,241,623,6.11264,1852
+price of product (USD),431,18,28.72,56.815,27,6.2645,351
+reviews per user,2087,3,5,11,166,7.954,126
+reviews per product,2216,4,6,13.5,44,1.98556,47

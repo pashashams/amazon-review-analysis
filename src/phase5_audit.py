@@ -62,7 +62,24 @@ def cramers_v(codes, flag):
     return float(np.sqrt(chi2 / len(codes)))
 
 
+def outliers():
+    """Values above the usual box-plot fence. They are counted and kept."""
+    reviews = pd.DataFrame([dict(item_id=r["item_id"], user_id=r["user_id"], words=len(str(r["text"] or "").split()))
+                            for r in records(REVIEWS_PATH)])
+    values = {"words per review": reviews.words, "price of product (USD)":
+              pd.Series([parse_price(m["price"]) for m in records(META_PATH)]).dropna(),
+              "reviews per user": reviews.user_id.value_counts(), "reviews per product": reviews.item_id.value_counts()}
+    rows = []
+    for name, v in values.items():
+        q1, median, q3 = v.quantile([.25, .5, .75])
+        fence = q3 + 1.5 * (q3 - q1)
+        rows.append(dict(variable=name, n=len(v), median=median, q3=q3, fence=fence, above_fence=int((v > fence).sum()),
+                         share_pct=100 * (v > fence).mean(), largest=v.max()))
+    pd.DataFrame(rows).to_csv(OUT / "outliers.csv", index=False, float_format="%.6g")
+
+
 def main():
+    outliers()
     items = products()
     reviews = pd.DataFrame([dict(item_id=r["item_id"], user_id=r["user_id"], timestamp=r["timestamp"],
                                  text=has_words(r["text"]), title=has_words(r["title"]))
@@ -99,5 +116,5 @@ def main():
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     main()
-    for name in ("modality_coverage", "missingness_tests", "missingness_by_group"):
+    for name in ("outliers", "modality_coverage", "missingness_tests", "missingness_by_group"):
         print(pd.read_csv(OUT / f"{name}.csv").round(3).to_string(index=False), "\n")

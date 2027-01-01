@@ -32,7 +32,7 @@ Test holds 1,615 reviews of 333 products that no model saw in training. All numb
 | 4 | Multimodal ablation, interpretation and decision analysis | [Results](reports/phase4/) · [Report (FA)](reports/phase4.pdf) |
 | 5 | Strong baseline, cold start, time shift, robustness, error taxonomy and the final report | [Results](reports/final/) · [Final report (FA)](reports/final/final_report.pdf) |
 
-**What makes the study rigorous:** product-disjoint Train/Validation/Test splits, Train-only transformations, validation-based model selection, frozen experimental plans, paired product bootstrap intervals and automated validation checks. The recorded validators report 74 checks passed for Phase 3, 26 for Phase 4 and 38 for the final phase.
+**What makes the study rigorous:** product-disjoint Train/Validation/Test splits, Train-only transformations, validation-based model selection, frozen experimental plans, paired product bootstrap intervals and automated validation checks. The recorded validators report 74 checks passed for Phase 3, 26 for Phase 4 and 39 for the final phase.
 
 ## Reproduce the analysis
 
@@ -43,7 +43,7 @@ python src/run_all.py                 # raw download to final report
 python src/run_all.py --from phase5   # final phase only, earlier outputs must exist
 ```
 
-- Python 3.11 on a normal CPU. The run downloads about 800 MB in total: data, product thumbnails and three pretrained encoders, each pinned and hash-checked.
+- Python 3.11 on a normal CPU. The run downloads about 800 MB in total: data, product thumbnails and three pretrained encoders, each pinned and hash-checked. The 39 steps took 30 minutes in a clean clone on a 4-core CPU, with pictures, encoder files and most text vectors already in place. Encoding every text again adds up to about an hour.
 - Report pages are printed with an installed Chrome or Edge.
 - The [data guide](data/README.md) explains the sample. Raw reviews, pictures, fitted models and private example text are excluded from Git.
 - Read the [project card](PROJECT_CARD.md) for scope and limitations and the [AI usage record](AI_USAGE.md) for transparency.

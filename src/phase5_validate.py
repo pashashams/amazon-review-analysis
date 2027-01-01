@@ -167,6 +167,10 @@ def audit_checks(check):
     priced = products.price.map(lambda v: bool(re.search(r"\d", str(v))) if v is not None else False)
     cover = table("modality_coverage").set_index("source")
     check(abs(100 * priced.mean() - cover.products_pct["price"]) < .2, "Price coverage recounted from the raw table")
+    words = pd.Series([len(str(r["text"] or "").split()) for r in records(REVIEWS_PATH)])
+    q1, q3 = words.quantile([.25, .75])
+    far = table("outliers").set_index("variable").loc["words per review"]
+    check(far.above_fence == (words > q3 + 1.5 * (q3 - q1)).sum() and far.largest == words.max(), "Long reviews recounted")
     check(close(cramers_v(np.array([0, 0, 1, 1]), np.array([1., 1., 0., 0.])), 1), "Association measure on a known case")
 
 

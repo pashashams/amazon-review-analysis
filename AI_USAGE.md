@@ -61,6 +61,8 @@
 
 **Checks.** `src/phase5_validate.py` recomputes metrics, intervals, decision costs, error types and coverage. It also compares the report with the result files and searches public files for user keys and review passages. The assistant inspected every page of the final PDF and every figure.
 
+**Replay.** All 39 steps of `src/run_all.py` were run in a clean clone of commit `a3897c9`. The two source tables were downloaded again and the Test texts were encoded again. Pictures, encoder files and the other text vectors were copied from the first run. Every table, report and notebook came out identical. Only the bytes of the seven Phase 1 figures differ. The outlier table was added after that run and was then rebuilt in the same clone.
+
 **Corrections made with AI help.** Phase 1 had reported that no product pictures were available. That was wrong and is corrected in the final report. Two Phase 2 tables of cluster examples held 56 short review excerpts without user keys. The text column was removed from the current files, but older commits still contain it. An 8-bit model gave wrong scores on this processor until a precision flag was set. The error was found by scoring simple sentences before any result was used.
 
 ## Independent validation / student responsibility
