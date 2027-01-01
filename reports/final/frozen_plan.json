@@ -1,0 +1,94 @@
+{
+  "inputs_sha256": {
+    "phase3.json": "13b9278b4785f2b0083d8445e538c2a84a3d8e479a3a211016fb3ce92d4a56df",
+    "phase4.json": "b1364beeaafdf22acf91abe8e88c22626bef85b1f3365fbd17bff0f9e8c0c761",
+    "product_group_split_v1.csv": "f680ebf36cec5200edd0025d5df5a6a7d98f50196e88da09b992caf3194f77b6",
+    "reviews_deduplicated.jsonl.gz": "dd9599b4668d64bdf402ca6bd5c7abf7a2b1819dc3485a108693521e2f8fa4d8",
+    "meta_sample.jsonl.gz": "f6daf84001ccdaac77d7bc6ab9e94ffa36ffb6a3b11e8d9b0b282bf9e8365b9b",
+    "phase2_preprocessing.py": "ae7e943b4dcbbd97ccc8ea0265120e4cacdf8e2da015e9ea912390b0e8373e94",
+    "phase2_feature_engineering.py": "99359eb7b14c5728ced9ed48f143e5e651bcc01b935771be8da030ccff63f2e5",
+    "phase3_data.py": "14ad762ab8a33faf12da8d72a9204bf8a3c0f8984c8833c9127421bee21720b5",
+    "phase4_images.py": "ceec1ec66180abdfcaa156a5083a1fb939473cccff159a10ae3293e53ca91f11",
+    "phase4_data.py": "c8b7693c4a457bb21b9bc3dd241375be8857457c402944fedd12b998e035c7b0",
+    "phase4_text.py": "013c22445657afbfc99768232fefade5d348444b50d4b3625063951e20769fde",
+    "phase4_train.py": "7209bcbc2b64f2b7fea292cdeea7c271f62147b071d3738e93d18d273a37bb7e",
+    "image_embeddings_rounded": "b0bcf26603c718fa08559a3c6f9b4201",
+    "phase5.json": "e513e6fb2e0f1a79e24575950c833bee831624baa7523345d5e4a65a7696b40c",
+    "phase5_encoder.py": "8b8e936c54c5b0c1bc5685cb951c2c457083cf915354b010f84529b5bacd0e40",
+    "phase5_train.py": "d54d797cb0e400ab9d569064466184819d6175f0c1971e2553b34cc9ba09f6a1",
+    "phase5_perturb.py": "7e81b791d192523555e3d097aee1f213b9f07aaddc05ac7c49146e3531932d40"
+  },
+  "protocol": "Fit on Train, choose C, block scale and threshold on Validation macro-F1, commit the plan, then score Test. Test was opened in Phases 3 and 4, so every new Test number is a reused-holdout check. Shift experiments and the learning curve use development rows only.",
+  "settings_scored": 686,
+  "panel": {
+    "minilm": {
+      "C": 1.0,
+      "scale": 1.0,
+      "threshold": 0.35,
+      "val_macro_f1": 0.7525266279351246
+    },
+    "text+minilm": {
+      "C": 4.0,
+      "scale": 0.25,
+      "threshold": 0.5,
+      "val_macro_f1": 0.8199609439123978
+    },
+    "starbert_refit": {
+      "C": 0.25,
+      "scale": 1.0,
+      "threshold": 0.15,
+      "val_macro_f1": 0.8801718691576734
+    },
+    "text+starbert": {
+      "C": 0.25,
+      "scale": 1.0,
+      "threshold": 0.15,
+      "val_macro_f1": 0.8818164418579001
+    },
+    "all+starbert": {
+      "C": 1.0,
+      "scale": 0.25,
+      "threshold": 0.25,
+      "val_macro_f1": 0.8795388689827076
+    },
+    "starbert_zero_shot": {
+      "C": null,
+      "scale": null,
+      "threshold": 0.2,
+      "val_macro_f1": 0.8791653156737438
+    },
+    "text": {
+      "C": 4.0,
+      "scale": 1.0,
+      "threshold": 0.45,
+      "val_macro_f1": 0.8096898912914363
+    },
+    "all": {
+      "C": 4.0,
+      "scale": 0.25,
+      "threshold": 0.4,
+      "val_macro_f1": 0.8094856220935751
+    }
+  },
+  "winner": "text+starbert",
+  "primary": [
+    [
+      "text+starbert",
+      "text"
+    ],
+    [
+      "all+starbert",
+      "text+starbert"
+    ]
+  ],
+  "calibration": {
+    "text": {
+      "slope": 1.110003,
+      "intercept": 0.877589
+    },
+    "text+starbert": {
+      "slope": 1.01633,
+      "intercept": 1.527264
+    }
+  }
+}

@@ -1,0 +1,16 @@
+grouping,source,cramers_v,permutation_p
+type,price,0.147291,0.000999001
+type,image,0.0642337,0.0939061
+type,brand,0.122464,0.000999001
+type,description,0.176534,0.000999001
+type,features,0.148592,0.000999001
+main_category,price,0.105027,0.000999001
+main_category,image,0.0107574,1
+main_category,brand,0.0391117,0.0649351
+main_category,description,0.0513637,0.026973
+main_category,features,0.0736038,0.001998
+last_review,price,0.205208,0.000999001
+last_review,image,0.0496264,0.126873
+last_review,brand,0.223497,0.000999001
+last_review,description,0.237971,0.000999001
+last_review,features,0.220518,0.000999001
